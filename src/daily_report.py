@@ -8,9 +8,9 @@
 """
 import json, urllib.request, re, html, os, datetime, ssl, hashlib
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from config import DATA_DIR
 
-OUT_DIR = os.path.expanduser("~/.hermes/cron/output")
-os.makedirs(OUT_DIR, exist_ok=True)
+OUT_DIR = str(DATA_DIR)
 CTX = ssl.create_default_context()
 UA = {"User-Agent": "Mozilla/5.0 (compatible; AI-Daily-Bot/2.0)"}
 
@@ -147,7 +147,7 @@ def cross_day_dedupe(items, out_dir=None, lookback_days=3):
     arch = os.path.join(out_dir, "ai_daily_archive.json")
     if os.path.exists(arch):
         try:
-            with open(arch) as f:
+            with open(arch, encoding="utf-8") as f:
                 reports = json.load(f).get("reports", {})
             today = datetime.date.today()
             for ds, items_hist in reports.items():
@@ -206,7 +206,7 @@ def gen_rss(all_by_date, path):
                          f"<description>{html.escape(desc)}</description>"
                          f"<pubDate>{date}</pubDate></item>")
     lines.append("</channel></rss>")
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
 
 def main():
@@ -247,9 +247,9 @@ def main():
     if errors: report.append("抓取警告: " + "; ".join(errors))
     txt = "\n".join(report)
 
-    with open(os.path.join(OUT_DIR, f"ai_daily_{today}.md"), "w") as f: f.write(txt)
-    with open(os.path.join(OUT_DIR, "ai_daily_latest.md"), "w") as f: f.write(txt)
-    with open(os.path.join(OUT_DIR, "ai_daily_latest.json"), "w") as f:
+    with open(os.path.join(OUT_DIR, f"ai_daily_{today}.md"), "w", encoding="utf-8") as f: f.write(txt)
+    with open(os.path.join(OUT_DIR, "ai_daily_latest.md"), "w", encoding="utf-8") as f: f.write(txt)
+    with open(os.path.join(OUT_DIR, "ai_daily_latest.json"), "w", encoding="utf-8") as f:
         json.dump({"date": today, "items": items}, f, ensure_ascii=False, indent=1)
     print(txt[:3000])
     print(f"\n== {len(items)} items, errors: {errors or 'none'} ==")

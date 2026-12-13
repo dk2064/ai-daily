@@ -4,14 +4,15 @@
 路由： #/2026-10-10（目录）  #/2026-10-10/3（详情）
 """
 import json, os, datetime
+from config import DATA_DIR, SITE_DIR as SITE_OUT, LATEST_JSON, ARCHIVE_JSON
 
-OUT_DIR = os.path.expanduser("~/.hermes/cron/output")
-ARCHIVE = os.path.join(OUT_DIR, "ai_daily_archive.json")
-SITE_DIR = os.path.dirname(os.path.abspath(__file__))
+OUT_DIR = str(DATA_DIR)
+ARCHIVE = str(ARCHIVE_JSON)
+SITE_DIR = str(SITE_OUT)
 
 def load_archive():
     if os.path.exists(ARCHIVE):
-        with open(ARCHIVE) as f:
+        with open(ARCHIVE, encoding="utf-8") as f:
             return json.load(f)
     return {"reports": {}}
 
@@ -46,7 +47,7 @@ def slim(items, limit=110):
 def write_detail_files(reports, site_dir):
     for dt, items in reports.items():
         data = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
-        with open(os.path.join(site_dir, f"d-{dt}.json"), "w") as f:
+        with open(os.path.join(site_dir, f"d-{dt}.json"), "w", encoding="utf-8") as f:
             f.write(data)
 
 def render(archive, today):
@@ -286,22 +287,22 @@ document.getElementById("arcCount").textContent = "已归档 " + DATES.length + 
 def main():
     archive = load_archive()
     today = datetime.date.today().isoformat()
-    latest = os.path.join(OUT_DIR, "ai_daily_latest.json")
+    latest = str(LATEST_JSON)
     if os.path.exists(latest):
-        with open(latest) as f:
+        with open(latest, encoding="utf-8") as f:
             data = json.load(f)
         d = data.get("date", today)
         if d not in archive["reports"] or len(data.get("items", [])) >= len(archive["reports"][d]):
             archive["reports"][d] = normalize(data.get("items", []))
-    with open(ARCHIVE, "w") as f:
+    with open(ARCHIVE, "w", encoding="utf-8") as f:
         json.dump(archive, f, ensure_ascii=False, indent=1)
-    out_path = os.path.join(SITE_DIR, "site", "index.html")
+    out_path = os.path.join(SITE_DIR, "index.html")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, "w") as f:
+    with open(out_path, "w", encoding="utf-8") as f:
         f.write(render(archive, today))
     from daily_report import gen_rss
-    gen_rss(archive["reports"], os.path.join(SITE_DIR, "site", "rss.xml"))
-    write_detail_files(archive["reports"], os.path.join(SITE_DIR, "site"))
+    gen_rss(archive["reports"], os.path.join(SITE_DIR, "rss.xml"))
+    write_detail_files(archive["reports"], SITE_DIR)
     print("written", out_path, "| dates:", sorted(archive["reports"].keys(), reverse=True))
 
 if __name__ == "__main__":

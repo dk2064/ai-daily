@@ -88,10 +88,8 @@ python3 -m http.server 8080 -d site
 # 浏览器打开 http://localhost:8080
 ```
 
-> 中文解读（summary 字段）如果是空的，页面会只显示标题+摘要链接。深度解读文本
-> 由 AI（或人工）在抓取和渲染之间写入。你自己运行时可以用任何 LLM API 批量生成：
-> 把 latest.json 的 items 逐条传入 prompt「为这条 AI 新闻写 200-500 字中文深度解读，
-> 包含背景/经过/各方观点/为什么重要，不得编造数据」→ 写回 summary 字段。
+> 中文解读由 `src/enrich.py` 自动调用 LLM 写入（默认接书生·端砚的 OpenAI 兼容端点）。
+> 未配置 `LLM_API_KEY` 时会跳过，页面回退到 RSS 原始摘要，不影响构建和部署。
 
 ## 四、定时自动化
 
@@ -108,8 +106,8 @@ crontab -e
 参数 `src/daily_report.py`，起始位置设为项目目录；再建第二个任务跑 render_page.py。
 
 ### 数据输出位置
-脚本默认写 `~/.hermes/cron/output/`（见各文件顶部 `OUT_DIR` 常量，可改）。
-自己部署时建议改成项目目录下的 `./output/`。
+脚本现在默认写项目内的 `data/`（见 `src/config.py`），可用环境变量
+`AI_DAILY_DATA_DIR` / `AI_DAILY_SITE_DIR` 覆盖；不再写 `~/.hermes/cron/output/`。
 
 ## 五、部署上线
 
@@ -173,6 +171,65 @@ publish.py 会调用 Vela API。需要：
 | 想改推送时间 | 改 crontab 时间字段 |
 
 ## 九、当前站点信息
-- 线上地址：https://ws-e7f53a82d7af748a.lightvela.tech/（分享码模式，永久有效）
+- 线上地址：https://ws-e7f53a82d7af748a.lightvela.tech/（分享码模式，永久有效，Vela 旧站）
 - Vela SITE_ID：`ws-e7f53a82d7af748a`
-- 数据累计：55 天 / 1688 条（2026-10-10 ~ 2026-12-03）
+- 数据累计：55 天 / 1688 条（2026-10-10 ~ 2026-12-03；`latest.json` 另有 2026-12-13 的 44 条）
+
+## 十、全自动部署（推荐：GitHub Actions + Cloudflare Pages）
+
+每天北京时间 08:00 自动执行，不需要开电脑：
+
+```
+GitHub Actions
+  1. python src/daily_report.py    抓 13 个源、去重、评分，写 data/ai_daily_latest.json
+  2. python src/enrich.py          调书生·端砚的 DeepSeek 写中文标题 + 200-400 字解读
+  3. python src/render_page.py     合并 archive，生成 site/
+  4. wrangler pages deploy site    发布到 Cloudflare Pages 项目 ai-daily
+  5. git commit data/ site/        归档当天的数据，供下一次运行使用
+```
+
+### 需要的仓库 Secrets / Variables
+
+在 GitHub 仓库 **Settings → Secrets and variables → Actions**：
+
+| 名称 | 类型 | 说明 |
+|---|---|---|
+| `LLM_API_KEY` | Secret | 书生·端砚 API Key（`sk-...`） |
+| `CLOUDFLARE_API_TOKEN` | Secret | Cloudflare API Token，权限：Account → Cloudflare Pages → Edit |
+| `CLOUDFLARE_ACCOUNT_ID` | Secret | Cloudflare 账户 ID |
+| `LLM_BASE_URL` | Variable | 可选；默认 `https://discovery-api.intern-ai.org.cn/v1` |
+| `LLM_MODEL` | Variable | 可选；不填则自动从 `/models` 里挑 deepseek 模型 |
+
+### 首次配置
+
+1. 新建 GitHub 仓库（建议 private），推送本项目
+2. 在 Actions 里手动运行一次 **AI Daily**（`workflow_dispatch`）
+3. workflow 会尝试创建 Cloudflare Pages 项目 `ai-daily`；若你的 token 没有创建权限，
+   先在 Cloudflare Dashboard 建一个 **Direct Upload** 项目 `ai-daily`
+4. 首次部署成功后，Pages → `ai-daily` → 自定义域 → 添加 `ai.wearyblog.top`
+5. 到 Cloudflare DNS 确认 `ai` 的 CNAME 指向 `ai-daily.pages.dev`，橙色云朵代理
+
+### 本地测试
+
+```bash
+# 只抓取，不覆盖正式 data/
+AI_DAILY_DATA_DIR=./.tmp-test/data python src/daily_report.py
+
+# 先看 prompt，不消耗额度
+LLM_API_KEY=sk-xxx python src/enrich.py --dry-run
+# 只处理前 3 条
+LLM_API_KEY=sk-xxx python src/enrich.py --limit 3
+# 查看账号可用模型（用于填 LLM_MODEL）
+LLM_API_KEY=sk-xxx python src/enrich.py --list-models
+
+# 重新渲染
+python src/render_page.py
+```
+
+### 注意
+
+- GitHub 的 cron 是 UTC，`0 0 * * *` = 北京时间 08:00；偶尔会延迟几分钟到半小时
+- 单个数据源失败会自动跳过，不会阻断整体；连续失败的源需要替换
+- LLM 调用失败或未配置密钥时，页面回退到原始摘要，部署照常进行
+- 归档 2026-12-04 ~ 2026-12-12 缺失；自动化从 2026-12-13 之后继续累积
+- Vela 的 `src/publish.py` 保留作旧站备用；正式自动化用 `wrangler pages deploy`

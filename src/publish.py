@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """一键：抓取今日AI热点 -> 累积归档 -> 渲染响应式页面 -> 发布到 Vela 站点"""
 import json, os, subprocess, sys, time, hashlib, zipfile, urllib.request, ssl
+from config import DATA_DIR, SITE_DIR as SITE_OUT
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 SITE_ID = "ws-e7f53a82d7af748a"
-OUT_DIR = os.path.expanduser("~/.hermes/cron/output")
+OUT_DIR = str(DATA_DIR)
 
 def sh(cmd, **kw):
     return subprocess.run(cmd, shell=True, capture_output=True, text=True, **kw)
@@ -48,7 +49,7 @@ def main():
     r = sh(f"python3 {BASE}/render_page.py")
     print(r.stdout.strip() or r.stderr.strip())
     # 3. 打包
-    site_dir = os.path.join(BASE, "site")
+    site_dir = str(SITE_OUT)
     zp = os.path.join(site_dir, "site.zip")
     import glob as _glob
     files = ["index.html", "rss.xml"] + [os.path.basename(p) for p in _glob.glob(os.path.join(site_dir, "d-*.json"))]
