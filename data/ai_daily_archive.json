@@ -19186,6 +19186,17 @@
     "score": 0.575
    },
    {
+    "source": "Wired",
+    "title": "上手 Google Nano Banana 3：AI 图像编辑时代已至",
+    "title_en": "I Tried Google’s Nano Banana 3—and AI’s Editing Era Is Officially Here",
+    "url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/",
+    "meta": "Sun, 13 Dec 2026",
+    "summary": "Wired 记者对 Google 最新图像模型 Nano Banana 3 进行了上手体验，并在报道中给出判断：AI 图像编辑的时代已经正式到来。根据该文的描述，这一模型可以调整画面光照、把图像拆分为可独立处理的图层，还能以“外科手术式”的精度修改图中的文字。这些能力叠加起来，意味着对照片的合成式微调比以往更容易被当作真实影像接受。报道的关注点并不只在于功能本身，更在于它带来的真实性风险：当光照、图层与文字都能被逐项精细改写，普通读者乃至部分专业审核者都更难凭肉眼分辨原始照片与后期合成版本，这对新闻摄影、事实核查、司法取证和社交平台的内容标注机制都构成压力。文章标题的措辞显示，作者认为这类工具已从“玩具”阶段进入实用编辑阶段。至于 Nano Banana 3 的具体开放范围、是否内置水印或内容溯源信号、定价与地区可用性，现有信息尚未披露，模型在文字渲染与图层分离上的实际稳定性也有待更多测试验证。",
+    "category": "safety",
+    "cat_zh": "安全伦理",
+    "score": 0.575
+   },
+   {
     "source": "Simon Willison",
     "title": "GPT-6.3 Astra",
     "title_en": "",
