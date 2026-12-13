@@ -29,11 +29,27 @@ import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from html.parser import HTMLParser
+from urllib.parse import urlparse
 
-from config import LATEST_JSON, ARCHIVE_JSON
+from config import LATEST_JSON, ARCHIVE_JSON, DATA_DIR
 
 DEFAULT_BASE = "https://discovery-api.intern-ai.org.cn/v1"
 DEFAULT_MODEL = "deepseek-v4.1-flash-1017"
+REFRESH_JSON = DATA_DIR / "refresh_dates.json"
+
+
+def _load_content_cache():
+    p = DATA_DIR / "content_cache.json"
+    if not p.exists():
+        return {}
+    try:
+        return json.load(open(p, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+CONTENT_CACHE = _load_content_cache()
 API_KEY = (os.environ.get("LLM_API_KEY") or "").strip()
 BASE_URL = (os.environ.get("LLM_BASE_URL") or DEFAULT_BASE).rstrip("/")
 MODEL = (os.environ.get("LLM_MODEL") or DEFAULT_MODEL).strip()
@@ -54,14 +70,15 @@ def throttle():
             time.sleep(wait)
         _LAST_CALL = time.time()
 
-SYSTEM_PROMPT = """你是一名资深 AI 科技编辑，负责把英文/中文 AI 新闻整理成中文日报条目。
-要求：
-1. 只依据用户提供的标题、来源、附注和原始摘要写作；不得编造数字、人物、时间、引语。
-2. 信息不足时用“尚不清楚/未披露”等表述，不要猜。
-3. 输出严格 JSON，不要 markdown 代码块，不要额外解释：
+SYSTEM_PROMPT = """你是一名资深 AI 科技编辑/译者。用户会给你一篇 AI 新闻的原文（可能不完整）。
+请用简体中文写一篇 800-1200 字的“精读”：
+1. 覆盖原文的大部分信息：背景、关键事实与数字、各方观点、影响、结论，按原文逻辑组织；
+2. 不要只写摘要，也不要逐字全文翻译；用自然中文翻译/转述，专有名词保留英文；
+3. 原文没有的信息不要编造；不确定的地方写“原文未说明”；
+4. 如果原文较短，精读可以短一些，不要凑字数。
+输出严格 JSON，不要 markdown 代码块，不要额外解释：
 {"title_zh": "简洁中文标题，专有名词保留英文，不超过 40 字",
- "summary_zh": "200-400 字中文深度解读：背景、发生了什么、各方观点或影响、为什么重要"}
-4. summary_zh 用简体中文，语气客观，不要写成营销文案。"""
+ "summary_zh": "800-1200 字中文精读"}"""
 
 
 def api(path, payload=None, method="GET", timeout=120):
@@ -118,20 +135,117 @@ def pick_model():
     return None
 
 
+class _ArticleText(HTMLParser):
+    SKIP = {"script", "style", "nav", "header", "footer", "aside", "form", "noscript", "svg", "iframe", "template"}
+    BLOCK = {"p", "h1", "h2", "h3", "h4", "li", "blockquote", "br", "div", "section", "article"}
+
+    def __init__(self):
+        super().__init__()
+        self.skip = 0
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.SKIP:
+            self.skip += 1
+        elif tag in self.BLOCK and not self.skip:
+            self.parts.append("\n")
+
+    def handle_startendtag(self, tag, attrs):
+        if tag in self.BLOCK and not self.skip:
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag in self.SKIP:
+            if self.skip:
+                self.skip -= 1
+        elif tag in self.BLOCK and not self.skip:
+            self.parts.append("\n")
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.parts.append(data)
+
+
+def _jsonld_text(html_text):
+    """很多博客（如 DeepMind）正文在 JSON-LD 的 articleBody 里，HTML 正文是 JS 渲染的。"""
+    for m in re.finditer(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', html_text, re.S | re.I):
+        try:
+            data = json.loads(m.group(1))
+        except Exception:  # noqa: BLE001
+            continue
+        found = []
+
+        def walk(o):
+            if isinstance(o, dict):
+                for k, v in o.items():
+                    if k in ("articleBody", "description") and isinstance(v, str) and len(v) > 200:
+                        found.append(v)
+                    else:
+                        walk(v)
+            elif isinstance(o, list):
+                for v in o:
+                    walk(v)
+
+        walk(data)
+        if found:
+            text = "\n".join(found)
+            return re.sub(r"<[^>]+>", " ", text)
+    return ""
+
+
+def fetch_article_text(url, max_chars=6000):
+    """抓取原文正文（标准库粗提取），用于生成中文精读。"""
+    if not url or not url.startswith("http"):
+        return ""
+    host = urlparse(url).netloc.lower()
+    if any(h in host for h in ("youtube.com", "youtu.be", "twitter.com", "x.com", "news.ycombinator.com")):
+        return ""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; AI-Daily-Reader/1.0)"})
+        with urllib.request.urlopen(req, timeout=15, context=CTX) as r:
+            ctype = (r.headers.get("Content-Type") or "").lower()
+            if ctype and "html" not in ctype:
+                return ""
+            raw = r.read(1_500_000)
+        text = raw.decode("utf-8", "ignore")
+        if "<" not in text[:500]:
+            return ""
+        parser = _ArticleText()
+        parser.feed(text)
+        out = "".join(parser.parts)
+        if len(out) < 200:
+            extra = _jsonld_text(text)
+            if extra:
+                out = extra + ("\n" + out if out else "")
+        out = re.sub(r"[ \t\r\f\v]+", " ", out)
+        out = re.sub(r"\n\s*\n+", "\n\n", out).strip()
+        return out[:max_chars]
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def build_prompt(it):
     title = (it.get("title") or "").strip()
     source = (it.get("source") or "").strip()
     url = (it.get("url") or "").strip()
     meta = (it.get("meta") or "").strip()
-    raw = (it.get("summary") or "").strip()[:1200]
-    return f"""请处理下面这条 AI 新闻：
-新闻标题：{title}
+    raw = (it.get("content") or "").strip()
+    if not raw:
+        raw = (CONTENT_CACHE.get(url) or CONTENT_CACHE.get(url.split("?")[0]) or "").strip()
+    if not raw:
+        raw = fetch_article_text(url)
+    if not raw:
+        raw = (it.get("summary_en") or it.get("summary") or "").strip()
+    raw = raw[:6000]
+    return f"""原文标题：{title}
 来源：{source}
 附注：{meta}
 原文链接：{url}
-原始摘要：{raw}
 
-只输出 JSON，字段为 title_zh 和 summary_zh。"""
+原文内容（可能不完整）：
+{raw}
+
+请按系统要求输出 JSON。"""
 
 
 def parse_json(text):
@@ -162,7 +276,7 @@ def enrich_one(it):
             {"role": "user", "content": user},
         ],
         "temperature": 0.4,
-        "max_tokens": 1600,
+        "max_tokens": 2600,
         "stream": False,
     }
     last_err = ""
@@ -222,6 +336,7 @@ def apply_result(it, res):
     it["summary_zh"] = res.get("summary_zh") or it.get("summary_zh") or it.get("summary", "")
     it["title"] = it["title_zh"]
     it["summary"] = it["summary_zh"]
+    it["read_mode"] = "deep"
 
 
 def process_targets(targets, label):
@@ -280,6 +395,12 @@ def enrich_archive(args):
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
     reports = data.get("reports") or {}
+    refresh = set()
+    try:
+        if REFRESH_JSON.exists():
+            refresh = set(json.load(open(REFRESH_JSON, encoding="utf-8")))
+    except Exception as e:  # noqa: BLE001
+        print(f"[warn] refresh_dates 读取失败：{e}")
     since = datetime.date.today() - datetime.timedelta(days=30)
     targets = []
     for ds in sorted(reports.keys()):
@@ -287,20 +408,33 @@ def enrich_archive(args):
             d = datetime.date.fromisoformat(ds)
         except ValueError:
             continue
-        if d < since:
+        if d < since and ds not in refresh:
             continue
         for it in reports[ds]:
-            if needs_zh(it):
+            if ds in refresh:
+                # 指定日期强制重写成“精读”；read_mode 用于断点续跑
+                if it.get("read_mode") != "deep":
+                    targets.append(it)
+            elif needs_zh(it):
                 targets.append(it)
     if args.limit:
         targets = targets[: args.limit]
-    if not targets:
-        print("[done] archive: 0 条")
-        return 0
-    done = process_targets(targets, "archive")
+    done = 0
     if targets:
+        done = process_targets(targets, "archive")
         save_json(path, data)
         print(f"[done] archive enriched {done}/{len(targets)} -> {path}")
+    else:
+        print("[done] archive: 0 条")
+    # 还有没转成 deep 的日期就保留，全部完成则清空
+    if REFRESH_JSON.exists() or refresh:
+        remaining = []
+        for ds in sorted(refresh):
+            if any(it.get("read_mode") != "deep" for it in reports.get(ds, [])):
+                remaining.append(ds)
+        with open(REFRESH_JSON, "w", encoding="utf-8") as f:
+            json.dump(remaining, f, ensure_ascii=False, indent=1)
+        print(f"[done] refresh_dates -> {remaining}")
     return done
 
 

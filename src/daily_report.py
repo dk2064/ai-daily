@@ -79,6 +79,8 @@ def rss(url, source, n=5, kw=None, use_kw=True):
         link = re.search(r"<link[^>]*href=[\"']([^\"']+)", it) or re.search(r"<link>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</link>", it, re.S)
         desc = re.search(r"<description>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</description>", it, re.S) or \
                re.search(r"<summary[^>]*>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</summary>", it, re.S)
+        content = re.search(r"<content:encoded>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</content:encoded>", it, re.S) or \
+                  re.search(r"<content[^>]*>(.*?)</content>", it, re.S)
         date = re.search(r"<pubDate>(.*?)</pubDate>", it, re.S) or re.search(r"<updated>(.*?)</updated>", it, re.S)
         t = strip_html(title.group(1) if title else "", 150)
         if not t: continue
@@ -86,7 +88,8 @@ def rss(url, source, n=5, kw=None, use_kw=True):
         out.append({"source": source, "title": t,
                     "url": strip_html(link.group(1) if link else "", 300),
                     "meta": (date.group(1).strip()[:16] if date else ""),
-                    "summary": strip_html(desc.group(1) if desc else "", 220)})
+                    "summary": strip_html(desc.group(1) if desc else "", 220),
+                    "content": strip_html(content.group(1) if content else "", 6000)})
         if len(out) >= n: break
     return out
 
@@ -103,7 +106,8 @@ def arxiv(n=5):
         if not re.search(r"LLM|language model|transformer|agent|reinforcement|diffusion|multimodal|reasoning|vision", title + summary, re.I):
             continue
         out.append({"source": "arXiv", "title": title, "url": link,
-                    "meta": "最新论文", "summary": summary})
+                    "meta": "最新论文", "summary": summary,
+                    "content": strip_html(re.search(r"<summary>(.*?)</summary>", e, re.S).group(1), 3000)})
         if len(out) >= n: break
     return out
 
@@ -233,6 +237,16 @@ def main():
                 items.extend(fut.result())
             except Exception as e:
                 errors.append(f"source#{futs[fut]}: {e}")
+    # 给 enrich 用的原文缓存：RSS 的 content:encoded / arXiv 摘要
+    cache = {}
+    for it in items:
+        u = (it.get("url") or "").strip()
+        c = (it.get("content") or "").strip()
+        if u and c:
+            cache[u] = c
+    with open(os.path.join(OUT_DIR, "content_cache.json"), "w", encoding="utf-8") as f:
+        json.dump(cache, f, ensure_ascii=False)
+
     items = dedupe(items)
     items = cross_day_dedupe(items)
     items = score_items(items)
