@@ -24,6 +24,7 @@ import os
 import re
 import ssl
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -37,6 +38,21 @@ API_KEY = (os.environ.get("LLM_API_KEY") or "").strip()
 BASE_URL = (os.environ.get("LLM_BASE_URL") or DEFAULT_BASE).rstrip("/")
 MODEL = (os.environ.get("LLM_MODEL") or DEFAULT_MODEL).strip()
 CTX = ssl.create_default_context()
+# 书生平台生成模型 RPM 50；留余量，全局限速约 40 次/分钟，
+# 避免多线程 + 重试同时打满 channel 触发 HTTP 429。
+_RATE_LOCK = threading.Lock()
+_LAST_CALL = 0.0
+MIN_INTERVAL = 1.5
+
+
+def throttle():
+    global _LAST_CALL
+    with _RATE_LOCK:
+        now = time.time()
+        wait = _LAST_CALL + MIN_INTERVAL - now
+        if wait > 0:
+            time.sleep(wait)
+        _LAST_CALL = time.time()
 
 SYSTEM_PROMPT = """你是一名资深 AI 科技编辑，负责把英文/中文 AI 新闻整理成中文日报条目。
 要求：
@@ -146,12 +162,13 @@ def enrich_one(it):
             {"role": "user", "content": user},
         ],
         "temperature": 0.4,
-        "max_tokens": 900,
+        "max_tokens": 1600,
         "stream": False,
     }
     last_err = ""
     for attempt in range(3):
         try:
+            throttle()
             resp = api("/chat/completions", payload, "POST")
             choices = resp.get("choices") or []
             content = ""
@@ -178,7 +195,8 @@ def enrich_one(it):
         except Exception as e:  # noqa: BLE001
             last_err = str(e)
         if attempt < 2:
-            time.sleep(2 ** attempt + 1)
+            # 429 是平台 channel 限流，普通退避太短，等久一点再试
+            time.sleep(10 * (attempt + 1) if "429" in last_err else 2 ** attempt + 1)
     raise RuntimeError(last_err or "unknown error")
 
 
@@ -187,8 +205,8 @@ def has_zh(s):
 
 
 def needs_zh(it):
-    if it.get("summary_zh"):
-        return False
+    # 注意：normalize 会把英文原文也写进 title_zh/summary_zh，
+    # 所以不能用“字段存在”判断，必须看里面有没有中文。
     title = it.get("title_zh") or it.get("title") or ""
     summary = it.get("summary_zh") or it.get("summary") or ""
     return not (has_zh(title) and has_zh(summary))
