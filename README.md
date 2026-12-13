@@ -198,7 +198,7 @@ GitHub Actions
 | `CLOUDFLARE_API_TOKEN` | Secret | Cloudflare API Token，权限：Account → Cloudflare Pages → Edit |
 | `CLOUDFLARE_ACCOUNT_ID` | Secret | Cloudflare 账户 ID |
 | `LLM_BASE_URL` | Variable | 可选；默认 `https://discovery-api.intern-ai.org.cn/v1` |
-| `LLM_MODEL` | Variable | 可选；不填则自动从 `/models` 里挑 deepseek 模型 |
+| `LLM_MODEL` | Variable | 可选；默认 `deepseek-v4.1-flash-1017`（书生模型 ID），填 `auto` 则从 `/models` 自动挑选 |
 
 ### 首次配置
 

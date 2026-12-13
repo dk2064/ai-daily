@@ -7,7 +7,7 @@
 环境变量：
   LLM_API_KEY   必填；未设置时直接跳过，不影响页面构建
   LLM_BASE_URL  可选；默认上面的书生地址
-  LLM_MODEL     可选；不填则从 /models 自动挑选 deepseek 模型
+  LLM_MODEL     可选；默认 deepseek-v4.1-flash-1017，填 auto 则从 /models 自动挑选
   AI_DAILY_DATA_DIR 可选；默认项目 data/
 
 用法：
@@ -31,9 +31,10 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from config import LATEST_JSON
 
 DEFAULT_BASE = "https://discovery-api.intern-ai.org.cn/v1"
+DEFAULT_MODEL = "deepseek-v4.1-flash-1017"
 API_KEY = (os.environ.get("LLM_API_KEY") or "").strip()
 BASE_URL = (os.environ.get("LLM_BASE_URL") or DEFAULT_BASE).rstrip("/")
-MODEL = (os.environ.get("LLM_MODEL") or "").strip()
+MODEL = (os.environ.get("LLM_MODEL") or DEFAULT_MODEL).strip()
 CTX = ssl.create_default_context()
 
 SYSTEM_PROMPT = """你是一名资深 AI 科技编辑，负责把英文/中文 AI 新闻整理成中文日报条目。
@@ -74,7 +75,7 @@ def list_models():
 
 
 def pick_model():
-    if MODEL:
+    if MODEL and MODEL.lower() != "auto":
         return MODEL
     try:
         ids = list_models()
@@ -86,7 +87,7 @@ def pick_model():
         return None
     print("[info] 可用模型：" + ", ".join(ids[:40]))
     lower = [(i, i.lower()) for i in ids]
-    for pref in ("deepseek-chat", "deepseek-v3.2", "deepseek-v3", "deepseek-r1"):
+    for pref in ("deepseek-v4.1-flash-1017", "deepseek-chat", "deepseek-v3.2", "deepseek-v3", "deepseek-r1"):
         for raw, low in lower:
             if low == pref:
                 return raw
