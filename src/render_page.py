@@ -19,13 +19,22 @@ def load_archive():
 def normalize(items):
     out = []
     for it in items:
+        # 双语字段：title_zh/summary_zh 是中文，title_en/summary_en 是原文。
+        # 旧归档只有 title（中文）+ title_en（英文），没有 summary_en，英文视图会回退中文。
+        title_zh = it.get("title_zh") or it.get("title", "")
+        title_en = it.get("title_en") or (it.get("title", "") if it.get("title_zh") else "")
+        summary_zh = it.get("summary_zh") or it.get("summary", "")
+        summary_en = it.get("summary_en") or (it.get("summary", "") if it.get("summary_zh") else "")
         out.append({
             "source": it.get("source", ""),
-            "title": it.get("title_zh") or it.get("title", ""),
-            "title_en": it.get("title", "") if it.get("title_zh") else "",
+            "title": title_zh,
+            "title_zh": title_zh,
+            "title_en": title_en,
             "url": it.get("url", ""),
             "meta": it.get("meta", ""),
-            "summary": it.get("summary_zh") or it.get("summary") or "",
+            "summary": summary_zh,
+            "summary_zh": summary_zh,
+            "summary_en": summary_en,
             "category": it.get("category", "industry"),
             "cat_zh": it.get("cat_zh", "行业动态"),
             "score": it.get("score", 0.5),
@@ -35,11 +44,14 @@ def normalize(items):
 def slim(items, limit=110):
     out = []
     for it in items:
-        s = (it.get("summary") or "")
-        s = s[:limit] + ("…" if len(s) > limit else "")
+        s_zh = (it.get("summary_zh") or it.get("summary") or "")
+        s_zh = s_zh[:limit] + ("…" if len(s_zh) > limit else "")
+        s_en = (it.get("summary_en") or "")
+        s_en = s_en[:limit] + ("…" if len(s_en) > limit else "")
         out.append({"source": it.get("source",""), "title": it.get("title",""),
-                    "title_en": it.get("title_en",""), "url": it.get("url",""),
-                    "meta": it.get("meta",""), "preview": s,
+                    "title_zh": it.get("title_zh",""), "title_en": it.get("title_en",""),
+                    "url": it.get("url",""), "meta": it.get("meta",""),
+                    "preview": s_zh, "preview_en": s_en,
                     "category": it.get("category","industry"), "cat_zh": it.get("cat_zh",""),
                     "score": it.get("score",0.5)})
     return out
@@ -213,12 +225,42 @@ function hasDate(d) {{ return !!REPORTS[d]; }}
 function ensureDate(d, cb) {{
   if (REPORTS[d]) return cb();
   fetch(`d-${{d}}.json`).then(r=>r.json()).then(items => {{
-    REPORTS[d] = items.map(it => (Object.assign({{}}, it, {{preview: (it.summary||"").slice(0,110)}})));
+    REPORTS[d] = items.map(it => Object.assign({{}}, it, {{
+      preview: (it.summary_zh || it.summary || "").slice(0,110),
+      preview_en: (it.summary_en || "").slice(0,110)
+    }}));
     cb();
   }}).catch(() => cb());
 }}
-const CATS = [["all","全部"],["model","模型"],["funding","商业"],["research","研究"],["safety","伦理"],["tools","工具"],["industry","行业"]];
+const CATS = [["all","全部","All"],["model","模型","Models"],["funding","商业","Business"],["research","研究","Research"],["safety","伦理","Ethics"],["tools","工具","Tools"],["industry","行业","Industry"]];
 let curCat = "all", curQ = "";
+const curLang = "zh";
+function titleOf(it) {{
+  const zh = it.title_zh || it.title || "";
+  const en = it.title_en || "";
+  return curLang === "en" ? (en || zh) : (zh || en);
+}}
+function altTitleOf(it) {{
+  const zh = it.title_zh || it.title || "";
+  const en = it.title_en || "";
+  const alt = curLang === "en" ? zh : en;
+  return alt && alt !== titleOf(it) ? alt : "";
+}}
+function previewOf(it) {{
+  const zh = it.preview || "";
+  const en = it.preview_en || "";
+  return curLang === "en" ? (en || zh) : (zh || en);
+}}
+function summaryOf(it) {{
+  const zh = it.summary_zh || it.summary || "";
+  const en = it.summary_en || "";
+  return curLang === "en" ? (en || zh) : (zh || en);
+}}
+function catLabel(it) {{
+  const m = CATS.find(x => x[0] === it.category);
+  if (curLang === "en") return m ? m[2] : (it.cat_zh || it.category || "");
+  return it.cat_zh || (m ? m[1] : "");
+}}
 
 function parseHash() {{
   const h = location.hash.replace(/^#\\/?/, "");
@@ -237,9 +279,9 @@ window.markRead = markRead;
 function renderCats(items) {{
   const counts = {{}};
   items.forEach(it => counts[it.category] = (counts[it.category]||0)+1);
-  document.getElementById("cats").innerHTML = CATS.map(([k,label]) => {{
+  document.getElementById("cats").innerHTML = CATS.map(([k,label,labelEn]) => {{
     const n = k==="all" ? items.length : (counts[k]||0);
-    return `<button class="${{curCat===k?"on":""}}" data-cat="${{k}}">${{label}} ${{n}}</button>`;
+    return `<button class="${{curCat===k?"on":""}}" data-cat="${{k}}">${{curLang==="en"?labelEn:label}} ${{n}}</button>`;
   }}).join("");
   document.querySelectorAll("#cats button").forEach(c => c.onclick = () => {{ curCat = c.dataset.cat; render(); }});
 }}
@@ -249,7 +291,7 @@ function renderList(d) {{
   const all = REPORTS[d] || [];
   let items = all.map((it,i) => Object.assign({{}},it,{{_i:i}}))
     .filter(it => curCat==="all" || it.category===curCat)
-    .filter(it => !curQ || ((it.title+" "+(it.title_en||"")+" "+it.source+" "+(it.summary||"")).toLowerCase()).includes(curQ));
+    .filter(it => !curQ || ([it.title||"",it.title_zh||"",it.title_en||"",it.preview||"",it.preview_en||"",it.source||""].join(" ").toLowerCase()).includes(curQ));
   const el = document.getElementById("content");
   if (!items.length) {{ el.innerHTML = '<div class="empty">没有匹配的条目</div>'; renderCats(all); return; }}
   const read = readSet();
@@ -257,22 +299,21 @@ function renderList(d) {{
   if (!curQ && curCat==="all") {{
     const tops = [...all].sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,3);
     if (tops.length) {{
-      html += `<div class="tldr"><b>今日要点</b>${{tops.map(t=>`<p>◆ ${{esc(t.title.slice(0,46))}}</p>`).join("")}}</div>`;
+      html += `<div class="tldr"><b>今日要点</b>${{tops.map(t=>`<p>◆ ${{esc(titleOf(t).slice(0,46))}}</p>`).join("")}}</div>`;
     }}
   }}
   html += '<div class="items">' + items.map(it => `
     <article class="item">
       <a class="tlink" href="#/${{d}}/${{it._i}}" onclick="markRead('${{d}}/${{it._i}}')">
         <div class="head">
-          <span class="sec">${{esc(it.cat_zh||"")}}</span>
+          <span class="sec">${{esc(catLabel(it))}}</span>
           <span class="src">${{esc(it.source)}}</span>
           ${{it.meta?`<span>${{esc(it.meta)}}</span>`:""}}
-          ${{read.has(d+"/"+it._i)?`<span class="readmark">已读</span>`:""}}
+          ${{read.has(d+"/"+it._i)?`<span class="readmark">${{curLang==="en"?"Read":"已读"}}</span>`:""}}
         </div>
-        <h2>${{esc(it.title)}}</h2>
-        ${{it.title_en?`<div class="en">${{esc(it.title_en)}}</div>`:""}}
-        ${{it.preview?`<div class="desc">${{esc(it.preview)}}</div>`:""}}
-        <span class="more">阅读解读 →</span>
+        <h2>${{esc(titleOf(it))}}</h2>
+        ${{previewOf(it)?`<div class="desc">${{esc(previewOf(it))}}</div>`:""}}
+        <span class="more">${{curLang==="en"?"Read →":"阅读解读 →"}}</span>
       </a>
     </article>`).join("") + '</div>';
   el.innerHTML = html;
@@ -292,9 +333,8 @@ function renderDetail(d, idx) {{
   document.getElementById("cats").innerHTML = "";
   const shell = (bodyHtml) => `
     <div class="detail">
-      <div class="head"><span class="sec">${{esc(it.cat_zh||"")}}</span><span class="src">${{esc(it.source)}}</span>${{it.meta?`<span>${{esc(it.meta)}}</span>`:""}}<span>第 ${{Number(idx)+1}} / ${{items.length}} 条</span></div>
-      <h2>${{esc(it.title)}}</h2>
-      ${{it.title_en?`<div class="en">原文：${{esc(it.title_en)}}</div>`:""}}
+      <div class="head"><span class="sec">${{esc(catLabel(it))}}</span><span class="src">${{esc(it.source)}}</span>${{it.meta?`<span>${{esc(it.meta)}}</span>`:""}}<span>第 ${{Number(idx)+1}} / ${{items.length}} 条</span></div>
+      <h2>${{esc(titleOf(it))}}</h2>
       ${{bodyHtml}}
       <div class="acts">
         ${{it.url?`<a href="${{esc(it.url)}}" target="_blank" rel="noopener">阅读原文 ↗</a>`:""}}
@@ -302,16 +342,17 @@ function renderDetail(d, idx) {{
       </div>
     </div>`;
   // 先用 preview 立即渲染，再异步取完整解读
-  el.innerHTML = shell(`<div class="body">${{esc(it.preview||"加载中…")}}</div>`);
+  el.innerHTML = shell(`<div class="body">${{esc(previewOf(it)||"加载中…")}}</div>`);
   const done = (full) => {{
     // 防止用户已切走
     if (!location.hash.includes("/"+idx) && !location.hash.endsWith("/"+d)) return;
-    el.innerHTML = shell(`<div class="body">${{esc(full||it.preview||"暂无解读")}}</div>`);
+    const bodyText = summaryOf(full || {{}}) || previewOf(it) || "暂无解读";
+    el.innerHTML = shell(`<div class="body">${{esc(bodyText)}}</div>`);
   }};
-  if (DETAIL_CACHE[d]) return done((DETAIL_CACHE[d][idx]||{{}}).summary);
+  if (DETAIL_CACHE[d]) return done(DETAIL_CACHE[d][idx] || {{}});
   fetch(`d-${{d}}.json`).then(r=>r.json()).then(full=>{{
     DETAIL_CACHE[d] = full;
-    done((full[idx]||{{}}).summary);
+    done(full[idx] || {{}});
   }}).catch(()=>{{ /* 保持 preview */ }});
 }}
 
@@ -372,9 +413,36 @@ document.getElementById("q").addEventListener("input", e => {{
 }});
 window.addEventListener("hashchange", render);
 render();
-document.getElementById("arcCount").textContent = "已归档 " + DATES.length + " 天 · v27";
+document.getElementById("arcCount").textContent = "已归档 " + DATES.length + " 天 · v28";
 </script>
 </body></html>'''
+
+def merge_items(archive, d, new_items):
+    """把某天的新条目合并进归档：按 URL 去重，用新数据补全双语字段。"""
+    if d not in archive["reports"]:
+        archive["reports"][d] = new_items
+        return
+    existing = archive["reports"][d]
+
+    def item_key(it):
+        return (it.get("url") or "").strip() or (it.get("title") or "").strip().lower()
+
+    index = {item_key(it): it for it in existing if item_key(it)}
+    for it in new_items:
+        k = item_key(it)
+        if k and k in index:
+            old = index[k]
+            for field in ("title", "title_zh", "title_en", "url", "meta",
+                          "summary", "summary_zh", "summary_en", "category", "cat_zh", "score"):
+                val = it.get(field)
+                if val not in (None, "", 0):
+                    old[field] = val
+        else:
+            existing.append(it)
+            if k:
+                index[k] = it
+    archive["reports"][d] = sorted(existing, key=lambda x: x.get("score", 0), reverse=True)
+
 
 def main():
     archive = load_archive()
@@ -385,31 +453,7 @@ def main():
             data = json.load(f)
         d = data.get("date", today)
         new_items = normalize(data.get("items", []))
-        if d not in archive["reports"]:
-            archive["reports"][d] = new_items
-        else:
-            # 同一天二次抓取时不能简单“条数多者胜”：本次抓取已经按 archive 做过
-            # 跨日去重，剩下的往往是“增量条目”。正确做法是按 URL 合并：
-            # 已有条目用新数据补全中文标题/解读，新条目追加，最后按分数重排。
-            existing = archive["reports"][d]
-
-            def item_key(it):
-                return (it.get("url") or "").strip() or (it.get("title") or "").strip().lower()
-
-            index = {item_key(it): it for it in existing if item_key(it)}
-            for it in new_items:
-                k = item_key(it)
-                if k and k in index:
-                    old = index[k]
-                    for field in ("title", "title_en", "url", "meta", "summary", "category", "cat_zh", "score"):
-                        val = it.get(field)
-                        if val not in (None, "", 0):
-                            old[field] = val
-                else:
-                    existing.append(it)
-                    if k:
-                        index[k] = it
-            archive["reports"][d] = sorted(existing, key=lambda x: x.get("score", 0), reverse=True)
+        merge_items(archive, d, new_items)
     with open(ARCHIVE, "w", encoding="utf-8") as f:
         json.dump(archive, f, ensure_ascii=False, indent=1)
     out_path = os.path.join(SITE_DIR, "index.html")

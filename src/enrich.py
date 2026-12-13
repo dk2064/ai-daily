@@ -18,6 +18,7 @@
   python src/enrich.py --list-models   # 列出账号可用模型
 """
 import argparse
+import datetime
 import json
 import os
 import re
@@ -28,7 +29,7 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from config import LATEST_JSON
+from config import LATEST_JSON, ARCHIVE_JSON
 
 DEFAULT_BASE = "https://discovery-api.intern-ai.org.cn/v1"
 DEFAULT_MODEL = "deepseek-v4.1-flash-1017"
@@ -181,12 +182,118 @@ def enrich_one(it):
     raise RuntimeError(last_err or "unknown error")
 
 
+def has_zh(s):
+    return bool(re.search(r"[\u4e00-\u9fff]", s or ""))
+
+
+def needs_zh(it):
+    if it.get("summary_zh"):
+        return False
+    title = it.get("title_zh") or it.get("title") or ""
+    summary = it.get("summary_zh") or it.get("summary") or ""
+    return not (has_zh(title) and has_zh(summary))
+
+
+def apply_result(it, res):
+    # 保留英文原文，主展示字段切到中文
+    if not has_zh(it.get("title", "")) and not it.get("title_en"):
+        it["title_en"] = it.get("title", "")
+    if not has_zh(it.get("summary", "")) and not it.get("summary_en"):
+        it["summary_en"] = it.get("summary", "")
+    it["title_zh"] = res.get("title_zh") or it.get("title_zh") or it.get("title", "")
+    it["summary_zh"] = res.get("summary_zh") or it.get("summary_zh") or it.get("summary", "")
+    it["title"] = it["title_zh"]
+    it["summary"] = it["summary_zh"]
+
+
+def process_targets(targets, label):
+    if not targets:
+        print(f"[done] {label}: 0 条")
+        return 0
+    print(f"[info] {label}: {len(targets)} 条待解读")
+    done = 0
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        futs = {ex.submit(enrich_one, it): it for it in targets}
+        for fut in as_completed(futs):
+            it = futs[fut]
+            try:
+                res = fut.result()
+                apply_result(it, res)
+                done += 1
+                print(f"[{done}/{len(targets)}] OK {it.get('source', '')} | {it.get('title', '')[:40]}")
+            except Exception as e:  # noqa: BLE001
+                print(f"[warn] {it.get('source', '')} | {it.get('title', '')[:30]} 失败：{e}")
+    return done
+
+
+def save_json(path, data):
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+
+
+def enrich_latest(args):
+    path = str(LATEST_JSON)
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    items = data.get("items") or []
+    targets = [it for it in items if args.force or needs_zh(it)]
+    if args.limit:
+        targets = targets[: args.limit]
+    if args.dry_run:
+        if targets:
+            print(build_prompt(targets[0]))
+        else:
+            print("[dry-run] latest 没有需要处理的条目")
+        return 0
+    done = process_targets(targets, "latest")
+    if targets:
+        save_json(path, data)
+        print(f"[done] latest enriched {done}/{len(targets)} -> {path}")
+    return done
+
+
+def enrich_archive(args):
+    path = str(ARCHIVE_JSON)
+    if not os.path.exists(path):
+        print("[skip] archive 不存在")
+        return 0
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    reports = data.get("reports") or {}
+    since = datetime.date.today() - datetime.timedelta(days=30)
+    targets = []
+    for ds in sorted(reports.keys()):
+        try:
+            d = datetime.date.fromisoformat(ds)
+        except ValueError:
+            continue
+        if d < since:
+            continue
+        for it in reports[ds]:
+            if needs_zh(it):
+                targets.append(it)
+    if args.limit:
+        targets = targets[: args.limit]
+    if not targets:
+        print("[done] archive: 0 条")
+        return 0
+    done = process_targets(targets, "archive")
+    if targets:
+        save_json(path, data)
+        print(f"[done] archive enriched {done}/{len(targets)} -> {path}")
+    return done
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--limit", type=int, default=0, help="只处理前 N 条")
-    parser.add_argument("--force", action="store_true", help="已有 summary_zh 也重写")
+    parser.add_argument("--limit", type=int, default=0, help="每类最多处理 N 条（调试）")
+    parser.add_argument("--force", action="store_true", help="latest 中已有中文也重写")
     parser.add_argument("--dry-run", action="store_true", help="只打印 prompt，不发请求")
     parser.add_argument("--list-models", action="store_true", help="列出可用模型")
+    parser.add_argument("--archive", action="store_true", help="只补归档里缺中文的条目")
+    parser.add_argument("--no-archive", action="store_true", help="只处理 latest，不补归档")
     args = parser.parse_args()
 
     if not API_KEY:
@@ -209,45 +316,12 @@ def main():
         return 0
     print(f"[info] base={BASE_URL} model={MODEL}")
 
-    path = str(LATEST_JSON)
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
-    items = data.get("items") or []
-    targets = []
-    for idx, it in enumerate(items):
-        if not args.force and it.get("summary_zh"):
-            continue
-        targets.append((idx, it))
-    if args.limit:
-        targets = targets[: args.limit]
-
-    if not targets:
-        print("[done] 没有需要处理的条目")
-        return 0
-    if args.dry_run:
-        print(build_prompt(targets[0][1]))
-        return 0
-
-    print(f"[info] {len(targets)}/{len(items)} 条待解读")
-    done = 0
-    with ThreadPoolExecutor(max_workers=3) as ex:
-        futs = {ex.submit(enrich_one, it): (idx, it) for idx, it in targets}
-        for fut in as_completed(futs):
-            idx, it = futs[fut]
-            try:
-                res = fut.result()
-                it.update(res)
-                done += 1
-                label = res.get("title_zh") or it.get("title", "")
-                print(f"[{done}/{len(targets)}] OK #{idx + 1} {it.get('source', '')} | {label[:40]}")
-            except Exception as e:  # noqa: BLE001
-                print(f"[warn] #{idx + 1} 失败：{e}")
-
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=1)
-    os.replace(tmp, path)
-    print(f"[done] enriched {done}/{len(targets)} -> {path}")
+    if args.archive:
+        enrich_archive(args)
+    else:
+        enrich_latest(args)
+        if not args.no_archive:
+            enrich_archive(args)
     return 0
 
 
