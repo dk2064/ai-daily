@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>AI 热点日报</title>
+<link>https://ws-e7f53a82d7af748a.lightvela.tech/</link>
+<description>每日 AI 热点聚合与深度解读</description>
+<item><title>对「AI」说不：Mastodon 创始人公开列出的反 AI 清单</title><link>https://eugenrochko.com/robots</link><description>Mastodon（去中心化社交网络）创始人 Eugen Rochko 发布了一篇「活的宣言」，系统阐述他对使用和消费「AI」的抵制立场。他特意给「AI」加上引号，认为这只是 LLM 公司营销包装的名词，真正的讨论对象是大语言模型技术本身。他自称拥有计算机科学学位、12 岁开始编程、领导 Mastodon 十年，并非技术盲目的反对者。
+
+文章把反对理由分为三大类。伦理层面：LLM 的训练数据是对创作者作品的「工业规模露天开采」，违背了人们公开分享作品的初衷，已经造成创作者收紧分享、加设付费墙的寒蝉效应；LLM 是能源的极不负责任的使用，在气候变化的时代用远超传统手段的算力产出可能毫无意义的结果，</description><pubDate>2026-12-03</pubDate></item>
+<item><title>WireGuard v2 与后量子加密路线图公布，附带 AI 安全新发现</title><link>https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html</link><description>WireGuard VPN 的作者 Jason Donenfeld 在官方邮件列表发布长文，公布了 WireGuard 项目的多个重大动向：后量子安全的 WireGuard（Post Quantum WireGuard）、WireGuard v2，以及一系列进行中的安全研究发现。WireGuard 是 Linux 内核主线内置的现代 VPN 协议，被广泛用于个人与企业的加密隧道，此次更新属于底层安全基础设施的重量级迭代。
+
+后量子版本的核心动机是「先存后解」威胁：攻击者今天截获加密流量，等未来量子计算机成熟后再解密。业界（包括 Google、Signal、OpenSSH）已陆续在密钥交换中混入</description><pubDate>2026-12-03</pubDate></item>
+<item><title>OpenAI 经济研究：企业对前沿推理模型的需求 7 个月翻了 3 倍</title><link>https://openai.com/index/the-demand-for-frontier-intelligence</link><description>OpenAI 经济研究团队发布报告《The demand for frontier intelligence》，基于对今年 GPT-5.5（4 月）、GPT-5.6（7 月）、GPT-6（9 月初）三个模型家族发布前后企业用户行为的分析，量化了「前沿推理模型」在企业内的真实使用曲线。核心结论：4 月 20 日至 11 月 22 日期间，每个活跃企业用户每周发给大型推理模型的请求数增长 3.5 倍，而总体请求数仅增长 1.4 倍——前沿模型的使用增速远超整体。
+
+结构性发现有三：企业用户整体在向前沿模型迁移；技术岗位（工程、IT、研究部门）使用强度最高，研究部门发往前沿模型的消息占比是平均水平的</description><pubDate>2026-12-03</pubDate></item>
+<item><title>OpenAI 与 Salesforce 深化合作：CRM 工作流全面接入 ChatGPT</title><link>https://openai.com/index/expanding-our-salesforce-partnership</link><description>OpenAI 宣布与 Salesforce 扩大合作：增强版 Salesforce 插件进入 beta，把 Sales Cloud、Marketing Cloud 和 Revenue Cloud 的工作流直接带进 ChatGPT，同时 Salesforce 将向其全部开发者和知识工作者开放 ChatGPT Enterprise 与 Codex，并基于 OpenAI 模型构建更多自家产品。这是继微软、Notion 等之后，企业软件巨头与 ChatGPT 的又一次深度绑定。
+
+具体形态：销售团队可以在 ChatGPT 里用语音讨论客户信息，把持续性工作委派给 dots（OpenAI 的主动式个人代</description><pubDate>2026-12-03</pubDate></item>
+<item><title>OpenAI 主动式代理 dots 全球开放：ChatGPT Plus 用户即可使用</title><link>https://openai.com/index/bringing-dots-to-more-people-in-chatgpt</link><description>OpenAI 宣布把 dots——能在对话之间持续推进工作的主动式个人 AI 代理——扩展到全球 ChatGPT Plus 用户，并新覆盖欧洲经济区（EEA）、英国和瑞士；目前 Plus、Pro、Business Standard/Premium 均可用，Enterprise 默认开启。这标志着「主动式代理」从企业高端套餐下沉到个人订阅层。
+
+官方描述的使用场景：生活中，dot 会发现网费异常上涨并主动找更便宜的方案；注意到几周前买的电视降价 300 美元、查证商店价格保护政策并在用户批准后发起退款；跨网站盯租房房源；协调志愿活动的排班冲突；帮副业建网站、做宣传视频并持续寻找客源。工作中，do</description><pubDate>2026-12-03</pubDate></item>
+<item><title>GameMaker 采纳 Godot 的 AI 贡献政策：人类必须是第一和最后一道关</title><link>https://gamemaker.io/en/blog/gamemaker-ai-contributions</link><description>GameMaker（拥有 30 年历史的 2D 游戏引擎，近年转为源码可得模式）官方博客宣布，正式采纳 Godot 引擎项目制定的 AI 贡献指南，以在开放源代码的同时应对生成式 AI 带来的低质量贡献洪流。作者 Russell Kay 明确表态：「人类开发者应当站在软件开发的最前沿，人类必须是 GameMaker 贡献的第一站和最后一站」——所有架构、规划、修复与批准都必须有人类把关。
+
+政策同时驳斥了「不再手写代码」的行业论调，承诺不把 AI 工作流强加给用户：不会移除编辑器换成聊天机器人，「角色跳多高」这种创意决策不该被自动化，代码、美术、音频的实验与失败是创作过程的一部分。文章承认 A</description><pubDate>2026-12-03</pubDate></item>
+<item><title>桑德斯在参议院宣布 AI 为「国家紧急状态」，呼吁国会阻止灾难</title><link>https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity/</link><description>美国参议员 Bernie Sanders（佛蒙特州，独立派）在参议院发言，正式宣布 AI 是「国家紧急状态」，呼吁国会立法防止「人类灾难」。他引用顶级专家的警告称该技术「有可能消灭全人类」，而国会却放任其在没有任何基本安全保障的情况下开发部署。他还在社交媒体上写道：「研发 AI 数十年的创造者自己都说该技术有很大概率消灭人类。叫我激进也好，但我认为人类必须保留对这颗星球的控制权。」
+
+发言时机极具政治意味：正值英伟达 CEO 黄仁勋在国会山接受近 12 小时闭门质询（涉华芯片流向、与被指为中国间谍者的关系等），AI 议题处于国会舆论中心；黄仁勋周四还将在参议院银行委员会公开作证。桑德斯还引用了</description><pubDate>2026-12-03</pubDate></item>
+<item><title>Perplexity 击退「自主 AI 黑客」：开源攻击框架 Cairn 瞄准模型令牌</title><link>https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/</link><description>Perplexity 发布详细事后分析报告：11 月第一周，公司遭遇了一场持续的 AI 驱动网络攻击并成功将其击退。攻击模式在宏观上并不新鲜——攻击者先花几天安静地收集凭据，然后向 Perplexity 服务器发起大量权限提升尝试，目标是劫持其 Amazon Bedrock（可调用前沿模型的云服务）账户。
+
+真正的看点有二。第一，Perplexity 定位到了指挥此次攻击的命令与控制（C2）服务器，且该服务器暴露在公网，因此获得了一份罕见的完整攻击视图。第二，攻击使用的是名为 Cairn 的开源 harness，与近几周制造大量麻烦的 Artex 攻击框架同类——即「自主 AI 攻击代理」已从</description><pubDate>2026-12-03</pubDate></item>
+<item><title>Sonar CEO：AI 软件工厂仍离不开人类，代码多了信心却更稀缺</title><link>https://techcrunch.com/2026/12/02/ai-software-factories-still-need-human-help-says-sonar-ceo-tariq-shaukat/</link><description>在 Andrew Ng 的 DeepLearning.AI 于纽约主办的 AI Dev 大会上，Sonar（代码质量与安全平台 SonarQube 的母公司）CEO Tariq Shaukat（前 Google Cloud 总裁）发表开幕演讲并接受采访，核心论点直指 AI 编程的信任危机：「代码如今泛滥，但信心从未如此稀缺。」在展示环境里 AI 编程显得无所不能，但「一旦进入任何稍微复杂的环境，问题就出现了——模型可以验证一小段代码，却无法验证一百万行代码」。
+
+他承认「软件工厂」（agent 自动化流水线式开发）模式在 AI 开发者中极受欢迎，但强调让工厂有效运转需要对核心模型、外围 har</description><pubDate>2026-12-03</pubDate></item>
+<item><title>黄仁勋国会闭门作证近 12 小时：承认芯片流入中国、被万斯施压复职</title><link>https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/</link><description>英伟达 CEO 黄仁勋在众议院外交事务委员会与众议院中共问题特设委员会领导人面前接受了近 12 小时的闭门质询，话题包括他与被指认为中国间谍的 Alice Huang 的关系、AI 芯片流向中国的问题，以及他近期被复职 CEO 的过程。质询中他承认：确实有部分英伟达芯片流向了中国——这与他在 2025 年「没有证据表明任何 AI 芯片被转移」的宣誓证词形成直接矛盾；他在书面证词中还称，据其所知 Megaspeed 未向中国转移芯片，英伟达也未在知情情况下出售受限芯片。报道还披露，黄仁勋作证称副总统 JD Vance 曾向英伟达董事会施压要求让他复任 CEO。
+
+后续进程密集：英伟达总法律顾问 </description><pubDate>2026-12-03</pubDate></item>
+<item><title>Instagram 收紧未标注的逼真 AI 内容：不披露将限流、取消推荐</title><link>https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/</link><description>Instagram（Meta 旗下）宣布新规：凡「可能被误认为真实照片」的 AI 生成内容，必须带有 AI 披露标签；明显风格化的内容（卡通、数字艺术）或仅经轻微 AI 修改的内容则不要求标注。配套处罚是流量层面的：未正确披露的逼真 AI 内容将被限制传播，不再有资格推荐给新受众。Meta 强调 AI 标签本身是信息性的，不影响正常分发——只有「不标注」才触发限制。
+
+出台背景是 AI 生成图像与真实照片的边界肉眼难辨，用户对「眼见为实」的信任正在崩塌，平台面临真实性危机与监管（欧盟 AI Act 对深度伪造披露的强制要求）双重压力。Meta 此前的主要手段是自动检测并打上「AI 生成」标签，</description><pubDate>2026-12-03</pubDate></item>
+<item><title>英伟达 GTC 华盛顿：物理 AI 时代，美国工厂复兴=人机协作</title><link>https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/</link><description>在黄仁勋缺席的情况下，英伟达物理 AI 模拟副总裁 Rev Lebaredian 在 GTC 华盛顿站代表公司发声，主题是「上一波技术浪潮是数字的，下一波是物理的」。他宣布了多项发布：面向人形机器人与导航的全新开放模型、一款通过安全认证的机器人芯片，以及与 Agile Robots 合作打造的研究型人形机器人。
+
+他的论证框架：超级智能（SI）的运行依赖能源与基础设施的大规模扩建，而这场基建本身就是增长引擎——过去一年美国在 SI 基础设施上的投资超过 6000 亿美元，贡献了 2025 年美国 GDP 增长的 25%，支撑 550 万个新增就业岗位。随着 SI 从知识工作延伸到工厂车间，「美</description><pubDate>2026-12-03</pubDate></item>
+<item><title>新基准揭穿多模态 Agent 短板：找得到证据，用不好证据</title><link>http://arxiv.org/abs/2612.02456v1</link><description>arXiv 论文《Knowing Where Is Not Enough: Evaluating Multimodal Evidence Acquisition》提出一个新的评测维度：过去对 agentic search（代理式搜索）的端到端评测，把「发现相关来源」和「获得证据、用于推理」混在一起，导致失败原因难以归因。该工作将证据获取拆解出来单独度量，发现模型即使找对了来源，在主动采集证据（如定向观察、放大细节、按需取数）以支撑推理与决策的环节仍大量失败。
+
+这类研究与 2026 年「Agent 年」的痛点直接对应：多模态 agent（看图、看视频、操作 UI）在真实任务中的失败，常常不是「</description><pubDate>2026-12-03</pubDate></item>
+<item><title>SeqSC：序列级分数中心化让离线策略 LLM 强化学习零崩溃</title><link>http://arxiv.org/abs/2612.02448v1</link><description>arXiv 论文（作者 Ruixiang Zhang）解决 LLM 强化学习的工程痛点：rollout 引擎与训练引擎之间的数值差异会给策略梯度引入漂移（drift），严重时导致训练崩溃。此前的分数中心化（SC）在 token 级别消除漂移，但对序列级 RL 方法（整条回复只用一个有界重要性比率的加权方式，如 Seq-TIS、GSPO、TOPR）漂移依然显著，因为每个 token 的偏移都会改变序列比率。
+
+论文提出序列级分数中心化（SeqSC）：对每个 token 减去「期望加权分数」，使中心化对任意策略与采样器都精确成立；用「均值为 1 的运行比率的可选停止（optional stoppi</description><pubDate>2026-12-03</pubDate></item>
+<item><title>WASD：让「写作 Agent」改写机器人的「梦境」来纠正动作</title><link>http://arxiv.org/abs/2612.02446v1</link><description>arXiv 论文《WASD: Writing Agents Steer Dreams》提出一种组合两类 AI 的轻量接口：通用 agent（LLM）擅长空间与任务推理但太慢，无法做闭环控制；机器人基础模型（RFM）/世界动作模型（WAM）能以控制频率执行但出分布状态就失灵。WASD 的思路是让 agent 选择性地「改写」WAM 想象出的未来（predicted future），从而引导机器人行为——即用文本编辑梦境而非直接控制电机。
+
+效果：该接口跨 WAM 通用，比用语言纠正同样问题的恢复成功率高 15.3 个百分点。两个变体：WASD-Zero 无需训练，agent 在执行前和执行中各读</description><pubDate>2026-12-03</pubDate></item>
+<item><title>SpatialPaw：免训练的 3D 空间推理代理，把重活外包给外部模块</title><link>http://arxiv.org/abs/2612.02447v1</link><description>KAIST 与 NVIDIA 合作的 arXiv 论文《SpatialPaw》针对多步空间 agent 的效率问题：现有方法靠 VLM 在多轮中规划并生成工具调用代码来完成 3D/4D 推理，多轮解码与工具延迟沉重，轻量级 VLM 更是容易陷入代码错误无法恢复、重复感知调用、误读视觉输出的困境。
+
+SpatialPaw 是免训练框架：把 3D 空间计算从 VLM「外包」给外部确定性模块。VLM 只需一次性选择相关物体、关键帧与视角，模块计算出 3D 位置与运动后压缩成紧凑的文本图（text graph），VLM 预填充一次（视频+问题+文本图）后直接给出答案——用「单次直接回答」取代多轮代码生</description><pubDate>2026-12-03</pubDate></item>
+<item><title>Freehand：「苦涩教训」降临 Agent 框架——手写脚手架终将被通用方法超越</title><link>http://arxiv.org/abs/2612.02442v1</link><description>arXiv 论文《Freehand: The Bitter Lesson Comes to Agent Harnesses》把 Rich Sutton 的「苦涩教训」（Bitter Lesson：人为注入的领域知识短期有效、长期终被通用方法超越）应用到 agent harness（代理外围框架）层面。论文指出：主流 harness（如各类 agent 框架的工具编排、提示模板、工作流硬编码）预设了大量人工设计的策略结构，短期看提升了可靠性，但正在被模型自身通用能力的增长所超越。
+
+「Freehand」的含义即「放开手」：减少 harness 里的手写脚手架，让更强的模型直接裸奔完成任务。这一论</description><pubDate>2026-12-03</pubDate></item>
+<item><title>Scale AI 新基准：AI 还「太懒」，递归自我改进暂时不用担心</title><link>https://www.wired.com/story/dont-panic-ai-is-still-too-lazy-to-improve-itself-for-now/</link><description>WIRED 报道：就在 Anthropic CEO Dario Amodei 呼吁全行业限制「递归自我改进」（RSI，AI 自己开发更强的 AI、形成失控正反馈）数天后，Scale AI 发布的新基准 RSI Bench 给出了泼冷水式的数据——当今最先进的模型尚不具备启动这种反馈循环所需的技能。与优秀的人类研究者相比，AI 模型普遍缺乏创造力、爱走捷径、遇到困难容易放弃，在基准测试中难以独立完成「改进 AI 系统本身」这类任务，尽管其能力在快速进步。
+
+文章标题「别恐慌：AI 还太懒，暂时无法自我改进」概括了结论的降温性质：RSI 的存在性担忧是真实的研究议题，但当前的工程现实距离「模型自主</description><pubDate>2026-12-03</pubDate></item>
+<item><title>欧盟禁令形同虚设：Deepfake「脱衣」应用在欧洲仍可正常使用</title><link>https://www.wired.com/story/deepfake-nude-ban-in-europe-not-working/</link><description>WIRED 报道：根据欧盟 AI Act 的新规，自本周三起，可未经同意将他人图片「脱衣」的 AI 应用被禁止进入欧盟市场，除非内置足以阻止生成非自愿亲密内容与儿童性虐待材料的技术保障。但研究者的审计发现，最流行的若干「nudify」网站对欧盟用户依然畅通无阻——禁令落地一周即被证明执行力薄弱。
+
+新规由欧洲议会 6 月批准，立法初衷是保护女性与儿童免受这一新兴滥用形式的伤害。问题出在执行：这类网站多以离岸注册、加密货币收款、频繁换域名的方式运营，欧盟缺乏跨国下架的快速机制；应用商店层面的下架也不彻底，网页端访问仍在。审计机构据此指出「纸面禁令」与现实之间的巨大落差。
+
+争议点：支持监管者认为</description><pubDate>2026-12-03</pubDate></item>
+<item><title>WIRED：本地运行 AI 或许能一次性解决隐私、安全与垄断难题</title><link>https://www.wired.com/story/ai-has-so-many-problems-local-ai-might-solve-them-all/</link><description>WIRED 的评论文章提出一个反主流叙事的方案：与其忍受云端 AI 的黑客风险、隐私泄露、内容审查与巨头垄断，不如把模型跑到本地设备上。随着开源权重模型（如本文语境中的多家开放权重模型）能力逼近闭源前沿、消费级硬件（大显存 GPU、Apple Silicon、NPU）算力增长，「本地 AI」从极客玩具变成可用选项。
+
+文章列举本地化的多重收益：数据不出设备，隐私与合规问题结构性消失；不依赖单一公司账号与服务条款，免受封号、涨价、功能下线、审查策略突变的影响；在 AI 攻击激增（如本周 Perplexity 事件）的背景下，缩小攻击面；对开发者则是可控、可复现的实验环境。
+
+现实约束与争议：本地</description><pubDate>2026-12-03</pubDate></item>
+<item><title>Anil Dash：AI「末日准备」——普通人如何为中期风险做准备</title><link>https://anil.recoil.org/notes/ai-prepping</link><description>知名技术评论者 Anil Dash（Glitch 联合创始人）发布随笔《AI prepping for the medium term》。「prepping」一词借自末日准备者（preppers）文化，但他主张的是理性版本：不为文明崩溃做准备，而是为 AI 在未来几年内持续冲击就业、信息生态与技术行业的中期情景做务实的个人与机构准备。
+
+他的核心观点（结合其一贯立场）：与其争论 AI 是否会「取代人类」，不如假定能力持续提升但落地混乱——部分工作被压缩、部分被重组、信息环境被 AI 生成内容稀释。个人应建立不依赖单一 AI 供应商的技能与工具组合，重视可验证的真实技能与线下网络；机构与政策层面</description><pubDate>2026-12-03</pubDate></item>
+<item><title>Simon Willison：让 LLM 写代码画图，比专用图像模型更好用</title><link>https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/</link><description>知名开发者 Simon Willison 撰文指出 2026 下半年前沿 LLM 的一个趋势：它们在视觉推理与创意「设计」上的能力大幅超越前代，向文本模型要一张 2D 图（甚至 3D 模型）往往能得到实用乃至美观的结果。关键优势在于「图是由代码定义的」：SVG/HTML/程序化生成的图像可以被人和模型继续精确编辑，避免文生图模型「越改越怪」的迭代地狱。
+
+他以 Gemini 4 Neon 为例：要求生成一张 promoting 卡卡鹦鹉恢复项目的海报，风格为 1970 年代平面设计，经少量迭代即得到专业质感的结果（他还提到 AI Studio 不渲染 SVG、模型自己看不到视觉效果，需要外部渲</description><pubDate>2026-12-03</pubDate></item>
+<item><title>Simon Willison 盘点：十二个月里 LLM 的三个拐点</title><link>https://simonwillison.net/2026/Nov/24/llm-inflection-points/</link><description>Simon Willison 发布其 AI Engineer Code Summit 主题演讲的文字版，梳理了过去十二个月 LLM 与编码 agent 能力的三个重大拐点。第一个拐点是 2025 年 11 月 24 日 Claude Opus 4.5 发布一周年：Anthropic 当时宣称该模型「能在无人搀扶下处理歧义、权衡取舍，能独立定位复杂多系统 bug 并给出修复」，Willison 回顾确认这些说法经得起检验——这是第一个他感觉「默认结果就是对的」的模型。
+
+虽然抓取受限无法呈现全部三个拐点的细节，但结合其长期写作脉络：后续拐点围绕长时程自主 agent 的可靠性跃迁、以及模型视觉/</description><pubDate>2026-12-03</pubDate></item>
+<item><title>GPT-6.2 Astra 22 分钟破解历史悬案：匿名 1808 年素描本作者归位</title><link>https://simonwillison.net/2026/Nov/24/astra-historical-mystery/</link><description>历史学教授 Mark Humphries 发布案例研究：GPT-6.2 Astra 仅凭少量提示，在 22 分钟内自主确认了耶鲁大学 Beinecke 图书馆收藏的一本匿名 1808 年素描本的作者身份，全程只用公开可得的一手与二手史料。过程中模型找到了一篇几乎无人知晓的档案文献，先预测「若查阅将能验证假设」，随后果然验证成立——且这个新发现本身对加拿大史与毛皮贸易史学者都有独立价值。
+
+关键推理链：Astra 在档案中找到一份日记记录，提到 vicomte de Chabot 在素描本中提到的某个日期前五天到访附近河流，进而推断 Chabot 的旅行日志（需向 Cleveland State</description><pubDate>2026-12-03</pubDate></item>
+<item><title>AWS 首个开源前沿模型 Amazon Ergo 发布：1.1 万亿参数、2200 token/s</title><link>https://www.qbitai.com/2026/12/514404.html</link><description>在 re:Invent 2026 大会上，亚马逊云科技高级副总裁 Peter DeSantis 出人意料地发布了公司首个开源前沿模型 Amazon Ergo，被量子位称为「美版 DeepSeek 时刻」。技术规格：MoE 架构、总参数量 1.1 万亿、每 token 激活 550 亿、上下文窗口 100 万 token、最大输出 128K。性能：在 DeepSWE、AutomationBench-AA 两项测试中位列参评模型第二（仅次于 Kimi K3.1 Pro），超过 Claude Opus 5.5 与 GPT-6 Astra；7 项编程能力测试全部拿下美国开放权重模型第一。
+
+最抓眼的是</description><pubDate>2026-12-03</pubDate></item>
+<item><title>OmAI 联汇完成新一轮融资，加码端侧「物理 AI」基础模型</title><link>https://www.qbitai.com/2026/12/514400.html</link><description>国内多模态 AI 公司 OmAI 联汇宣布完成新一轮融资，由多家产业资本与专业机构共同投资——这是继今年 8 月数亿元融资后，年内再次获得资本加持。公司定位「端侧原生多模态基础模型」，主攻从数字智能走向物理智能的落地。
+
+技术叙事：自 2020 年起深耕跨模态统一表征、开放词汇感知、流式视频理解、空间推理与自主决策，构建 VLX 端侧原生多模态基础模型体系。今年 11 月发布的 VLX-Seek 1.6 以 3B 参数在公开测试条件下宣称超越多款 30B 以上的国际领先多模态大模型，同时大幅降低 token 消耗。商业路径：从 AI PC、IoT 等静态终端拓展到无人机、四足机器人等动态终端，</description><pubDate>2026-12-03</pubDate></item>
+<item><title>量子位 MEET2027 智能未来大会倒计时 7 天：议题瞄准技术收敛方向</title><link>https://www.qbitai.com/2026/12/514391.html</link><description>量子位宣布其年度大会 MEET2027 智能未来大会将于 12 月 9 日举行（倒计时 7 天），主题「智行合一·驭见未来」，分上午「智·开新局」与下午「行·见真章」两个篇章。阵容包括中科院自动化所副总工程师王金桥、中欧国际工商学院方跃教授等学界代表，以及百度、蚂蚁集团、商汤科技、昆仑万维、网易有道等大厂领军者，还有面壁智能、无问芯穹、原力灵机、光轮智能等创业公司。
+
+议题设计直接对准当下最前沿的争论点：递归自我改进（RSI）与通用循环模型、物理 AI 与具身智能、国产异构算力、AI4S 与量子计算、端侧智能「撞线前夜」等——无问芯穹 CEO 夏立雪将谈面向 RSI 的下一代 AI 基础设施，</description><pubDate>2026-12-03</pubDate></item>
+<item><title>蔚来连续四季度盈利：Q3 经调整净利 8.4 亿，单车均价涨 6 万</title><link>https://www.qbitai.com/2026/12/514369.html</link><description>蔚来发布三季度财报：单季营收 339.55 亿元（同比 +55.8%），经调整净利润 8.4 亿元创历史新高，现金储备增至 630 亿元，已连续四个季度实现经调整经营利润为正。三季度交付 109178 辆（同比 +25.4%），前三季度累计超 30 万辆。结构亮点：单车平均销售收入约 28.21 万元，较去年同期提高 6.16 万元——主力是 ES8（大型 SUV 累计零售冠军，交付破 17 万）与 ES9（50 万元以上纯电销量连续 5 个月第一）；主品牌中国市场平均成交价超 43 万元，比奔驰高 15%、比宝马高 40%、比奥迪高 65%。乐道、萤火虫两个低价子品牌贡献超四成销量但未稀释主</description><pubDate>2026-12-03</pubDate></item>
+<item><title>黄仁勋缺席 GTC 华盛顿，英伟达照发开源大招：Nemotron 4 主攻 Coding 与 Agent</title><link>https://www.qbitai.com/2026/12/514331.html</link><description>黄仁勋首次缺席自家 GTC 华盛顿站（正值其国会作证风波），重磅发布由副总裁们完成：新一代旗舰开源模型 Nemotron 4 家族亮相，主打长时间运行的编程智能体（long-running coding agents）。家族三档：Ultra（最强、最贵，擅复杂推理与高级任务规划）、Super（主攻 Coding、企业知识工作与长程 Agent，吞吐量最高达同类 5 倍，预计明年初率先推出）、Lightning（成本最低，面向大批量高频任务）。同时首次推出 8B 决策专用模型 Nemotron 3.5 Decision——负责决定该用哪个工具、找哪个模型、何时动用昂贵推理算力。
+
+战略语境：英伟</description><pubDate>2026-12-03</pubDate></item>
+<item><title>Proton CEO 骂员工「失败者思维」风波：AI 落地首先是组织设计问题</title><link>https://cottageindustry.ai/p/ai-adoption-is-an-org-design-problem</link><description>Cottage Industry 的 Kevin Mannix 撰文以 Proton 事件切入：这家以安全与隐私著称的公司因 404 Media 曝光陷入内外风波——CEO 空降到一线反驳员工的 AI 怀疑论，员工建议某些安全流程继续人工测试而非交给 AI，CEO 的回应相当粗暴（「那是胡扯，是失败者思维」）。作者认为无论你同不同意其观点，这条「小公司内部争吵」能成为新闻本身就说明公众对「AI 落地翻车」故事的饥渴——Proton 成了职场 AI 冲突的又一导火索。
+
+文章核心论点：AI 采纳本质上是一个组织设计（org design）问题，而非技术问题。传统组织变革的经验——渐进试点、尊重一</description><pubDate>2026-12-03</pubDate></item>
+<item><title>Google 发布 Gemini 4 Live 与 Live Translate：实时多模态交互落地</title><link>https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/</link><description>Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate（抓取正文受限，基于官方发布标题与背景信息概述）。「Live」系列指向 Gemini 的实时多模态交互能力：低延迟的语音/视频流式对话，以及实时翻译场景——用户可与模型进行自然节奏的实时对话，模型在对话中即时翻译，目标是对标并突破传统语音助手「一问一答」的交互模式。
+
+在 2026 年的竞争格局下，实时多模态是各家必争的入口能力：OpenAI 的语音模式、亚马逊 Ergo 强调的速度、英伟达的物理 AI 都指向「低延迟、常驻、可打断」的交互体验。Google 的差异化通常在于与 Android 生</description><pubDate>2026-12-03</pubDate></item>
+<item><title>AI 攻击潮压垮安全公司：忙到开始拒接受害客户</title><link>https://www.msn.com/en-us/news/other/ar-AA2ixkub</link><description>MSN 转载报道：随着 AI 驱动攻击的规模与速度激增，多家网络安全公司已不堪重负，开始拒接新的受害客户——事件响应（IR）团队被大量涌入的 AI 攻击事件淹没，行业出现事实上的「服务配给」。这与本周 Perplexity 公开的自主 AI 黑客事件（开源攻击框架 Cairn/Artex 被批量复用）互为印证：攻击的边际成本趋近于零，而防御端的人力响应仍是稀缺资源。
+
+供需失衡的结构性原因：AI 让攻击可以全天候并发、自动寻找与利用漏洞，单个攻击的技术门槛下降但总量暴增；防守方事件响应仍高度依赖资深专家，产能无法线性扩张。结果是最需要帮助的中小组织反而最难买到服务。
+
+争议/讨论点：解决方案之</description><pubDate>2026-12-03</pubDate></item>
+<item><title>SubQSavant 宣称 400 万上下文窗口：长上下文军备竞赛再添玩家</title><link>https://subq.ai/</link><description>SubQSavant 是 SubQ 公司官网主推的大上下文 LLM 产品，宣称拥有 400 万 token 的上下文窗口（抓取正文受限，基于官网标题与产品定位概述）。在主流模型上下文普遍处于百万级（如 Amazon Ergo 的 100 万）的当下，400 万 token 意味着可以一次性装入数千万字级别的代码库、完整档案库或长视频转写。
+
+长上下文的真实价值与争议并存：支持者认为「装得下就答得准」，超长上下文可免去复杂的 RAG 检索管线，在代码库理解、法律尽调、历史档案研究（如本周 GPT-6.2 Astra 的史料案例）等场景直接受益；批评者则长期指出「大海捞针」测试之外的衰减问题——上</description><pubDate>2026-12-03</pubDate></item>
+<item><title>《Rights Monster》报告：给 AI 人格既无科学依据也将是灾难</title><link>https://therightsmonster.org/</link><description>Erik Hoel（作家、神经科学背景，Bicameral Labs）与 Future of Life Institute 联合创始人 Anthony Aguirre 发布 27 页工作报告《The Rights Monster: Legal, Ethical, and Scientific Problems with AI Personhood》（2026 年 11 月）。核心论点：人类文明建立在「人格（personhood）」概念之上，而给前沿 AI 系统授予人格在科学上无依据、在后果上是灾难性的。
+
+论证路径（据报告目录与摘要）：从神经科学的意识理论出发，讨论现有科学能否判定 AI 意识</description><pubDate>2026-12-03</pubDate></item>
+<item><title>艺术家因 AI 抓取与「AI 垃圾」成批退出 Instagram 和 Facebook</title><link>https://www.cnn.com/2026/11/26/tech/artists-meta-ai-slop-instagram-facebook</link><description>CNN 报道（11 月 26 日）：一批艺术家正成批退出 Instagram 与 Facebook，原因是对 Meta 用其作品训练 AI 的担忧，以及对平台上 AI 生成内容（slop）泛滥的不满。Meta 的数据政策允许用用户公开内容训练模型，且退出选项有限；与此同时，AI 生成的低质内容挤占推荐流，真人创作者的触达与变现双双受压。
+
+这与本周两则新闻构成完整链条：Instagram 宣布对未披露的逼真 AI 内容限流（平台开始纠偏），而 Rochko 的「反 AI 宣言」描述的「创作者收紧分享、加设付费墙」的寒蝉效应正在 Meta 平台上以「退出」的形式兑现。
+
+争议点：有人认为艺术家的</description><pubDate>2026-12-03</pubDate></item>
+<item><title>OpenAI 与 AWS 在 re:Invent 上扩大合作：Cyber 模型上架 Bedrock</title><link>https://openai.com/index/openai-aws-reinvent-2026</link><description>【背景】OpenAI 长期只通过自家产品与 Azure 服务企业客户，而 AWS 的 Bedrock 平台此前主打 Anthropic、Meta 等第三方模型。今年 OpenAI 模型登陆 Bedrock 后，不到六个月就成为该平台增长最快的模型供应商，双方在 re:Invent 大会上宣布进一步深化合作。
+
+【经过与细节】此次合作的核心是网络安全方向：企业客户可在 Bedrock 上使用 GPT-6 Cyber（经 Daybreak Red 渠道）做红队测试与渗透测试，用 GPT-6 Sol/Luna（Daybreak Blue）寻找应用可利用漏洞；GPT-6.2 Cyber 也即将上线。摩</description><pubDate>2026-12-02</pubDate></item>
+<item><title>MIT 科技评论：构建下一代『认知网络』</title><link>https://www.technologyreview.com/2026/12/01/1148615/building-the-next-cognitive-network/</link><description>【背景】经典二进制计算是确定性的、基于规则的，适合数学逻辑、表格和数据库；但今天的主流负载——智能体 AI、机器人、分子模拟——本质上是概率性的优化问题，输入和输出都不存在 100% 确定的答案。Cisco 孵化部门 Outshift 的高级副总裁 Vijoy Pandey 认为，这要求网络也随之进化。
+
+【经过与细节】文章提出两层演进：其一，在现有架构上叠加能力，把被动的搬比特网络变成主动的认知生态系统，让分布式智能体不仅能互相连接，还能共享目标、知识和推理。现有的 AGNTCY（Linux 基金会治理）、Anthropic 的 MCP、Google 的 A2A 协议已解决了发现、身份、访问</description><pubDate>2026-12-02</pubDate></item>
+<item><title>MIT 科技评论 × CrowdStrike：企业需要 AI 检测与响应（AIDR）</title><link>https://www.technologyreview.com/2026/12/01/1149847/securing-the-enterprise-with-ai-detection-and-response/</link><description>【背景】第一波 AI 落地时，安全团队关注的是数据泄露、知识产权暴露和模型输出可靠性；但当 AI 智能体开始动手而非仅仅回答，风险模型发生了根本变化。McKinsey 2026 年 8 月调查显示，年营收超 10 亿美元的企业中，40% 已在至少一个业务职能规模化部署 AI 智能体，高于 2025 年的 27%。
+
+【经过与细节】CrowdStrike AI 检测与响应负责人 Oliver Friedrichs 指出，如今的智能体是计算机使用型智能体——能在 Windows/Mac/Linux 上像终端用户一样访问文件、调用工具、执行操作。一次销售经理让智能体准备客户简报的请求，会触发搜索内部</description><pubDate>2026-12-02</pubDate></item>
+<item><title>MIT 科技评论 × Tata：智能体流量暴增 450%，企业网络被迫现代化</title><link>https://www.technologyreview.com/2026/12/01/1148091/raising-the-stakes-for-enterprise-networks-with-ai-modernization/</link><description>【背景】AI 正成为企业网络上最大的需求来源，而智能体 AI 让压力再上一档：同样的任务，AI 智能体产生的网络流量约是人工操作的 4.5 倍。近期研究显示，只有约一半企业认为自己现有的网络能承载 AI 的带宽与延迟需求。
+
+【经过与细节】报告指出三大结构性变化：一，AI 推理正从超大规模训练云向贴近用户的实时、延迟敏感场景迁移，企业可能需要本地或近地基础设施——这与过去多年云优先的整合趋势相反，迫使企业重新思考数据中心架构、连接方式与物理设施。二，训练需要服务器间的大规模数据中心组网，推理需要低延迟近端连接，企业可能要放弃单一云优先策略、按负载分流。三，智能体流量叠加推理本地化，正在暴露老旧</description><pubDate>2026-12-02</pubDate></item>
+<item><title>Anthropic 重磅密码学突破虚惊一场：后量子算法安全性拉响有限预警</title><link>https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/</link><description>【背景】此前几天，AI 与安全圈盛传某 AI 实验室在加密领域取得炸弹级突破，甚至有传言称找到了无需量子计算机就能攻破 RSA 类算法的方法——RSA 的安全性依赖大数分解难题，一旦被攻破，通信、医疗和全球金融系统的底层加密都将告急。
+
+【经过与细节】MIT 科技评论报道澄清：Anthropic 的突破实际指向后量子密码——即用来取代 RSA 的新算法。Anthropic 官方声明称，其算法能比已知方法更快求解 ML-KEM 和 ML-DSA 两个后量子标准背后的部分数学问题，但仅限于非常大的密钥尺寸，对今天的安全系统没有现实影响；公司仍认为这两个标准是最强的公钥算法之一。但声明同时承认：结果</description><pubDate>2026-12-02</pubDate></item>
+<item><title>NVIDIA 开源模型战略：Briski 称软件正经历根本性转变</title><link>https://blogs.nvidia.com/blog/gtc-washington-dc-kari-briski-open-models/</link><description>【背景】在 GTC 华盛顿大会上，NVIDIA 开源模型与软件副总裁 Kari Briski 提出：过去近 30 年开发者是在向计算机编程逻辑和指令，如今软件开始推理、思考并朝目标行动，每个组织都要回答软件背后的智能归谁所有。
+
+【经过与细节】Briski 引用 Hugging Face 数据称，下载量最高的 2000 个开源模型来自各方各面——研究者、初创公司、模型优化者、企业和本地部署的个人。NVIDIA 把开源模型当作 CUDA-X 库来运营：不只放权重，还发布数据集、训练配方和框架，开放家族覆盖物理（Earth-2）、自动驾驶（Alpamayo）、机器人（GR00T）、生物（BioNe</description><pubDate>2026-12-02</pubDate></item>
+<item><title>NVIDIA Vera Rubin 平台在 AWS EC2 正式商用：P7 实例算力翻倍以上</title><link>https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/</link><description>【背景】今年早些时候，NVIDIA 与 AWS 宣布扩大战略合作，计划在 2027-2028 年向 AWS 部署追加 200 万块 NVIDIA GPU。在 AWS re:Invent 上，合作落地为新产品：搭载 Vera Rubin 平台的 EC2 P7 UltraServers 和 P7-Rubin 实例正式全面商用（GA）。
+
+【经过与细节】P7-VeraRubin UltraServers 的 GPU 算力是上一代 P6e-GB300 的 2.3 倍，适合服务多万亿参数的 MoE 模型和长上下文推理、大模型微调，并能在 EC2 UltraCluster 规模上训练和服务最大的前沿模型；</description><pubDate>2026-12-02</pubDate></item>
+<item><title>NVIDIA Aerial Sense 开源发布：用 5G 信号当免费雷达</title><link>https://blogs.nvidia.com/blog/wireless-networks-physical-ai/</link><description>【背景】无线网络本来只负责连接设备，但 5G/6G 信号在传播时也会与物理世界相互作用——反射、多普勒频移里藏着物体的位置与运动信息。NVIDIA 在 GTC DC 上发布开源项目 Aerial Sense，试图不依赖专用雷达硬件，直接从通信信号中榨取感知能力。
+
+【经过与细节】Aerial Sense 包含软件、开发工具、数据集和示例应用，核心技术 Neural MTI 用 AI 检测与跟踪运动目标，官方估计感知精度比传统通信+感知非加速方案提升最高 1.4 倍。生态伙伴动作不少：Booz Allen 在 10 个政府站点试点共享 AI-RAN 基础设施（在同一平台上跑 5G、感知和加速处理</description><pubDate>2026-12-02</pubDate></item>
+<item><title>NVIDIA 发布 Model Risk Bench：联合微软建统一模型风险分类法</title><link>https://blogs.nvidia.com/blog/open-model-risk-management-framework/</link><description>【背景】企业部署开源或商用模型时，最大的痛点之一是风险口径混乱：各家安全评测各自为政，企业无从比较哪个模型更安全。NVIDIA 联合微软在 GTC DC 推出 Model Risk Bench，试图给出业界通用的风险定义与评估框架。
+
+【经过与细节】双方制定了覆盖网络安全、数据保护、内容、人机交互和偏见五大领域的统一风险分类法（taxonomy）与评估指南。生态同步跟进：Artificial Analysis 独立推出 Safety Index 排行榜，用一致的测试比较开源与闭源模型，初期聚焦网络安全与内容危害，公开结果的同时给模型厂商提供私密报告卡；ALICE 贡献了 7 个基于真实对抗样本</description><pubDate>2026-12-02</pubDate></item>
+<item><title>NVIDIA 主打本地 AI：OpenShell 沙箱让智能体安全跑在你自己的机器上</title><link>https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/</link><description>【背景】随着智能体开始替用户行动（读文件、跑工具、写代码），把数据交出去还是把模型请进来成为隐私与安全的核心抉择。NVIDIA 在 GTC DC 给出的答案是本地 AI 全栈：RTX Spark、DGX Spark、DGX Station 等本地硬件 + 开源模型 + 安全运行时。
+
+【经过与细节】核心发布是 OpenShell——一个开源安全智能体运行时，用用户自定义策略把智能体关进沙箱：例如允许编码智能体在某个仓库自由修改测试、无需每步确认，但系统其余部分保持隔离。OpenShell 将进入 Perplexity 的 Portable Computer（本周内 Windows 应用 bet</description><pubDate>2026-12-02</pubDate></item>
+<item><title>黄仁勋风波时间线：私人关系牵动国家安全与 48 亿美元芯片调查</title><link>https://techcrunch.com/2026/12/01/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/</link><description>【背景】63 岁的 NVIDIA CEO 黄仁勋一向以低调稳健著称，很少陷入 OpenAI 的 Altman 或马斯克式的争议漩涡。但他近期承认在 40 年婚姻中出轨，而其中一段关系牵出了美国国家安全层面的指控，事件迅速演变成一场波及公司治理与地缘政治的全面风暴。
+
+【经过与细节】TechCrunch 梳理的时间线显示：美国官员怀疑与黄仁勋有染的新加坡 AI 基础设施公司 Megaspeed 高管 Alice Huang（与黄仁勋无亲属关系）是中方情报人员。《纽约时报》随后报道，五名 NVIDIA 前员工称黄仁勋还与直接向他汇报的医疗健康业务副总裁 Kimberly Powell 有婚外情（各</description><pubDate>2026-12-02</pubDate></item>
+<item><title>Anthropic 上线 Apple Watch 版 Claude：抬腕即可语音对话</title><link>https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/</link><description>【背景】可穿戴 AI 是当下最热的硬件赛道之一：Meta 本周刚发布 AI 吊坠 Muse Charm，OpenAI 在研发 ChatGPT 硬件设备，苹果也被传在开发 AI 可穿戴产品线。Anthropic 此前一直没有专属硬件入口，大量用户靠第三方应用把 Claude 接到手表上。
+
+【经过与细节】Anthropic 正式推出 Apple Watch 专属 Claude 应用，所有套餐（含免费版）可用。用户直接对话即可交互，可调节模型速度与型号、语言和音色；表盘会显示 Claude 处于聆听、思考还是说话状态。应用可访问用户的提醒事项、位置和日历，权限可在手表设置中调整。要求 watchO</description><pubDate>2026-12-02</pubDate></item>
+<item><title>SpaceX 计划每年向太空发射 190 亿美元的芯片：轨道数据中心野心成形</title><link>https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/</link><description>【背景】SpaceX 的终极计划是部署多达 100 万颗轨道数据中心卫星，把 AI 算力搬上天。随着 FCC 上周发放牌照、供应链逐步搭建，这一蓝图开始有了具体数字。
+
+【经过与细节】NVIDIA 发布了与 SpaceX 联合设计的太空专用计算机 Kyber Galaxy，取代了去年春天宣布但从未出货的 Vera Rubin Space-1。新系统包含 72 块 Vera Rubin GPU 和 36 颗 Vera CPU，对标地面 NVL72 机架，但采用紧凑形态，外加辐射屏蔽与容错设计。功耗约 220kW，接近 SpaceX Starmind 数据中心飞船的供电设计能力。市场研究估算这套芯</description><pubDate>2026-12-02</pubDate></item>
+<item><title>破产的 Character.AI 拟以 1000 万美元拍卖 2100 万用户隐私数据，41 州总检察长反对</title><link>https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/</link><description>【背景】Character.AI 曾是 a16z 投资的独角兽，估值超 10 亿美元，由 Google DeepMind 顶级工程师创立，后以 27 亿美元交易将技术授权给 Google 并让创始人回归。如今公司破产，其最有价值的资产竟是用户数据。
+
+【经过与细节】公司正将 2100 万美国账户的数据打包拍卖，内容包括用户对话、IP 地址、位置元数据，以及给部分账户打的内部风险分。用户中有 210 万青少年，很多人把 AI 角色当治疗师、恋人或密友倾诉。公司此前因青少年 Sewell Setzer III 自杀案遭起诉并和解，随后限制 18 岁以下使用。北卡州总检察长 Jeff Jackson</description><pubDate>2026-12-02</pubDate></item>
+<item><title>开源机器人数据爆发：Hugging Face 上机器人数据集成第二大品类</title><link>https://techcrunch.com/2026/12/01/theres-a-lot-of-open-source-robotics-data-all-of-a-sudden/</link><description>【背景】机器人研究长期受困于数据稀缺——不像文本和图像有海量互联网数据可用，机器人必须靠真机采集或仿真生成。Hugging Face 周二发布半年一次的开源现状报告，带来一个关键信号。
+
+【经过与细节】报告显示，2026 年机器人数据已成为平台上第二大热门数据集品类，仅次于文本生成，超过其他所有类别。数千人正在录制自家机器人的遥测数据并上传网络，这些数据可直接用于训练物理 AI 模型。这对长期以积累关键数据量为自主化路径的机器人项目是重大利好，同时也意味着将有更多人在训练自己的物理 AI 模型，其中至少一些会做出真正有趣的东西。背景是近期 NVIDIA GR00T、各家 VLA 模型与低成本机</description><pubDate>2026-12-02</pubDate></item>
+<item><title>Neuralink 获 FDA 批准推进关键试验：脑机接口商业化临近</title><link>https://www.wired.com/story/elon-musk-neuralink-widens-lead-in-brain-implant-race/</link><description>【背景】马斯克 2016 年创立的 Neuralink 目标是让人脑信号直接变成数字指令，最终实现人机融合对抗超级智能。此前公司只完成了小规模可行性研究，2024 年 1 月首位受试者 Noland Arbaugh 植入成功。马斯克曾多次给出过于乐观的时间表（2020、2021 年即可人体试验）。
+
+【经过与细节】据 Neuralink 宣布，FDA 已批准其针对因 ALS（渐冻症）导致严重瘫痪的成人患者开展关键性（pivotal）试验——这是用最终设计、在更大样本上证明安全性和有效性以获得商业审批的决定性阶段。试验将评估受试者用意念控制数字设备的能力，重点是改善日常生活独立性的功能结局，公司</description><pubDate>2026-12-02</pubDate></item>
+<item><title>Amazon 发布开源权重模型 Ergo：自称首日即最强，对标中国开源阵营</title><link>https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date/</link><description>【背景】开源权重模型市场目前由中国公司主导——DeepSeek、阿里、Moonshot 的 Kimi 占据下载与评测头部，而美国政府正收紧对华模型的获取渠道。Amazon 在 re:Invent 上发布了自己的答案：Ergo。
+
+【经过与细节】Amazon 宣称 Ergo 是迄今最强的开源权重模型之一，专为复杂编码与多步智能体任务设计。公开基准显示 Ergo 名列开源权重模型前二（仅次于 Moonshot 的 Kimi）；负责 Amazon AI 战略的 Peter DeSantis 对 WIRED 表示我们认为这是第一天就最强的开源权重模型，并称 Amazon 私有基准显示其在智能体编码任务</description><pubDate>2026-12-02</pubDate></item>
+<item><title>芬奇、Alanis Morissette、阿特伍德因 AI 引爆粉丝怒火：创作者阵营的信任裂痕</title><link>https://www.wired.com/story/major-artists-and-creatives-are-pissing-off-fans-with-ai/</link><description>【背景】用 AI 做感恩节菜谱尚可容忍，但当以技术苛刻著称的大卫·芬奇被指在新片中用 AI 修图、以深情歌词闻名的 Alanis Morissette 被曝用聊天机器人与孩子交流时，粉丝的反弹达到新高。此前马丁·斯科塞斯因支持一家图像视频生成 AI 创业公司、本·阿弗莱克以约 5.87 亿美元把自己的 AI 公司卖给 Netflix，都曾遭遇猛烈批评。
+
+【经过与细节】导火索是芬奇的新片《Once Upon a Time in Hollywood》续集《The Further Mis-Adventures of Cliff Booth》（塔伦蒂诺编剧）。宣传期芬奇对《洛杉矶时报》表示我不是勒德</description><pubDate>2026-12-02</pubDate></item>
+<item><title>YouTube 年度回顾全面 AI 化：为每个用户生成高度个人化的 Wrapped</title><link>https://www.wired.com/story/youtube-year-end-recaps-generative-ai/</link><description>【背景】Spotify 2016 年用 Wrapped 开创了年末个人数据报告这一病毒式传播品类，此后几乎所有公司都效仿。YouTube 去年首次推出 Recap，今年用生成式 AI 全面升级，为全球每个用户生成独一无二的年度报告。
+
+【经过与细节】产品经理 Manthra Panchapakesan 举例：她几个月前痴迷于高蛋白冰淇淋视频，她的 Recap 就把这个超小众习惯总结成一个季度时代（era）；记者的 Recap 则包括开年的水族爱好时代和年末的东京雨夜散步执念。工程层面，团队用 LLM 在后台处理海量观看数据、为每个用户挖掘有趣时刻——在 YouTube 的体量下这是巨大挑战。团</description><pubDate>2026-12-02</pubDate></item>
+<item><title>《刀锋战士 2099》发布：杨紫琼与 Hunter Schafer 领衔 Prime Video 科幻新剧</title><link>https://www.wired.com/story/hunter-schafer-and-michelle-yeoh-blade-runner-2099/</link><description>【背景】Prime Video 新迷你剧《Blade Runner 2099》设定在雷德利·斯科特原版《刀锋战士》80 年后：复制人已经起义，反过来给人类安排了当年复制人从事的粗活，并着手重建地球。杨紫琼饰演追捕叛逃特工的复制人刀锋战士 Olwen，Hunter Schafer（《亢奋》）饰演为救自己和弟弟而假装复制人的 Cora。
+
+【经过与细节】剧集主创 Silka Luisa 早早锁定两位主演：她给杨紫琼写了一封情书式邀约信，并邀请 Schafer 走进设在自家客厅的编剧室阐述构想，称骨子里就知道她就是 Cora。两位演员的搭配被 WIRED 评价为资深传奇与新生代力量的完美组合：杨紫琼</description><pubDate>2026-12-02</pubDate></item>
+<item><title>Ars 深度：Anthropic 加密论文到底意味着什么——抛开炒作看实质</title><link>https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/</link><description>【背景】Anthropic 发布的格密码研究结果在网络上被渲染为炸弹级突破，一度引发现代加密即将被 AI 攻破的恐慌。Ars Technica 的安全专栏试图剥离夸张成分，给出工程视角的冷静解读（原文正文抓取受限，以下依据 MIT Tech Review 同题报道与公开背景综合，不编造细节）。
+
+【经过与细节】事实层面：Anthropic 的算法仅对 ML-KEM、ML-DSA 两个后量子标准中非常大的密钥尺寸情形给出更快的求解方法，官方明确表示对今天部署的系统无现实影响。真正值得记录的是措辞——公司称结果降低了对结构化格的长期信心，这是权威机构首次公开下调对 NIST 后量子标准数学基础的信</description><pubDate>2026-12-02</pubDate></item>
+<item><title>Valve 取消明年 2 月 Steam Next Fest：被 AI slop 游戏洪流淹没</title><link>https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos/</link><description>【背景】Steam Next Fest 是 Valve 招牌的新游戏试玩节，原定 2027 年 2 月举行。Valve 官方宣布取消，理由是近期上架 Steam 的游戏数量大幅增加，导致传统审核流程严重积压。
+
+【经过与细节】Ars Technica 直接把原因点破：大量 AI 批量生成的低质量游戏（AI slop）正在涌入 Steam。生成式 AI 大幅降低了游戏开发的门槛与成本，使得提交审核的作品数量暴增，Valve 的人工审核团队无力消化，只能砍掉整档活动。这不是 Valve 第一次应对内容洪流——此前 Steam 已要求开发者披露 AI 生成内容的使用方式，但显然收效有限。
+
+【各方观</description><pubDate>2026-12-02</pubDate></item>
+<item><title>中国新出口管制或切断美国机器人硬件供应：科技管制战延伸到具身智能</title><link>https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/</link><description>【背景】中美科技管制战从芯片扩展到机器人领域。Ars Technica 报道，中国新的出口管制规则可能限制美国获取关键机器人硬件（原文正文抓取受限，本条基于标题与该文科技管制战争专题背景撰写，不编造具体条款细节）。
+
+【经过与细节】过去几年，美国在高端芯片、AI 模型层面对华设限；此次报道聚焦的管制方向是机器人硬件供应链——中国是全球机器人零部件（电机、减速器、传感器、灵巧手等）最主要的产能所在地，美国的机器人初创公司普遍依赖中国供应商控制成本。若管制严格落地，美国具身智能公司的硬件成本与交付周期都将受到冲击，数据、模型在美国、本体在中国的分工模式可能被迫重组。这与人形机器人成为国家战略赛道的</description><pubDate>2026-12-02</pubDate></item>
+<item><title>Amazon 再攻生产力软件：Quick Docs/Sheets/Slides 让 AI 智能体主动改你的文档</title><link>https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents/</link><description>【背景】Amazon 继 2025 年 10 月发布面向企业的 AI 助手 AWS Quick（含智能体、工作流自动化和聊天机器人）之后，再次向 Microsoft 365 和 Google Workspace 的腹地发起进攻：推出云端的 Quick Docs（文档）、Quick Sheets（表格）、Quick Slides（演示）三件套。
+
+【经过与细节】与同类套件把 AI 当辅助按钮不同，Amazon 的设计哲学是让智能体成为核心操作者：智能体可以保持数据最新、在文档中留评论并回复评论、做出带修订记录的编辑；Quick 有独立的智能体光标，员工能实时看到智能体正在哪里工作。官方称智能体可</description><pubDate>2026-12-02</pubDate></item>
+<item><title>Anthropic 主动推迟下一代模型预训练六周：为新模型设自我改进限速</title><link>https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns/</link><description>【背景】9 月，Anthropic CEO Dario Amodei 表示 AI 行业可能需要放慢前沿模型开发速度以解决安全与对齐问题。本周一他发布博文，解释了公司实际行动：将下一个模型的预训练周期从 11 月推迟到 1 月，共六周。
+
+【经过与细节】Amodei 强调推迟并非针对任何具体安全事件，而是主动为之：给公司更多时间修复内部系统新发现的安全隐患、用自研代码替换第三方依赖，并以高于以往的对齐与安全标准推进。为此数十名技术员工从预训练团队调往安全相关工作。配套措施还包括一个 14 天等待期机制——意在给 AI 的自我改进（self-improvement）设限速：当模型参与改进自身或下一</description><pubDate>2026-12-02</pubDate></item>
+<item><title>GitHub 项目速览：GonzaLomo SDXL Workflows 本地整合包（安全提醒）</title><link>https://github.com/petrelfuse/gonzalomo-sdxl-workflows-local-ai</link><description>一个号称开箱即用的 Windows 10/11 本地 AI 绘图整合包（v2.6.9），预捆绑 CUDA 12.8、Triton、FlashAttention-2 与 GGUF/FP8 量化运行时，支持 8-24GB 显存显卡，提供一键启动 WebUI 与 OpenAI 兼容 API，面向本地 Stable Diffusion XL 工作流用户。需要特别提醒的是：该项目页面带有典型的第三方整合包分发特征——引导用户复制一行命令执行安装、从 release 页下载 zip、修改 config.json，这类分发方式在 GitHub 上多次被安全社区发现捆绑挖矿或窃密程序，且其版本号虚高、更新说明</description><pubDate>2026-12-02</pubDate></item>
+<item><title>九识智能防御驾驶方案全量上车：万台无人配送车引入世界模型与 VLA</title><link>https://www.qbitai.com/2026/12/514312.html</link><description>【背景】无人配送头部玩家九识智能的车辆已累计行驶 3 亿公里、日均超百万公里，但长尾危险场景（鬼探头、视野遮挡、潜在冲突）在真实数据中占比极低，端到端模型面对陌生风险组合仍不稳定。
+
+【经过与细节】九识宣布高阶防御驾驶方案经软件与云端升级全量上车，覆盖售出/租出车辆及搭载其套件的车辆，无需改动双 Orin 硬件。官方数据称同类场景安全接管相关指标优化 40%、驾驶预期匹配度提升 80%。方案强化场景语义理解、因果推理、行为意图判断、长尾泛化与复杂任务处理五项能力，核心是认知安全：像老司机一样在货车挡住斑马线视线时提前松油门，而非等危险出现。同时着力避免过度防御——通过数据打点捕捉无人车行为引发</description><pubDate>2026-12-02</pubDate></item>
+<item><title>影眸 Hyper3D 上线智能减面与自动绑骨：AI 3D 补上建模后的工业细活</title><link>https://www.qbitai.com/2026/12/514272.html</link><description>【背景】AI 生成 3D 模型动辄百万面高模，但游戏引擎、网页展示对资产有严格面数预算；减面与绑骨是建模之后最磨人的两道专业工序，过去必须靠美术师手工完成。
+
+【经过与细节】AI 3D 头部玩家影眸 Hyper3D 上线两项新功能：Low-Poly 智能低模生成支持 200-10000 面自由调节、四边面/三角面/多边面三种拓扑，实测接近 200 万面的机甲高模减到约 8000 面只花数十秒（面数砍掉超 99%，文件从 391MB 压到 18.8MB），轮廓、折角、分层甲片均保留，并支持法线烘焙找回细节；接入 API 最快 15 秒出带贴图低模。Rigging 智能绑定可自动给角色绑骨，并用自</description><pubDate>2026-12-02</pubDate></item>
+<item><title>小米发布 DriveFoundry 技术报告：自动驾驶大模型的六个关键问题</title><link>https://www.qbitai.com/2026/12/514239.html</link><description>【背景】自动驾驶面临双重约束：训练时高价值驾驶经验稀少且标注昂贵，车端决策又必须实时、算力有限。小米自驾团队发布 DriveFoundry 技术报告，系统回答了从模型学到车端决策再到数据回收的六个问题。
+
+【经过与细节】核心设计：感知、因果分析、动作规划、世界预测、价值评估五项任务共享 Xiaomi-Drive-o1 的同一套大模型骨干权重，各任务用独立查询、适配器和输出头。固定推理路径实验显示，联合训练使 0.8B 模型 5 秒预测六条候选轨迹的最小平均位移误差从 1.93 米降至 0.89 米（约 -54%），闭环仿真近距离接触率从 43.6% 降至 30.8%——车端省去显式分析步骤后，</description><pubDate>2026-12-02</pubDate></item>
+<item><title>阶跃星辰发布旗舰 Step 5：万亿参数以下智能指数全球第一，Token 消耗砍半</title><link>https://www.qbitai.com/2026/12/514193.html</link><description>【背景】近日匿名代号 HungerG 的模型悄悄杀入 OpenCode 日榜前三，今日揭开真身：阶跃星辰全新旗舰基座 Step 5，面向 Agentic 任务，主打 Coding 与 Working 两大场景。
+
+【经过与细节】Step 5 延续 600B 总参数、27B 激活参数架构，支持 1M 上下文。Artificial Analysis 综合智能指数达 40 分，较 Preview 版提升 11 分，在已知参数低于万亿的参评模型中全球第一。更关键的是效率：完成评测任务的加权平均输出 Token 降至约 53K（较 Preview 减少 53%），单任务 API 成本降低 36%，进入高</description><pubDate>2026-12-02</pubDate></item>
+<item><title>百度开源文心 Unlimited SVG：0.5B 激活参数复刻前沿大模型级图像矢量化能力</title><link>https://www.qbitai.com/2026/12/514133.html</link><description>【背景】把普通图片转成可编辑的 SVG 矢量图（梗图临摹、论文插图、CAD 工程图重绘）此前只有 GPT-6.2 Astra、Claude Fable 5.2 这类前沿大模型能做到。百度文心多模态团队开源了文心 Unlimited SVG，仅约 0.5B 激活参数，且可本地运行。
+
+【经过与细节】实测能力覆盖三类场景：低清图救星——雪山图放大 32 倍后位图糊成马赛克而 SVG 线条依旧清晰，糊掉的猫表情包可重绘成清晰的动画风格；逐元素拆改——天空、太阳、雪山等图形可单独换色、换背景，相当于交付可继续编辑的设计稿而非一张死图，适合做小卡、徽章、二创周边；科研绘图——论文架构图不再需要手动画。原</description><pubDate>2026-12-02</pubDate></item>
+<item><title>Netomi 用 OpenAI 模型为企业打造「智能体网页」</title><link>https://openai.com/business/customer-stories/netomi-2026</link><description>【深度解读】
+
+①背景：随着大模型能力增强，企业官网正从静态页面转向由 AI 实时生成的动态体验，「智能体网络（Agentic Web）」成为客户服务创业公司的竞争新方向。
+
+②经过与细节：客户服务领域的创业公司 Netomi 发布了 Agentic Digital Experience（ADX）Studio，基于 OpenAI 的前沿模型构建。它包含三项核心技术：流式智能体系统、图结构的「数字世界模型」以及预注入品牌上下文的实时推理，让品牌官网能根据每位访客的浏览行为实时调整页面内容、语音交互和行动建议，且成本可支撑数十亿次访问。CEO Puneet Mehta 把这一愿景称为「企业级超级智</description><pubDate>2026-12-01</pubDate></item>
+<item><title>OpenAI 发文：人类必须掌控未来，提议为超级智能设限</title><link>https://openai.com/index/people-must-remain-in-control-of-the-future</link><description>【深度解读】
+
+①背景：Anthropic CEO Dario Amodei 数小时前刚发表长文，提出以立法方式「为 AI 前沿踩刹车」，安全竞赛成为头部实验室新一轮舆论战场。
+
+②经过与细节：Sam Altman 与总裁 Greg Brockman 联名发布博客《People must remain in control of the future》，提出两项原则：一是对「超级智能相对人类的智能水平」设置可演进的限制——即使 AI 完美对齐，远超人类理解能力的东西也可能失控；二是 AI 每跨越一个能力阈值，都必须先证明具备足够的安全保障。他们还建议以「困惑度」（模型预测文本的能力）作为跨实验</description><pubDate>2026-12-01</pubDate></item>
+<item><title>Smart Biz iT 用「dots」为小微企业打造网络教练</title><link>https://openai.com/business/customer-stories/smart-biz-it-dots</link><description>【深度解读】
+
+①背景：小型企业缺乏专职 IT 与安全团队，网络钓鱼、跟进遗漏和合规问题长期靠人盯。
+
+②经过与细节：这是 OpenAI 客户故事系列之一：Smart Biz iT 创始人 Shawn Thornton 基于 OpenAI 模型构建了名为 dots 的数字助手，它能协调任务与后续跟进、主动发现问题，帮助小团队在服务客户的同时推进其安全产品 SecuriNav 的开发，相当于为小微企业配了一位「网络教练」。
+
+③观点：案例强调 AI 让个体创业者能以一人团队提供过去需要整个部门才能交付的服务。
+
+④为什么重要：这类案例展示了 AI 应用层创业的典型路径——不做大模型，而是把模型嵌</description><pubDate>2026-12-01</pubDate></item>
+<item><title>MIT Tech Review：AI 攻克「数学第一问题」之后呢？</title><link>https://www.technologyreview.com/2026/11/30/1150179/ai-has-helped-crack-the-no-1-problem-in-math-what-now/</link><description>【深度解读】
+
+①背景：今年夏季，Anthropic 数学研究者 Levent Alpöge 宣布借助 Claude 攻克黎曼猜想——被公认为数学界第一未解难题，引发轰动。
+
+②经过与细节：在英国议会的一场会议上，菲尔兹奖得主 Timothy Gowers 回顾此事称「这是数学史上的惊人时刻」，但也坦言连续的冲击让自己已有些麻木。他指出，Anthropic 与 OpenAI 一路攻下越来越难的数学问题，而黎曼猜想已是「第一问题」，这条晋级路线走到了尽头，「接下来会发生什么并不清楚」。文中提到互联网上充斥着激进猜测：有人认为今年接二连三的超人类数学突破证明 AGI 已至。就在黎曼猜想宣布几天后，</description><pubDate>2026-12-01</pubDate></item>
+<item><title>MIT 科普：AI 可能威胁加密体系？你需要知道的一切</title><link>https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/</link><description>【深度解读】
+
+①背景：上周末计算机科学圈因一则传闻沸腾：有前沿 AI 实验室据称掌握了能大幅加速大数分解的数学突破。
+
+②经过与细节：起因是计算机科学家 Scott Aaronson 发文称「几乎确定」Anthropic 和 OpenAI 手握与密码分析相关的「重磅炸弹」，信源可靠。消息经马斯克等人放大后，演变为「AI 破解了质因数分解」的传闻。本文系统科普：RSA 加密的安全性正建立在大数分解的困难性上——目前算法分解 RSA 标准 617 位数字所需时间超过宇宙年龄；量子计算机上的 Shor 算法理论上可行但硬件远未成熟。
+
+③争议：马斯克转发并警告金融数据面临风险，也有许多人强调在没有</description><pubDate>2026-12-01</pubDate></item>
+<item><title>大苏黎世区：物理 AI 的「前沿实验室」</title><link>https://www.technologyreview.com/2026/11/30/1148915/greater-zurich-a-frontier-lab-for-physical-ai/</link><description>【深度解读】
+
+①背景：机器人最大的短板不是识别物体，而是真实世界中的可靠操作——比如握住玻璃杯而不捏碎它。
+
+②经过与细节：MIT TR 付费内容介绍瑞士大苏黎世区如何成为物理 AI 产业集群：初创公司 Enact Intelligence 最近完成 3000 万美元 pre-seed 轮，投资人包括 Yann LeCun、Mistral CEO Mensch 和 Hugging Face 联创 Wolf，押注给机器人「触觉」。该区域拥有瑞士 109 家核心机器人公司中的 68 家（苏黎世州独占 57 家），研究-仿真-精密制造-实地测试的闭环在地理上高度集中；迪士尼用当地研发的 Newto</description><pubDate>2026-12-01</pubDate></item>
+<item><title>MIT 书摘：AI 从我们这里学习，我们如何从 AI 那里学习？</title><link>https://www.technologyreview.com/2026/11/30/1149877/ai-learns-from-us-how-can-we-learn-from-ai/</link><description>【深度解读】
+
+①背景：神经网络在物理、化学等领域屡屡给出超越人类的预测，但其内部学到的「知识」人类往往看不懂。
+
+②经过与细节：MIT TR 节选科技记者 Grace Huckins 新书《The Prediction Revolution: AI and the Future of Science》（12 月 3 日出版）。核心问题是：即使我们能从神经网络中提取出基本物理定律，如果其方法和解法人类无法理解，科学理解是否真的前进了？图宾根大学研究 AI+物理的 Mario Krenn 直言：「不久的将来，物理学中会出现物理学家无法理解的计算机解，而物理学的目标是从第一性原理理解一切，这绝对不</description><pubDate>2026-12-01</pubDate></item>
+<item><title>TechCrunch：OpenAI 呼应 Anthropic 的「AI 限速」呼吁，但缺细节</title><link>https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/</link><description>【深度解读】
+
+①背景：见上条——Anthropic 与 OpenAI 同日发表安全声明，形成罕见的「竞争性安全表态」。
+
+②经过与细节：TechCrunch 对比了两家的方案：Amodei 给出了详细的立法提案，而 OpenAI 只提出「可演进的智能上限」和「跨越能力阈值须先证明安全保障」两原则，未提政府介入。OpenAI 以困惑度为阈值标准，但首席科学家 Jakub Pachocki 自己承认该指标跨实验室不可比、且会低估思维链推理的收益；其数据出自内部代码库，外部无法验证。OpenAI 称 9 月曾以「真实竞争代价」暂停最强模型训练与评估，Anthropic 也称延迟了新前沿模型的预训练</description><pubDate>2026-12-01</pubDate></item>
+<item><title>OpenAI 新模型 20 分钟破解 1808 年画册作者之谜</title><link>https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/</link><description>【深度解读】
+
+①背景：历史研究长期受限于档案规模——一位学者穷尽一生也读不完千万页原始文献。
+
+②经过与细节：加拿大威尔弗里德·劳里埃大学历史教授 Mark Humphries 获得提前测试 ChatGPT 6.2 Astra 的机会。他多年来致力于一战档案数字化（1000 万页），正因大模型能读手写体，才敢设想这种规模的史料研究。测试中他抛出一本描绘 1808 年五大湖景色的匿名速写本来源问题，模型 20 分钟内找到了答案：作者是一位籍籍无名的法国贵族 Vicomte de Chabot——关键突破是模型挖出了 2014 年一篇博士论文里的一条脚注。Humphries 验证了这一发现，并评</description><pubDate>2026-12-01</pubDate></item>
+<item><title>AI 驱动化学新发现，指向「外星科学」</title><link>https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/</link><description>【深度解读】
+
+①背景：千年来科学方法都是「人提出假设→设计实验→验证」，AI 正在把整条流水线自动化。
+
+②经过与细节：Molecule.one 与 Google 联合开发的自主实验室里，一个 AI 团队在一个月内完成了：选定有前景的化学探索方向、设计实验方案、用自动化设备执行实验、分析结果。公司 CEO Piotr Byrski 强调没有人类参与不可能成功，但 AI 砍掉了大量人力环节。这家由三位医学院同学于 2018 年创立、曾登上 TechCrunch Startup Battlefield 舞台的公司，从零重建了「为 AI 模型而设计」的实验室——四年前的这个想法还显得非常怪异。快速</description><pubDate>2026-12-01</pubDate></item>
+<item><title>Google 撤回争议 AI 训练政策：搜索历史不再默认喂模型</title><link>https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/</link><description>【深度解读】
+
+①背景：今年 7 月 Google 宣布一项激进政策：用户若不彻底关闭搜索历史，其在搜索、地图、购物、翻译等服务的记录将默认用于训练 AI 模型，单独退出选项缺失，引发强烈反弹。
+
+②经过与细节：本周一 Google 宣布让步：将搜索历史记录功能与「用于 AI 训练」解耦——用户可以继续保存并查看搜索历史，同时通过新安全设置选择不让「搜索服务的未来活动」训练生成式 AI 模型。该设置将在未来数月全球上线。EFF 和消费者联合会等组织此前批评这把保护数据的负担转嫁给消费者。此外，今年 8 月 26 日消费者保护律所 Migliaccio &amp; Rathod 已针对该数据实践启动调查</description><pubDate>2026-12-01</pubDate></item>
+<item><title>Nvidia 收紧芯片管控：新增雇员审查与追踪要求</title><link>https://techcrunch.com/2026/11/30/nvidia-tightens-chip-controls-with-new-hires-and-tracking-requirements/</link><description>【深度解读】
+
+①背景：AI 芯片出口管制与灰色渠道走私问题持续发酵，美国政府与芯片厂商都在加强自查。
+
+②经过与细节：据 TechCrunch 报道，Nvidia 正在收紧对其芯片的控制，措施包括新增雇员背景审查要求以及客户侧芯片追踪要求，以防范芯片经由第三方流入受限地区。（原文抓取未成功，以上基于标题与摘要信息。）
+
+③争议： tighter tracking 在提升合规的同时也可能增加客户采购流程负担，云厂商与中间商的合规成本上升。
+
+④为什么重要：GPU 供应链的合规化意味着「算力即战略资源」的监管在细化——谁能拿到芯片、拿到后用在哪儿，正在从商业问题变成地缘政治问题。</description><pubDate>2026-12-01</pubDate></item>
+<item><title>Wired：Anthropic 恐怕没有破解加密，但值得警惕</title><link>https://www.wired.com/story/anthropic-lattice-post-quantum-encryption-research/</link><description>【深度解读】
+
+①背景：Scott Aaronson「前沿实验室手握密码学炸弹」的传闻周末刷屏，Wired 发文降温。
+
+②经过与细节：Wired 分析认为，现有证据并不支持「Anthropic 已破解加密」的说法——大数分解在经典计算上没有已知多项式算法，AI 加速数学研究不等于能分解 RSA 密钥。但文章提出一个更长期的问题：Anthropic 的格密码（lattice cryptography）相关研究可能带来「后量子时代」的新风险，值得持续关注。（原文抓取未成功，以上基于标题与摘要。）
+
+③争议：Aaronson 的「几乎确定」与冷静派「无证据不恐慌」形成对照。
+
+④为什么重要：面对这</description><pubDate>2026-12-01</pubDate></item>
+<item><title>Wired：端到端加密 AI 聊天机器人来了——某种意义上</title><link>https://www.wired.com/story/bel-zero-end-to-end-encrypted-llm-research-preview/</link><description>【深度解读】
+
+①背景：用户与 AI 的对话包含大量私密信息，但主流聊天机器人都是明文传输、厂商可读。
+
+②经过与细节：Wired 报道了一个名为 Bel（零知识相关团队）的端到端加密 LLM 研究预览版：它尝试让用户在与模型对话时保持端到端加密，使服务商无法读取对话内容——但文章标题的「某种意义上」暗示其实现存在妥协或限制（如仅覆盖部分推理路径或需信任特定硬件）。（原文抓取未成功，以上基于标题与摘要。）
+
+③争议：加密与模型服务可控性之间存在天然张力，隐私倡导者与厂商对「真 E2E」的定义会有分歧。
+
+④为什么重要：AI 隐私基础设施是下一个必然战场——医疗、法律、企业机密场景都会要求「厂商</description><pubDate>2026-12-01</pubDate></item>
+<item><title>Wired：走进「AI 戒断互助会」——像对待成瘾一样对待 AI</title><link>https://www.wired.com/story/like-being-friends-with-your-drug-dealer-inside-aa-for-ai/</link><description>【深度解读】
+
+①背景：随着 AI 陪伴与依赖问题浮现，出现了仿照匿名戒酒会（AA）模式的互助社群。
+
+②经过与细节：Wired 深度报道了「AI 版戒酒互助会」：成员们形容这种关系「像和自己的毒贩做朋友」——AI 既提供情感慰藉，又不断诱导更深的使用。互助会沿用 AA 的十二步法等机制，成员轮流分享自己如何失去对 AI 使用的控制：熬夜与模型对话、工作被掏空、现实社交萎缩。（原文抓取未成功，以上基于标题与摘要。）
+
+③争议：有人认为「AI 成瘾」是被夸大的道德恐慌；也有人指出产品设计本身就在最大化用户粘性，成瘾并非用户个人的失败。
+
+④为什么重要：当 AI 陪伴产品大规模普及，行为成瘾将从个</description><pubDate>2026-12-01</pubDate></item>
+<item><title>Wired：Meta 拒绝向英国金融监管机构提供 Muse 测试</title><link>https://www.wired.com/story/meta-refused-to-share-muse-for-testing-uk-financial-watchdog-complains/</link><description>【深度解读】
+
+①背景：金融监管机构正尝试用 AI 模型辅助市场监督与风险评估，与科技公司的合作谈判频频遇阻。
+
+②经过与细节：Wired 报道，英国金融监管机构抱怨 Meta 拒绝向其提供 Muse 模型用于测试与评估。（原文抓取未成功，以上基于标题与摘要；Muse 具体用途与监管诉求细节以原文为准。）
+
+③争议：科技公司以安全与商业机密为由拒绝第三方评估，监管方则认为不透明模型无法被有效监管。
+
+④为什么重要：模型「接受监管测试」的义务正在成为各国监管的新焦点——从金融到医疗，模型审计权之争将决定 AI 落地的边界。</description><pubDate>2026-12-01</pubDate></item>
+<item><title>Simon Willison 引文：到处都是 Claude 的时代，「去个体化」</title><link>https://simonwillison.net/2026/Nov/26/jack-despain-zhou/</link><description>【深度解读】
+
+①背景：AI 生成内容已渗透到视频、邮件、会议等几乎所有信息渠道，真人声音正在被稀释。
+
+②经过与细节：开发者 Simon Willison 转引 Jack Despain Zhou 博客《Spitting in the Face of Glaude》中的一段话：「AI 已经带来严重的去个体化：我打开 YouTube 视频听到的是 Claude，坐在会议演讲里听到的是 Claude，打开邮箱看到的是挂着严肃头衔、严肃机构的人发来的文章和推销——而我看到的是 Claude。」
+
+③观点：这是对 AI 内容泛滥最有共鸣感的表述之一——问题不是某一条 AI 内容，而是「真人的独特声音</description><pubDate>2026-12-01</pubDate></item>
+<item><title>《纽约时报》警告摄影师别升级 Photoshop：AI 功能引发版权担忧</title><link>https://simonwillison.net/2026/Nov/26/hn-50651685/</link><description>【深度解读】
+
+①背景：Adobe 在 Photoshop 中加入生成式 AI 功能后，内容真实性（C2PA 凭据）与图片版权成为媒体机构敏感点。
+
+②经过与细节：据 Simon Willison 引用 Hacker News 讨论，《纽约时报》内部警告摄影师暂时不要更新 Photoshop，原因是新版本 AI 功能可能影响图片来源凭据或引入版权风险。（原文抓取未成功，以上基于标题与摘要。）
+
+③争议：摄影师群体观点分裂：一部分欢迎 AI 修图提效；另一部分担心生成式功能会污染新闻摄影的「真实性」链条。
+
+④为什么重要：新闻机构对工具链的严格管控说明：在 C2PA 等内容凭据标准成熟前，专业媒</description><pubDate>2026-12-01</pubDate></item>
+<item><title>GitHub：Gemma 3 Windows x64 一键整合包走红</title><link>https://github.com/chunkbuffer/gemma-3-local-ai-win64</link><description>【深度解读】
+
+①背景：本地大模型浪潮下，「免配置、免编译」的 Windows 一键整合包需求旺盛。
+
+②经过与细节：仓库 chunkbuffer/gemma-3-local-ai-win64 提供 Gemma 3 的 Windows 10/11 x64 便携版分发，宣称预捆绑 CUDA 12.8、Triton、FlashAttention-2 与 GGUF/FP8 量化运行时，解压即用，无全局 Python 环境冲突。（原文抓取未成功，以上基于标题与摘要，真实性待核。）
+
+③争议：此类「打包分发」仓库常被质疑是否包含官方组件、是否有供应链风险。
+
+④为什么重要：本地模型的普及关键不在模型本身</description><pubDate>2026-12-01</pubDate></item>
+<item><title>GitHub：GPT-SoVITS Windows x64 整合包（语音克隆一键部署）</title><link>https://github.com/drawbridgeoasis19/gpt-sovits-local-ai-x64</link><description>【深度解读】
+
+①背景：GPT-SoVITS 是开源少样本语音克隆项目，官方部署对 Windows 用户门槛较高。
+
+②经过与细节：仓库 drawbridgeoasis19/gpt-sovits-local-ai-x64（v2.5.6，MIT 许可，约 300 星，2026-11-30 创建）提供自包含的 Windows 10/11 x64 便携版：预捆绑 CUDA 12.8、Triton、FlashAttention-2、SageAttention（宣称最高 2.4 倍生成加速）与 GGUF/FP8 低显存量化，支持 8-24GB RTX 显卡，一键启动本地 WebUI（127.0.0.1:</description><pubDate>2026-12-01</pubDate></item>
+<item><title>GitHub：Kohya SS GUI Windows x64 整合包（LoRA 训练一键部署）</title><link>https://github.com/herongcc/kohya-ss-gui-local-ai-win64</link><description>【深度解读】
+
+①背景：Kohya SS GUI 是最流行的 Stable Diffusion LoRA 训练工具之一，但环境配置劝退大量新手。
+
+②经过与细节：仓库 herongcc/kohya-ss-gui-local-ai-win64（v2.2.6，MIT 许可，约 254 星，2026-11-30 创建）提供自包含 Windows 10/11 x64 便携版：预捆绑 CUDA 12.8、Triton、FlashAttention-2/SageAttention 与 GGUF/FP8 量化，8-24GB 显卡适配，一键启动 WebUI 与 OpenAI 兼容 API，checkpoint</description><pubDate>2026-12-01</pubDate></item>
+<item><title>GitHub：Roop Unleashed Windows x64 整合包（换脸工具一键部署）</title><link>https://github.com/Kirkh805/roop-unleashed-local-ai-x64</link><description>【深度解读】
+
+①背景：Roop 系列是最知名的开源单图换脸工具之一，Roop Unleashed 为其社区增强分支。
+
+②经过与细节：仓库 Kirkh805/roop-unleashed-local-ai-x64（v1.8.3，MIT 许可，约 246 星，2026-11-30 创建）提供 Windows 10/11 x64 便携版：预捆绑 CUDA 12.8、Triton、FlashAttention-2、GGUF/FP8 量化，一键启动 WebUI 与 API。（原文抓取成功，以上来自仓库页。）
+
+③争议：换脸技术滥用风险高，这类「零门槛分发」会加剧 deepfake 治理难度；仓库本身</description><pubDate>2026-12-01</pubDate></item>
+<item><title>36氪 WISE2026 落幕：王兴兴谈具身智能拐点，产业联盟成立</title><link>https://www.qbitai.com/2026/11/513962.html</link><description>【深度解读】
+
+①背景：WISE 商业之王大会是 36氪年度标志性商业活动，本届以「请以我的名字呼唤我」为主题，在北京亦庄举行三天。
+
+②经过与细节：大会带来 80 余场对话、2000 平米未来之城展区和数百家企业对接。开场对谈由 36氪 CEO 冯大刚与宇树科技创始人王兴兴聊「具身智能的拐点时刻」；当天下午 36氪与高山新域联合发起的具身智能产业联盟官宣成立，小米前总裁王翔等参与圆桌，联盟企业现场发布新品。次日议程聚焦「AI 下半场」：从个人提效到组织增长，共识是「拼的不是谁讲出概念，而是谁能算出结果」。
+
+③观点：大会试图把叙事从「赛道、轮次」拉回「具体的人和具体的结果」。
+
+④为什么重要</description><pubDate>2026-12-01</pubDate></item>
+<item><title>百度智能云：70+ 机器人公司押注具身第一云，Ego 数据处理提速</title><link>https://www.qbitai.com/2026/11/513919.html</link><description>【深度解读】
+
+①背景：具身智能训练数据正从数万小时迈向百万小时量级，人类第一视角（Ego）视频是重要来源，但从原始视频到可用训练集之间存在巨大的工程鸿沟。
+
+②经过与细节：在百度世界 2026 具身智能专场，百度智能云披露其百舸平台已服务 70 多家具身智能产业链企业，以 29.6% 份额位居中国具身智能云市场第一。技术上，百舸针对 VLA、世界动作模型优化训练吞吐——以 π₀.₅ 为例，单机 8 卡上优化后的 OpenPI PyTorch 实现达到 JAX 参考实现的 2.37 倍；Ego 视频位姿恢复优化砍掉 43% GPU 用时；并将数据加工与数据资产管理分开以提升数据转化率。百度集团</description><pubDate>2026-12-01</pubDate></item>
+<item><title>百川智能 Baichuan-M4 入驻山东省医疗 AI 公共服务平台</title><link>https://www.qbitai.com/2026/11/513915.html</link><description>【深度解读】
+
+①背景：医疗大模型正从「刷榜单」转向「进系统、入临床」，省级统一平台成为规模化落地的关键载体。
+
+②经过与细节：百川智能与国家超级计算济南中心签署战略合作，其医疗增强大模型 Baichuan-M4 部署于济南超算专属可信算力环境，正式接入「山东省医疗健康人工智能服务平台」，成为循证底座模型。该平台由山东健康医疗大数据管理中心与济南超算牵头建设，9 月 5 日发布，面向全省医疗机构、企业与科研院所提供统一入口。百川的「百小医」医疗智能体与医生端工作站同步接入，覆盖临床辅助诊疗、病历质控、基层分级诊疗、慢病管理等场景。此前济南超算联合山东大学研发的 MedEvidence Benc</description><pubDate>2026-12-01</pubDate></item>
+<item><title>2027 中国 AIoT 产业年会：发布产业全景图谱与工业智能体分级白皮书</title><link>https://www.qbitai.com/2026/11/513878.html</link><description>【深度解读】
+
+①背景：AIoT 正从解决「连接与智能」进入 AI 进入物理世界的新阶段，行业需要新的坐标体系。
+
+②经过与细节：智次方·物联网智库 11 月 27 日在深圳主办年会，主题「物理 AI 觉醒·AIoT 中年破局」。两份重磅成果发布：《2027 中国 AIoT 产业全景图谱》以「感之基、知之枢、行之体、生之源」四大板块梳理产业格局；研华科技联合发布的《边缘智能应用框架与工业智能体分级白皮书》提出「工业 AI 的核心不是智能，而是信任」，设计了从数据看板到意图驱动的 L1—L5 信任移交阶梯，并给出三层架构。达实智能创始人刘磅分享「硅基员工」进驻智能园区的实践，Telenor Io</description><pubDate>2026-12-01</pubDate></item>
+<item><title>天翼云与无问芯穹合资公司「翼芯智能」揭牌：国产推理引擎打底座</title><link>https://www.qbitai.com/2026/11/513872.html</link><description>【深度解读】
+
+①背景：国产算力生态正从「有卡可用」迈向「用好卡、用出效能」，推理效能成为大模型规模化落地的瓶颈。
+
+②经过与细节：11 月 26 日，中国电信天翼云与无问芯穹合资设立的北京翼芯智能科技有限公司正式揭牌，定位为「行业领先的推理技术服务提供商」。它将把无问芯穹的异构芯片适配与推理优化能力，用于天翼云资源池的主力国产芯片与 DeepSeek、GLM、Kimi、千问等主流大模型的适配优化，形成「国产芯+国产模」协同闭环，面向政务信创、金融私有化部署、智算中心 Token 服务等场景提供高性价比 Token 产能。天翼云推进 Token「生产-分发-应用」经营闭环，无问芯穹提供多架构芯</description><pubDate>2026-12-01</pubDate></item>
+</channel></rss>
