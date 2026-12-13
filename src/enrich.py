@@ -156,7 +156,8 @@ def enrich_one(it):
             content = ""
             if choices:
                 msg = choices[0].get("message") or {}
-                content = msg.get("content") or ""
+                # 兼容部分兼容层：正文可能在 reasoning_content，或 completion 风格的 text
+                content = msg.get("content") or msg.get("reasoning_content") or choices[0].get("text") or ""
                 if isinstance(content, list):  # 少数兼容层返回分段 content
                     content = "".join(str(p.get("text", "")) for p in content if isinstance(p, dict))
             obj = parse_json(content)
