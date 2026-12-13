@@ -292,8 +292,32 @@ def main():
         with open(latest, encoding="utf-8") as f:
             data = json.load(f)
         d = data.get("date", today)
-        if d not in archive["reports"] or len(data.get("items", [])) >= len(archive["reports"][d]):
-            archive["reports"][d] = normalize(data.get("items", []))
+        new_items = normalize(data.get("items", []))
+        if d not in archive["reports"]:
+            archive["reports"][d] = new_items
+        else:
+            # 同一天二次抓取时不能简单“条数多者胜”：本次抓取已经按 archive 做过
+            # 跨日去重，剩下的往往是“增量条目”。正确做法是按 URL 合并：
+            # 已有条目用新数据补全中文标题/解读，新条目追加，最后按分数重排。
+            existing = archive["reports"][d]
+
+            def item_key(it):
+                return (it.get("url") or "").strip() or (it.get("title") or "").strip().lower()
+
+            index = {item_key(it): it for it in existing if item_key(it)}
+            for it in new_items:
+                k = item_key(it)
+                if k and k in index:
+                    old = index[k]
+                    for field in ("title", "title_en", "url", "meta", "summary", "category", "cat_zh", "score"):
+                        val = it.get(field)
+                        if val not in (None, "", 0):
+                            old[field] = val
+                else:
+                    existing.append(it)
+                    if k:
+                        index[k] = it
+            archive["reports"][d] = sorted(existing, key=lambda x: x.get("score", 0), reverse=True)
     with open(ARCHIVE, "w", encoding="utf-8") as f:
         json.dump(archive, f, ensure_ascii=False, indent=1)
     out_path = os.path.join(SITE_DIR, "index.html")
