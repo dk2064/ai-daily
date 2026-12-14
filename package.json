@@ -1,0 +1,12 @@
+{
+  "name": "ai-daily-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Daily static site deployment tooling",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  }
+}

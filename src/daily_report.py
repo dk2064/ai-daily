@@ -7,6 +7,8 @@
 输出：ai_daily_latest.json（items 含 category/score 字段）+ ai_daily_latest.md + rss.xml
 """
 import json, urllib.request, re, html, os, datetime, ssl, hashlib
+from email.utils import format_datetime
+from zoneinfo import ZoneInfo
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from config import DATA_DIR
 
@@ -196,19 +198,35 @@ def score_items(items):
 
 def gen_rss(all_by_date, path):
     """生成 RSS 订阅输出（最近 3 天的条目）"""
+    tz = ZoneInfo("Asia/Shanghai")
+    now = datetime.datetime.now(tz)
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
-             '<rss version="2.0"><channel>',
-             '<title>AI 热点日报</title>',
-             '<link>https://ws-e7f53a82d7af748a.lightvela.tech/</link>',
-             '<description>每日 AI 热点聚合与深度解读</description>']
+             '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>',
+             '<title>AI 每日简报</title>',
+             '<link>https://ai.wearyblog.top/</link>',
+             '<description>每日 AI 热点聚合与中文深度解读</description>',
+             f'<lastBuildDate>{format_datetime(now)}</lastBuildDate>',
+             '<atom:link href="https://ai.wearyblog.top/rss.xml" rel="self" type="application/rss+xml"/>']
     for date in sorted(all_by_date.keys(), reverse=True)[:3]:
+        try:
+            pub_dt = datetime.datetime.combine(
+                datetime.date.fromisoformat(date), datetime.time(8, 0), tzinfo=tz
+            )
+            pub_date = format_datetime(pub_dt)
+        except ValueError:
+            pub_date = format_datetime(now)
         for it in all_by_date[date]:
-            title = it.get("title_zh") or it["title"]
-            desc = (it.get("summary_zh") or it.get("summary") or "")[:300]
+            url = (it.get("url") or "").strip()
+            if not url.startswith(("http://", "https://")):
+                continue
+            title = it.get("title_zh") or it.get("title") or ""
+            desc = (it.get("summary_zh") or it.get("summary") or title)[:300]
+            link = html.escape(url, quote=True)
             lines.append(f"<item><title>{html.escape(title)}</title>"
-                         f"<link>{html.escape(it['url'])}</link>"
+                         f"<link>{link}</link>"
+                         f"<guid isPermaLink=\"true\">{link}</guid>"
                          f"<description>{html.escape(desc)}</description>"
-                         f"<pubDate>{date}</pubDate></item>")
+                         f"<pubDate>{pub_date}</pubDate></item>")
     lines.append("</channel></rss>")
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))

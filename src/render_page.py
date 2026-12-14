@@ -62,6 +62,16 @@ def write_detail_files(reports, site_dir):
         with open(os.path.join(site_dir, f"d-{dt}.json"), "w", encoding="utf-8") as f:
             f.write(data)
 
+
+def write_sitemap(site_dir, today):
+    xml = f'''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://ai.wearyblog.top/</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+</urlset>
+'''
+    with open(os.path.join(site_dir, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(xml)
+
 def render(archive, today):
     dates = sorted(archive["reports"].keys(), reverse=True)
     # 首页只内嵌最近 7 天精简列表；更早日期仅存骨架，按需 fetch
@@ -77,6 +87,15 @@ def render(archive, today):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#faf8f4">
+<meta name="description" content="AI 每日简报：每天聚合 AI 热点，提供中文深度解读与原文链接。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ai.wearyblog.top/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 每日简报">
+<meta property="og:description" content="每天聚合 AI 热点，提供中文深度解读与原文链接。">
+<meta property="og:url" content="https://ai.wearyblog.top/">
+<meta property="og:site_name" content="AI 每日简报">
+<meta name="twitter:card" content="summary">
 <meta http-equiv="Cache-Control" content="no-cache">
 <title>AI 每日简报</title>
 <style>
@@ -153,13 +172,6 @@ main,.toolbar,.item,.head,.cats{{max-width:100%;min-width:0}}
 .monthbar{{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:.55rem 0 .15rem;font-size:.8rem;color:var(--sub)}}
 .monthbar select{{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:.22rem .55rem;outline:none}}
 .monthbar select:focus{{border-color:var(--accent)}}
-.calendar{{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;max-width:460px;margin:.45rem auto 0}}
-.calendar .wd{{font-size:.68rem;color:var(--sub);text-align:center;padding:.1rem 0}}
-.calendar .day{{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:.78rem;color:var(--sub);text-decoration:none;border:1px solid transparent;border-radius:3px;min-width:0}}
-.calendar a.day:hover{{color:var(--ink);border-color:var(--line);background:var(--card)}}
-.calendar a.day.active{{color:#fff;background:var(--ink);border-color:var(--ink);font-weight:600}}
-.calendar .day.missing{{color:#ccc6ba;cursor:not-allowed}}
-.calendar .day.blank{{visibility:hidden}}
 .daychips{{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem;max-width:680px;margin:.55rem auto 0;padding:0 .2rem}}
 .daychips a{{font-size:.78rem;line-height:1;color:var(--sub);text-decoration:none;padding:.4rem .55rem;border:1px solid var(--line);border-radius:999px;background:var(--card);white-space:nowrap}}
 .daychips a:hover{{color:var(--ink);border-color:var(--accent)}}
@@ -185,7 +197,6 @@ article.item{{content-visibility:auto;contain-intrinsic-size:170px}}
   .detail{{max-width:760px;margin:0 auto}}
   .item h2{{font-size:1.22rem}}
   .detail .body{{font-size:1.05rem}}
-  .calendar{{max-width:500px}}
 }}
 @media (min-width:1400px){{
   .hwrap,.toolbar,main,footer{{max-width:1240px}}
@@ -222,9 +233,17 @@ const REPORTS = RAW.recent;
 const OLDER = RAW.older;
 const DATES = {json.dumps(dates)};
 function hasDate(d) {{ return !!REPORTS[d]; }}
+function fetchJSON(url) {{
+  return fetch(url, {{cache: "no-store"}}).then(r => {{
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const ct = (r.headers.get("content-type") || "").toLowerCase();
+    if (ct && ct.indexOf("application/json") === -1) throw new Error("not json");
+    return r.json();
+  }});
+}}
 function ensureDate(d, cb) {{
   if (REPORTS[d]) return cb();
-  fetch(`d-${{d}}.json`).then(r=>r.json()).then(items => {{
+  fetchJSON(`d-${{d}}.json`).then(items => {{
     REPORTS[d] = items.map(it => Object.assign({{}}, it, {{
       preview: (it.summary_zh || it.summary || "").slice(0,110),
       preview_en: (it.summary_en || "").slice(0,110)
@@ -232,33 +251,19 @@ function ensureDate(d, cb) {{
     cb();
   }}).catch(() => cb());
 }}
-const CATS = [["all","全部","All"],["model","模型","Models"],["funding","商业","Business"],["research","研究","Research"],["safety","伦理","Ethics"],["tools","工具","Tools"],["industry","行业","Industry"]];
+const CATS = [["all","全部"],["model","模型"],["funding","商业"],["research","研究"],["safety","伦理"],["tools","工具"],["industry","行业"]];
 let curCat = "all", curQ = "";
-const curLang = "zh";
 function titleOf(it) {{
-  const zh = it.title_zh || it.title || "";
-  const en = it.title_en || "";
-  return curLang === "en" ? (en || zh) : (zh || en);
-}}
-function altTitleOf(it) {{
-  const zh = it.title_zh || it.title || "";
-  const en = it.title_en || "";
-  const alt = curLang === "en" ? zh : en;
-  return alt && alt !== titleOf(it) ? alt : "";
+  return it.title_zh || it.title || it.title_en || "";
 }}
 function previewOf(it) {{
-  const zh = it.preview || "";
-  const en = it.preview_en || "";
-  return curLang === "en" ? (en || zh) : (zh || en);
+  return it.preview || it.preview_en || "";
 }}
 function summaryOf(it) {{
-  const zh = it.summary_zh || it.summary || "";
-  const en = it.summary_en || "";
-  return curLang === "en" ? (en || zh) : (zh || en);
+  return it.summary_zh || it.summary || it.summary_en || "";
 }}
 function catLabel(it) {{
   const m = CATS.find(x => x[0] === it.category);
-  if (curLang === "en") return m ? m[2] : (it.cat_zh || it.category || "");
   return it.cat_zh || (m ? m[1] : "");
 }}
 
@@ -271,6 +276,12 @@ function parseHash() {{
   return {{ date: DATES[0] || "{first}", idx: null }};
 }}
 function esc(s){{ return String(s==null?"":s).replace(/[&<>"]/g, c => ({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}}[c])); }}
+function safeUrl(u) {{
+  try {{
+    const x = new URL(String(u||""), location.href);
+    return (x.protocol === "http:" || x.protocol === "https:") ? x.href : "";
+  }} catch(e) {{ return ""; }}
+}}
 
 function readSet() {{ try {{ return new Set(JSON.parse(localStorage.getItem("aidaily_read") || "[]")); }} catch(e) {{ return new Set(); }} }}
 function markRead(key) {{ const s = readSet(); s.add(key); try {{ localStorage.setItem("aidaily_read", JSON.stringify([...s].slice(-600))); }} catch(e) {{}} }}
@@ -279,9 +290,9 @@ window.markRead = markRead;
 function renderCats(items) {{
   const counts = {{}};
   items.forEach(it => counts[it.category] = (counts[it.category]||0)+1);
-  document.getElementById("cats").innerHTML = CATS.map(([k,label,labelEn]) => {{
+  document.getElementById("cats").innerHTML = CATS.map(([k,label]) => {{
     const n = k==="all" ? items.length : (counts[k]||0);
-    return `<button class="${{curCat===k?"on":""}}" data-cat="${{k}}">${{curLang==="en"?labelEn:label}} ${{n}}</button>`;
+    return `<button class="${{curCat===k?"on":""}}" data-cat="${{k}}">${{label}} ${{n}}</button>`;
   }}).join("");
   document.querySelectorAll("#cats button").forEach(c => c.onclick = () => {{ curCat = c.dataset.cat; render(); }});
 }}
@@ -293,7 +304,7 @@ function renderList(d) {{
     .filter(it => curCat==="all" || it.category===curCat)
     .filter(it => !curQ || ([it.title||"",it.title_zh||"",it.title_en||"",it.preview||"",it.preview_en||"",it.source||""].join(" ").toLowerCase()).includes(curQ));
   const el = document.getElementById("content");
-  if (!items.length) {{ el.innerHTML = '<div class="empty">没有匹配的条目</div>'; renderCats(all); return; }}
+  if (!items.length) {{ el.innerHTML = '<div class="empty">' + (all.length ? "没有匹配的条目" : "该日期暂无日报数据") + '</div>'; renderCats(all); return; }}
   const read = readSet();
   let html = "";
   if (!curQ && curCat==="all") {{
@@ -309,11 +320,11 @@ function renderList(d) {{
           <span class="sec">${{esc(catLabel(it))}}</span>
           <span class="src">${{esc(it.source)}}</span>
           ${{it.meta?`<span>${{esc(it.meta)}}</span>`:""}}
-          ${{read.has(d+"/"+it._i)?`<span class="readmark">${{curLang==="en"?"Read":"已读"}}</span>`:""}}
+          ${{read.has(d+"/"+it._i)?`<span class="readmark">已读</span>`:""}}
         </div>
         <h2>${{esc(titleOf(it))}}</h2>
         ${{previewOf(it)?`<div class="desc">${{esc(previewOf(it))}}</div>`:""}}
-        <span class="more">${{curLang==="en"?"Read →":"阅读解读 →"}}</span>
+        <span class="more">阅读解读 →</span>
       </a>
     </article>`).join("") + '</div>';
   el.innerHTML = html;
@@ -331,13 +342,14 @@ function renderDetail(d, idx) {{
   if (!it) {{ el.innerHTML = '<div class="empty">没有找到这条内容</div>'; return; }}
   markRead(d+"/"+idx);
   document.getElementById("cats").innerHTML = "";
+  const srcUrl = safeUrl(it.url);
   const shell = (bodyHtml) => `
     <div class="detail">
       <div class="head"><span class="sec">${{esc(catLabel(it))}}</span><span class="src">${{esc(it.source)}}</span>${{it.meta?`<span>${{esc(it.meta)}}</span>`:""}}<span>第 ${{Number(idx)+1}} / ${{items.length}} 条</span></div>
       <h2>${{esc(titleOf(it))}}</h2>
       ${{bodyHtml}}
       <div class="acts">
-        ${{it.url?`<a href="${{esc(it.url)}}" target="_blank" rel="noopener">阅读原文 ↗</a>`:""}}
+        ${{srcUrl?`<a href="${{esc(srcUrl)}}" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>`:""}}
         <a href="#/${{d}}">← 返回目录</a>
       </div>
     </div>`;
@@ -350,10 +362,12 @@ function renderDetail(d, idx) {{
     el.innerHTML = shell(`<div class="body">${{esc(bodyText)}}</div>`);
   }};
   if (DETAIL_CACHE[d]) return done(DETAIL_CACHE[d][idx] || {{}});
-  fetch(`d-${{d}}.json`).then(r=>r.json()).then(full=>{{
+  fetchJSON(`d-${{d}}.json`).then(full=>{{
     DETAIL_CACHE[d] = full;
     done(full[idx] || {{}});
-  }}).catch(()=>{{ /* 保持 preview */ }});
+  }}).catch(()=>{{
+    el.innerHTML = shell('<div class="body">完整解读暂时无法加载，已保留预览，请稍后重试。</div>');
+  }});
 }}
 
 const MONTHS = [...new Set(DATES.map(d => d.slice(0,7)))];
@@ -463,6 +477,7 @@ def main():
     from daily_report import gen_rss
     gen_rss(archive["reports"], os.path.join(SITE_DIR, "rss.xml"))
     write_detail_files(archive["reports"], SITE_DIR)
+    write_sitemap(SITE_DIR, today)
     print("written", out_path, "| dates:", sorted(archive["reports"].keys(), reverse=True))
 
 if __name__ == "__main__":
