@@ -1,6 +1,10 @@
 # AI 热点日报 — 源码与部署文档
 
-一个全自动的 AI 新闻聚合系统：每天定时抓取多个权威 AI 资讯源 → 跨源去重 + 跨日去重 → 自动分类评分 → 中文标题与深度精读 → 生成响应式静态网站（浅色报纸编辑风）→ 部署发布。数据截止 2026-12-14 已累计 **66 天、1901 条**新闻；2026-12-13 起详情改为 800–1200 字中文精读，更早日期保留短摘要。
+一个全自动的 AI 新闻聚合系统：每天定时抓取多个权威 AI 资讯源 → 跨源去重 + 跨日去重 → 自动分类评分 → 中文标题与深度精读 → 生成响应式静态网站（浅色报纸编辑风）→ 部署发布。数据截止 2026-12-14 已累计 **66 天、1902 条**新闻；2026-12-13 起详情改为 800–1200 字中文精读，更早日期保留短摘要。
+
+> 本仓库为公开仓库：只保留标题、中文摘要/精读和原文链接，不保留原文全文缓存；
+> 部署密钥和 API key 只放在 GitHub Actions Secrets，不进入仓库。
+> 原文版权归原作者/媒体所有，引用请遵循来源条款。
 
 ---
 
@@ -194,8 +198,8 @@ Vela 的 `src/publish.py` 只保留作旧站历史备份，不再使用；新部
 ## 九、当前站点信息
 - 线上地址：https://ai.wearyblog.top/
 - Cloudflare Pages 项目：`ai-daily`（Direct Upload）
-- 仓库：`dk2064/ai-daily`（private）
-- 数据累计：66 天 / 1901 条（2026-10-10 ~ 2026-12-14）
+- 仓库：https://github.com/dk2064/ai-daily（public）
+- 数据累计：66 天 / 1902 条（2026-10-10 ~ 2026-12-14）
 - 2026-12-13 起为 800–1200 字中文精读；更早日期保留短摘要
 - RSS：https://ai.wearyblog.top/rss.xml
 
@@ -233,7 +237,7 @@ Cloudflare token 只在部署步骤注入；actions 固定到 commit SHA；Wrang
 
 ### 首次配置
 
-1. 新建 GitHub 仓库（建议 private），推送本项目
+1. 新建 GitHub 仓库（public 或 private 均可；本仓库为 public），推送本项目
 2. 在 Actions 里手动运行一次 **AI Daily**（`workflow_dispatch`）
 3. workflow 会尝试创建 Cloudflare Pages 项目 `ai-daily`；若你的 token 没有创建权限，
    先在 Cloudflare Dashboard 建一个 **Direct Upload** 项目 `ai-daily`
