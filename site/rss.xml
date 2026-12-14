@@ -3,7 +3,7 @@
 <title>AI 每日简报</title>
 <link>https://ai.wearyblog.top/</link>
 <description>每日 AI 热点聚合与中文深度解读</description>
-<lastBuildDate>Mon, 14 Dec 2026 12:13:49 +0800</lastBuildDate>
+<lastBuildDate>Mon, 14 Dec 2026 12:41:04 +0800</lastBuildDate>
 <atom:link href="https://ai.wearyblog.top/rss.xml" rel="self" type="application/rss+xml"/>
 <item><title>SID：LLM 每15天写出一个公共互联网</title><link>https://www.sid.ai/research/llm-output-vs-human-text</link><guid isPermaLink="true">https://www.sid.ai/research/llm-output-vs-human-text</guid><description>SID Research 在 2026 年 11 月 14 日的论文中提出一个引人注目的估算：截至 2026 年 12 月，LLM 累计生成的输出 token 可能已达到人类所有数字文本的 1.7 倍；换句话说，2026 年 LLM 每 15 天生成的输出 token，就相当于一个“可索引公共互联网”的文本量。论文称，这一结论与 Elon Musk 2026 年 3 月 26 日在 X 上所称“AI 内容将远远超过所有人类内容”的方向一致，甚至可能偏保守。Musk 那条评论获得 2300 万次浏览，但所附图表没有来源、分析或理由，也未说明统计的是全部 token 还是仅输出 token。
 
@@ -46,6 +46,21 @@ OpenPhysics-Bench 包含 50 个研究任务，覆盖物理学的七个子领域�
 <item><title>ResGate：为 abliterated 模型加装类别防火墙</title><link>http://arxiv.org/abs/2612.18498v1</link><guid isPermaLink="true">http://arxiv.org/abs/2612.18498v1</guid><description>arXiv 最新论文提出 ResGate，一种面向“选择性部署 abliterated 模型”的单次前向类别防火墙。背景是：标准语言模型经常拒绝合法的网络安全提示，促使安全研究者从开放权重模型中移除“拒绝方向”，即 abliteration。但问题在于，abliterated 模型不仅会服从网络安全请求，也会服从更危险的请求，例如构建生物武器、制造破坏性武器、实施金融盗窃和传播仇恨。若直接对外提供这类模型，可能对人类安全构成严重威胁。ResGate 的目标不是简单禁止 abliteration，而是在保留网络安全用途的同时，把高风险请求挡回原始基座模型。
 
 方法上，ResGate 将权重编辑限</description><pubDate>Mon, 14 Dec 2026 08:00:00 +0800</pubDate></item>
+<item><title>SCHetch：面向图像重建可验证 PCB 原理图的 VLM 基准</title><link>http://arxiv.org/abs/2612.19037v1</link><guid isPermaLink="true">http://arxiv.org/abs/2612.19037v1</guid><description>arXiv 最新论文提出 SCHetch，一个用于从图像重建可验证 PCB 原理图的基准，旨在检验视觉语言模型（VLM）能否理解复杂视觉产物并完成实际工程设计。论文指出，VLM 在视觉理解方面已有可观进展，但它们对复杂工程图的理解以及构建可用设计的能力仍缺乏系统探索。SCHetch 包含 2171 个来自真实硬件设计的样本，任务不是简单的图像描述或元件识别，而是要求模型从参考图像出发，重建可验证的印刷电路板（PCB）原理图。
+
+完成该任务需要多种能力协同：模型首先要识别参考图像中的数百个视觉元素，包括电路符号、网络标签和布线连接；随后要推理这些元素之间的关系；最后生成结构化 Python 代码</description><pubDate>Mon, 14 Dec 2026 08:00:00 +0800</pubDate></item>
+<item><title>PLAMI：用冻结VLA策略协调长程操作的高效机器人智能体</title><link>http://arxiv.org/abs/2612.19034v1</link><guid isPermaLink="true">http://arxiv.org/abs/2612.19034v1</guid><description>这篇来自 arXiv 的最新论文（arXiv:2612.19034v1）聚焦一个长期存在的两难：视觉-语言-动作模型（VLA）在动作执行上高效，但在长程推理和失败恢复上能力有限；通用智能体（general-purpose agents）具备互补的推理与适应能力，可一旦让它们直接控制机器人，推理开销就会大幅上升。作者认为，把两者结合起来的关键在于设计一个有效的接口，用来协调执行、反馈与恢复三个环节，而非替换其中一方。
+
+据此提出的 PLAMI 是一个“智能体式”框架，其名字对应三个动作：规划（PLan）、监控（Monitor）与干预（Intervene）。它的核心设计是围绕一个冻结的 VLA 策</description><pubDate>Mon, 14 Dec 2026 08:00:00 +0800</pubDate></item>
+<item><title>多智能体系统中的规范内化：超越合规</title><link>http://arxiv.org/abs/2612.19031v1</link><guid isPermaLink="true">http://arxiv.org/abs/2612.19031v1</guid><description>这篇来自 arXiv 的最新论文《Beyond Compliance: Norm Internalisation in Multi-Agent Systems》讨论 multi-agent systems 中的 social norms、sanctions 与规范内化问题。文章首先区分“合规”与“内化”：社会规范规定智能体的预期行为，sanctions 可以推动智能体遵守规范，但在外部执法存在时表现出的合规，并不等于智能体真正接受了规范。论文将“内化”定义为：当外部 enforcement 停止后，智能体仍继续遵循该规范。由此引出核心问题：学习型智能体是否能够内化规范？在哪些 sanction</description><pubDate>Mon, 14 Dec 2026 08:00:00 +0800</pubDate></item>
+<item><title>EigenMark：面向扩散模型的稳健不可检测图像水印</title><link>http://arxiv.org/abs/2612.19030v1</link><guid isPermaLink="true">http://arxiv.org/abs/2612.19030v1</guid><description>arXiv 最新论文提出 EigenMark，研究面向扩散模型的稳健且计算上不可检测的图像水印。论文指出，裁剪、缩放等编辑虽然能保留图像的可见内容，却会显著扰动从图像中恢复出的 latent，使水印检测变得困难。EigenMark 综合密码学、信号处理、扩散理论和高维统计，核心贡献是找到一个稳定的子空间用于嵌入水印，使得在编辑和扩散反演之后，该子空间的恢复误差较小。
+
+作者观察到不同编辑会影响不同的 latent 方向，因此分析了编辑扰动如何通过扩散反演传播。在高斯数据模型下，他们证明扩散反演会沿着数据方差较大的方向衰减扰动。基于高维协方差估计，方法利用傅里叶基中的协方差结构，从 latent</description><pubDate>Mon, 14 Dec 2026 08:00:00 +0800</pubDate></item>
+<item><title>A$τ$A：面向 agentic economy 多智能体交互的基准</title><link>http://arxiv.org/abs/2612.19026v1</link><guid isPermaLink="true">http://arxiv.org/abs/2612.19026v1</guid><description>这篇来自 arXiv 的最新论文指出了一个被现有评测体系忽视的缺口：智能体（agent）将越来越多地承担具有经济影响、周期较长的任务，但当前大多数基准只考察智能体与单一用户之间的孤立交互。作者认为，这类评测虽然能衡量智能体是否准确完成任务，却无法反映把这些智能体投放到真实市场环境后产生的更广泛影响。
+
+论文的核心论点是：在真实市场中，仅仅完成任务并不够。最终结果取决于智能体能否满足多个主体的偏好与约束，而这些主体的目标往往彼此竞争。也就是说，一个智能体即使“把事办成了”，也可能在价格、资源分配或对方收益上造成糟糕的结果；单用户、单任务的评测框架天然看不到这一层。
+
+为此，作者提出了 A$τ$A</description><pubDate>Mon, 14 Dec 2026 08:00:00 +0800</pubDate></item>
 <item><title>GPT-6.3 Astra 实测：用 C++ 手写动画引擎生成视频</title><link>https://simonwillison.net/2026/Dec/13/astra-is-a-beast/</link><guid isPermaLink="true">https://simonwillison.net/2026/Dec/13/astra-is-a-beast/</guid><description>Simon Willison 在 2026 年 12 月 13 日的博客中记录了他对 OpenAI 新模型 GPT-6.3 Astra 的实测。Astra 正式开放（GA）仅约 48 小时，但已经显现出最令人印象深刻的能力之一：2D 与 3D 动画和建模。
 
 实验的起点是 Matthew Berman 分享的一个提示词：“Make the most AI-slop video you possibly can”（尽可能做出最“AI 垃圾”的视频）。Willison 忍不住用同样的提示词试了一遍：他在 ChatGPT iOS App 里新建了一个“Work”会话，使用 GPT-6.3 Astra</description><pubDate>Mon, 14 Dec 2026 08:00:00 +0800</pubDate></item>
@@ -228,9 +243,9 @@ Willison 用一段视频演示了该插件的实际效果：他同时运行了�
 
 最受关注的是CodeAudio。此前代码生成图像、视频、文字已不新鲜，但把人声、音乐、音效都做成Coding任务仍是新物种。演示中，CodeAudio能合成带抑</description><pubDate>Sun, 13 Dec 2026 08:00:00 +0800</pubDate></item>
 <item><title>通用大模型之外，机器人为何仍需“养成”物理直觉</title><link>https://www.qbitai.com/2026/12/516713.html</link><guid isPermaLink="true">https://www.qbitai.com/2026/12/516713.html</guid><description>在MEET2027智能未来大会上，酷哇科技创始人兼CTO廖文龙博士围绕“从世界模型到物理世界”分享判断：通用大模型会成为机器人智能基座，并外溢覆盖部分能力，但数字空间智能不能天然转化为物理世界作业能力，机器人仍需独立物理智能体系。大会由量子位主办，20余位产业代表与会，线下近1200人、线上直播300万+。他先提背景：近几个月AI在数学等领域推进，Claude与数学家合作给出黎曼猜想证明的形式化代码库，OpenAI公开六篇论文宣称证伪四维光滑庞加莱猜想，成果仍待审查；GPT-6 Astra已能完成不少机器人任务，Claude Fable在RoboDojo双臂机器人仿真操作基准上表现亮眼。于是行</description><pubDate>Sun, 13 Dec 2026 08:00:00 +0800</pubDate></item>
-<item><title>...</title><link>https://www.qbitai.com/2026/12/516705.html</link><guid isPermaLink="true">https://www.qbitai.com/2026/12/516705.html</guid><description>...
+<item><title>端侧智能的第一瓶颈：从「听清」到「听懂」的最后一米</title><link>https://www.qbitai.com/2026/12/516705.html</link><guid isPermaLink="true">https://www.qbitai.com/2026/12/516705.html</guid><description>量子位这篇题为《听懂，正在成为端侧智能的「第一瓶颈」》的文章，把视角从云端算力转向家庭终端，讨论 Token 经济链条上被忽视的应用端。
 
-...</description><pubDate>Sun, 13 Dec 2026 08:00:00 +0800</pubDate></item>
+背景层面，文章引用国家数据局数据：2024 到 2026 年，中国日均 Token 调用量两年增长 1400 倍，推理取代训练成为主战场；在 Agentic 推理中，解码环节占全部工作量的 75%–97%。过去两年产业叙事的主线是「把 Token 做便宜」，注意力集中在超节点、集群、互联与光模块，也就是 Token 的生产端。但一条完整的 Token 经济链条有两端：生产端决定 Token 有多便宜，应用端决定 Token 有多值钱。当云端每 Token </description><pubDate>Sun, 13 Dec 2026 08:00:00 +0800</pubDate></item>
 <item><title>京东 JoyAI App 公测：Personal Agent 打通生态闭环</title><link>https://www.qbitai.com/2026/12/516677.html</link><guid isPermaLink="true">https://www.qbitai.com/2026/12/516677.html</guid><description>量子位这篇实测文章从一个很生活化的场景切入：作者年底赶稿时突然接到母亲要来北京的通知，买往返车票、订酒店、抢景区门票一堆待办压下来，索性全部丢给 Agent。结果交通、酒店、景点一次安排到位，连 12306 的往返车票都订好了，全程没切换过 App；它还以数字分身身份打电话订餐厅并整理通话纪要，顺带买的一次性床上用品隔天送达，而作者连京东 App 都没打开。这个能驾驭长线程复杂任务的 AI，正是京东刚开启公测的 JoyAI App——原文未说明公测的具体起始日期。
 
 文章把 JoyAI 比作「自带庞大商业服务生态的京东版 Muse」：一头打通京东零售、物流、外卖、健康、酒旅、家政等自有服务，一</description><pubDate>Sun, 13 Dec 2026 08:00:00 +0800</pubDate></item>
