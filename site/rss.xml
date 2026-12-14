@@ -3,7 +3,7 @@
 <title>AI 每日简报</title>
 <link>https://ai.wearyblog.top/</link>
 <description>每日 AI 热点聚合与中文深度解读</description>
-<lastBuildDate>Mon, 14 Dec 2026 13:41:26 +0800</lastBuildDate>
+<lastBuildDate>Mon, 14 Dec 2026 13:43:24 +0800</lastBuildDate>
 <atom:link href="https://ai.wearyblog.top/rss.xml" rel="self" type="application/rss+xml"/>
 <item><title>SID：LLM 每15天写出一个公共互联网</title><link>https://www.sid.ai/research/llm-output-vs-human-text</link><guid isPermaLink="true">https://www.sid.ai/research/llm-output-vs-human-text</guid><description>SID Research 在 2026 年 11 月 14 日的论文中提出一个引人注目的估算：截至 2026 年 12 月，LLM 累计生成的输出 token 可能已达到人类所有数字文本的 1.7 倍；换句话说，2026 年 LLM 每 15 天生成的输出 token，就相当于一个“可索引公共互联网”的文本量。论文称，这一结论与 Elon Musk 2026 年 3 月 26 日在 X 上所称“AI 内容将远远超过所有人类内容”的方向一致，甚至可能偏保守。Musk 那条评论获得 2300 万次浏览，但所附图表没有来源、分析或理由，也未说明统计的是全部 token 还是仅输出 token。
 
