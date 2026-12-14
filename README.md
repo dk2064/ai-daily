@@ -198,7 +198,7 @@ Vela 的 `src/publish.py` 只保留作旧站历史备份，不再使用；新部
 ## 九、当前站点信息
 - 线上地址：https://ai.wearyblog.top/
 - Cloudflare Pages 项目：`ai-daily`（Direct Upload）
-- 仓库：https://github.com/dk2064/ai-daily（public）
+- 仓库：[https://github.com/dk2064/ai-daily](https://github.com/dk2064/ai-daily)（public）
 - 数据累计：66 天 / 1902 条（2026-10-10 ~ 2026-12-14）
 - 2026-12-13 起为 800–1200 字中文精读；更早日期保留短摘要
 - RSS：https://ai.wearyblog.top/rss.xml
