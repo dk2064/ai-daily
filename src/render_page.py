@@ -282,6 +282,7 @@ article.item{{content-visibility:auto;contain-intrinsic-size:auto 170px}}
   <div class="author-links">
     <a href="https://wearyblog.top/" target="_blank" rel="noopener noreferrer">个人博客 <span class="arr" aria-hidden="true">↗</span></a>
     <a href="https://blog.csdn.net/2301_82332839?type=blog" target="_blank" rel="noopener noreferrer">CSDN <span class="arr" aria-hidden="true">↗</span></a>
+    <a href="https://github.com/dk2064/ai-daily" target="_blank" rel="noopener noreferrer">源码仓库 <span class="arr" aria-hidden="true">↗</span></a>
   </div>
 </aside>
 <footer>
