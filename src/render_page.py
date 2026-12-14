@@ -41,24 +41,34 @@ def normalize(items):
         })
     return out
 
+def site_item(it):
+    """站点只发送展示所需字段，去掉重复的中英文字段。"""
+    return {
+        "source": it.get("source", ""),
+        "title": it.get("title_zh") or it.get("title", ""),
+        "url": it.get("url", ""),
+        "meta": it.get("meta", ""),
+        "summary": it.get("summary_zh") or it.get("summary", ""),
+        "category": it.get("category", "industry"),
+        "cat_zh": it.get("cat_zh", "行业动态"),
+        "score": it.get("score", 0.5),
+    }
+
 def slim(items, limit=110):
     out = []
     for it in items:
-        s_zh = (it.get("summary_zh") or it.get("summary") or "")
-        s_zh = s_zh[:limit] + ("…" if len(s_zh) > limit else "")
-        s_en = (it.get("summary_en") or "")
-        s_en = s_en[:limit] + ("…" if len(s_en) > limit else "")
-        out.append({"source": it.get("source",""), "title": it.get("title",""),
-                    "title_zh": it.get("title_zh",""), "title_en": it.get("title_en",""),
+        s = (it.get("summary_zh") or it.get("summary") or "")
+        s = s[:limit] + ("…" if len(s) > limit else "")
+        out.append({"source": it.get("source",""), "title": it.get("title_zh") or it.get("title",""),
                     "url": it.get("url",""), "meta": it.get("meta",""),
-                    "preview": s_zh, "preview_en": s_en,
+                    "preview": s,
                     "category": it.get("category","industry"), "cat_zh": it.get("cat_zh",""),
                     "score": it.get("score",0.5)})
     return out
 
 def write_detail_files(reports, site_dir):
     for dt, items in reports.items():
-        data = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
+        data = json.dumps([site_item(it) for it in items], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         with open(os.path.join(site_dir, f"d-{dt}.json"), "w", encoding="utf-8") as f:
             f.write(data)
 
@@ -79,7 +89,7 @@ def render(archive, today):
     recent = (datetime.date.fromisoformat(dates[0]) - timedelta(days=6)).isoformat() if dates else today
     slim_reports = {dt: slim(items) for dt, items in archive["reports"].items() if dt >= recent}
     skeleton = {dt: len(items) for dt, items in archive["reports"].items() if dt < recent}
-    data_js = json.dumps({"recent": slim_reports, "older": skeleton}, ensure_ascii=False).replace("</", "<\\/")
+    data_js = json.dumps({"recent": slim_reports, "older": skeleton}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     first = dates[0] if dates else today
     return f'''<!DOCTYPE html>
 <html lang="zh-CN">
@@ -102,56 +112,64 @@ def render(archive, today):
 :root {{
   --bg:#faf8f4; --card:#fffdf9; --ink:#26241f; --sub:#7a756a; --line:#e8e3d9;
   --accent:#8a6d3b; --red:#9c3b2e;
+  --accent-soft:rgba(138,109,59,.10); --red-soft:rgba(156,59,46,.08);
+  --ease:cubic-bezier(.22,.61,.36,1);
 }}
 *{{box-sizing:border-box;margin:0;padding:0}}
-body{{background:var(--bg);color:var(--ink);font-family:Georgia,"Songti SC","Noto Serif SC",serif;line-height:1.75;-webkit-text-size-adjust:100%}}
+html{{color-scheme:light;scrollbar-color:var(--line) var(--bg)}}
+body{{background-color:var(--bg);background-image:radial-gradient(rgba(38,36,31,.032) .5px,transparent .5px);background-size:5px 5px;color:var(--ink);font-family:Georgia,"Songti SC","Noto Serif SC",serif;line-height:1.75;-webkit-text-size-adjust:100%;accent-color:var(--accent)}}
+::selection{{background:rgba(138,109,59,.18);color:var(--ink)}}
+:focus-visible{{outline:2px solid var(--accent);outline-offset:3px}}
+a,button,select,input{{-webkit-tap-highlight-color:transparent}}
 header{{background:var(--bg);border-bottom:3px double var(--ink);padding:1.6rem 1rem .9rem}}
 .hwrap{{max-width:680px;margin:0 auto;text-align:center}}
 .kicker{{font-size:.7rem;letter-spacing:.35em;color:var(--sub);text-transform:uppercase}}
 h1.brand{{font-size:1.7rem;font-weight:700;letter-spacing:.12em;margin:.2rem 0 .1rem}}
 .datebar{{display:flex;align-items:center;justify-content:center;gap:.8rem;margin-top:.5rem;font-size:.8rem;color:var(--sub)}}
 .datebar .rule{{flex:1;max-width:90px;border-top:1px solid var(--line)}}
-nav.dates{{display:flex;gap:.3rem;overflow-x:auto;padding:.55rem .6rem .1rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;position:relative;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}}
-nav.dates::-webkit-scrollbar{{display:none}}
-nav.dates a{{flex:0 0 auto;color:var(--sub);text-decoration:none;font-size:.82rem;padding:.22rem .7rem;border:1px solid transparent}}
-nav.dates a.active{{color:var(--ink);border:1px solid var(--ink);font-weight:600}}
 .tools{{max-width:680px;margin:.9rem auto 0;padding:0 1rem}}
 .search{{position:relative}}
-.search input{{width:100%;padding:.42rem .7rem .42rem 1.9rem;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--ink);font-size:.85rem;font-family:inherit;outline:none}}
-.search input:focus{{border-color:var(--accent)}}
-.search .icon{{position:absolute;left:.65rem;top:50%;transform:translateY(-50%);color:var(--sub);font-size:.8rem}}
+.search input{{width:100%;padding:.42rem .7rem .42rem 1.9rem;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--ink);font-size:.85rem;font-family:inherit;outline:none;transition:border-color .18s var(--ease),box-shadow .18s var(--ease),background-color .18s var(--ease)}}
+.search input:focus{{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:#fffefb}}
+.search input::placeholder{{color:#a39b8d}}
+.search .icon{{position:absolute;left:.65rem;top:50%;transform:translateY(-50%);color:var(--sub);font-size:.8rem;pointer-events:none}}
 .cats{{max-width:680px;margin:.5rem auto 0;padding:0 1rem;display:flex;overflow-x:auto;scrollbar-width:none}}
 .cats::-webkit-scrollbar{{display:none}}
-.cats button{{flex:0 0 auto;border:none;background:none;color:var(--sub);font-size:.82rem;font-family:inherit;padding:.2rem .1rem;margin-right:1.1rem;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}}
+.cats button{{flex:0 0 auto;border:none;background:none;color:var(--sub);font-size:.82rem;font-family:inherit;padding:.2rem .1rem;margin-right:1.1rem;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .18s var(--ease),border-color .18s var(--ease)}}
+.cats button:hover{{color:var(--ink)}}
 .cats button.on{{color:var(--ink);border-bottom-color:var(--red);font-weight:600}}
 main{{max-width:680px;margin:0 auto;padding:1.2rem 1rem 3rem}}
-.tldr{{border-left:3px solid var(--red);background:var(--card);padding:.85rem 1rem;margin-bottom:1.3rem;font-size:.9rem}}
+.tldr{{border-left:3px solid var(--red);background:var(--card);padding:.85rem 1rem;margin-bottom:1.3rem;font-size:.9rem;box-shadow:0 1px 0 var(--line);animation:fadeIn .3s var(--ease) both}}
 .tldr b{{font-size:.72rem;letter-spacing:.2em;color:var(--red);display:block;margin-bottom:.35rem;font-weight:600}}
 .tldr p{{color:#4d4a42;margin:.2rem 0}}
 .empty{{text-align:center;color:var(--sub);padding:3rem 0;font-size:.9rem}}
-article.item{{padding:1.15rem 0;border-bottom:1px solid var(--line)}}
+article.item{{position:relative;padding:1.15rem 0;border-bottom:1px solid var(--line);transition:background-color .18s var(--ease)}}
 article.item:last-child{{border-bottom:none}}
+article.item::before{{content:"";position:absolute;left:-.6rem;top:1.15rem;width:2px;height:1.35rem;background:var(--red);transform:scaleY(0);transform-origin:top;transition:transform .2s var(--ease)}}
 .head{{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;margin-bottom:.35rem;font-size:.74rem;color:var(--sub);font-family:-apple-system,"PingFang SC",sans-serif}}
 .head .sec{{color:var(--red);font-weight:600;letter-spacing:.06em}}
 .head .src::before{{content:"·";margin-right:.5rem;color:var(--line)}}
 .head .readmark::before{{content:"·";margin-right:.5rem;color:var(--line)}}
-.item a.tlink{{text-decoration:none;color:var(--ink);display:block}}
-.item h2{{font-size:1.1rem;font-weight:700;line-height:1.55;transition:color .12s}}
-.item a.tlink:hover h2{{color:var(--accent)}}
-.item .en{{font-size:.78rem;color:var(--sub);font-style:italic;margin-top:.15rem;font-family:Georgia,serif}}
+.item a.tlink{{text-decoration:none;color:var(--ink);display:block;border-radius:2px}}
+.item h2{{font-size:1.1rem;font-weight:700;line-height:1.55;transition:color .18s var(--ease),transform .18s var(--ease)}}
 .item .desc{{font-size:.88rem;color:#4d4a42;margin-top:.45rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-family:-apple-system,"PingFang SC",sans-serif}}
-.item .more{{font-size:.78rem;color:var(--accent);margin-top:.3rem;display:inline-block;font-family:-apple-system,sans-serif}}
-.detail{{padding:.6rem 0}}
+.item .more{{font-size:.78rem;color:var(--accent);margin-top:.3rem;display:inline-block;font-family:-apple-system,sans-serif;transition:transform .18s var(--ease),color .18s var(--ease)}}
+@media (hover:hover){{
+  article.item:hover{{background-color:rgba(138,109,59,.028)}}
+  article.item:hover::before{{transform:scaleY(1)}}
+  .item:hover h2{{color:var(--accent);transform:translateX(2px)}}
+  .item:hover .more{{transform:translateX(3px);color:#6f5529}}
+}}
+.detail{{padding:.6rem 0;animation:detailIn .26s var(--ease) both}}
 .detail .head{{font-size:.78rem}}
 .detail h2{{font-size:1.4rem;line-height:1.6;margin:.55rem 0 .25rem}}
-.detail .en{{font-size:.84rem;color:var(--sub);font-style:italic}}
-.detail .body{{font-size:.98rem;margin:1.2rem 0 1.5rem;white-space:pre-wrap;font-family:-apple-system,"PingFang SC",sans-serif}}
+.detail .body{{font-size:.98rem;margin:1.2rem 0 1.5rem;white-space:pre-wrap;font-family:-apple-system,"PingFang SC",sans-serif;text-wrap:pretty}}
 .detail .acts{{border-top:1px solid var(--line);padding-top:1rem;display:flex;gap:1.2rem;flex-wrap:wrap}}
-.detail .acts a{{font-size:.88rem;color:var(--accent);text-decoration:none;font-family:-apple-system,sans-serif}}
-.detail .acts a:hover{{text-decoration:underline}}
+.detail .acts a{{font-size:.88rem;color:var(--accent);text-decoration:none;font-family:-apple-system,sans-serif;transition:color .18s var(--ease),transform .18s var(--ease)}}
+.detail .acts a:hover{{color:#6f5529;text-decoration:underline;text-underline-offset:3px}}
 footer{{max-width:680px;margin:0 auto;padding:1.2rem 1rem 2.5rem;border-top:3px double var(--ink);text-align:center;color:var(--sub);font-size:.74rem;line-height:2}}
-footer a{{color:var(--accent)}}
+footer a{{color:var(--accent);transition:color .18s var(--ease)}}
+footer a:hover{{color:#6f5529}}
 @media (min-width:640px){{
   h1.brand{{font-size:2rem}}
   .item h2{{font-size:1.2rem}}
@@ -170,12 +188,14 @@ main,.toolbar,.item,.head,.cats{{max-width:100%;min-width:0}}
 .cats{{flex-wrap:wrap;overflow:visible}}
 .cats button{{margin-right:.9rem;margin-bottom:.15rem}}
 .monthbar{{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:.55rem 0 .15rem;font-size:.8rem;color:var(--sub)}}
-.monthbar select{{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:.22rem .55rem;outline:none}}
-.monthbar select:focus{{border-color:var(--accent)}}
+.monthbar select{{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:3px;padding:.22rem .55rem;outline:none;cursor:pointer;transition:border-color .18s var(--ease),box-shadow .18s var(--ease)}}
+.monthbar select:hover{{border-color:var(--accent)}}
+.monthbar select:focus{{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}}
 .daychips{{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem;max-width:680px;margin:.55rem auto 0;padding:0 .2rem}}
-.daychips a{{font-size:.78rem;line-height:1;color:var(--sub);text-decoration:none;padding:.4rem .55rem;border:1px solid var(--line);border-radius:999px;background:var(--card);white-space:nowrap}}
-.daychips a:hover{{color:var(--ink);border-color:var(--accent)}}
-.daychips a.active{{color:#fff;background:var(--ink);border-color:var(--ink);font-weight:600}}
+.daychips a{{font-size:.78rem;line-height:1;color:var(--sub);text-decoration:none;padding:.4rem .55rem;border:1px solid var(--line);border-radius:999px;background:var(--card);white-space:nowrap;transition:color .18s var(--ease),border-color .18s var(--ease),background-color .18s var(--ease),transform .18s var(--ease),box-shadow .18s var(--ease)}}
+.daychips a:hover{{color:var(--ink);border-color:var(--accent);transform:translateY(-1px);box-shadow:0 2px 6px rgba(38,36,31,.06)}}
+.daychips a:active{{transform:translateY(0)}}
+.daychips a.active{{color:#fff;background:var(--ink);border-color:var(--ink);font-weight:600;box-shadow:0 2px 8px rgba(38,36,31,.14)}}
 .calnote{{max-width:680px;margin:.3rem auto 0;min-height:1em;font-size:.7rem;color:var(--sub);text-align:center}}
 .toolbar{{max-width:680px;margin:.9rem auto 0;padding:0 1rem}}
 .toolbar .tools,.toolbar .cats{{max-width:none;margin:0;padding:0}}
@@ -184,7 +204,7 @@ main,.toolbar,.item,.head,.cats{{max-width:100%;min-width:0}}
 .item .desc{{font-size:.95rem;line-height:1.75}}
 .item h2{{font-size:1.14rem}}
 .detail .body{{font-size:1.02rem;line-height:1.9}}
-article.item{{content-visibility:auto;contain-intrinsic-size:170px}}
+article.item{{content-visibility:auto;contain-intrinsic-size:auto 170px}}
 @media (min-width:900px){{
   .hwrap,.toolbar,main,footer{{max-width:1080px}}
   .hwrap{{padding-left:1.5rem;padding-right:1.5rem}}
@@ -202,6 +222,20 @@ article.item{{content-visibility:auto;contain-intrinsic-size:170px}}
   .hwrap,.toolbar,main,footer{{max-width:1240px}}
   .items{{column-gap:3rem}}
 }}
+.items .item{{animation:itemIn .32s var(--ease) both;animation-delay:calc(var(--i,0) * 16ms)}}
+.hwrap{{animation:fadeIn .4s var(--ease) both}}
+@keyframes itemIn{{from{{opacity:0;transform:translateY(5px)}}to{{opacity:1;transform:none}}}}
+@keyframes fadeIn{{from{{opacity:0}}to{{opacity:1}}}}
+@keyframes detailIn{{from{{opacity:0;transform:translateY(6px)}}to{{opacity:1;transform:none}}}}
+@supports (text-wrap:balance){{
+  h1.brand,.item h2,.detail h2{{text-wrap:balance}}
+}}
+@supports (text-wrap:pretty){{
+  .item .desc,.detail .body,.tldr p{{text-wrap:pretty}}
+}}
+@media (prefers-reduced-motion:reduce){{
+  *,*::before,*::after{{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+}}
 </style>
 </head>
 <body>
@@ -217,7 +251,7 @@ article.item{{content-visibility:auto;contain-intrinsic-size:170px}}
 </header>
 <div class="toolbar">
   <div class="tools">
-    <div class="search"><span class="icon">⌕</span><input id="q" type="search" placeholder="检索标题、来源、解读…"></div>
+    <div class="search"><span class="icon" aria-hidden="true">⌕</span><input id="q" type="search" placeholder="检索标题、来源、解读…" aria-label="搜索日报" autocomplete="off" spellcheck="false"></div>
   </div>
   <div class="cats" id="cats"></div>
 </div>
@@ -225,16 +259,16 @@ article.item{{content-visibility:auto;contain-intrinsic-size:170px}}
 <footer>
   每日自动聚合 · HackerNews · TechCrunch · ArsTechnica · Wired · MIT Technology Review<br>
   Google AI · NVIDIA · OpenAI · DeepMind · arXiv · 量子位 · GitHub<br>
-  <a href="rss.xml" target="_blank">RSS 订阅</a> · <span id="arcCount"></span>
+  <a href="rss.xml" target="_blank" rel="noopener">RSS 订阅</a> · <span id="arcCount"></span>
 </footer>
 <script>
 const RAW = {data_js};
 const REPORTS = RAW.recent;
 const OLDER = RAW.older;
-const DATES = {json.dumps(dates)};
-function hasDate(d) {{ return !!REPORTS[d]; }}
+const DATES = {json.dumps(dates, separators=(",", ":"))};
+const FULL = new Set();
 function fetchJSON(url) {{
-  return fetch(url, {{cache: "no-store"}}).then(r => {{
+  return fetch(url, {{cache: "no-cache"}}).then(r => {{
     if (!r.ok) throw new Error("HTTP " + r.status);
     const ct = (r.headers.get("content-type") || "").toLowerCase();
     if (ct && ct.indexOf("application/json") === -1) throw new Error("not json");
@@ -245,22 +279,22 @@ function ensureDate(d, cb) {{
   if (REPORTS[d]) return cb();
   fetchJSON(`d-${{d}}.json`).then(items => {{
     REPORTS[d] = items.map(it => Object.assign({{}}, it, {{
-      preview: (it.summary_zh || it.summary || "").slice(0,110),
-      preview_en: (it.summary_en || "").slice(0,110)
+      preview: (it.summary || "").slice(0,110)
     }}));
+    FULL.add(d);
     cb();
   }}).catch(() => cb());
 }}
 const CATS = [["all","全部"],["model","模型"],["funding","商业"],["research","研究"],["safety","伦理"],["tools","工具"],["industry","行业"]];
 let curCat = "all", curQ = "";
 function titleOf(it) {{
-  return it.title_zh || it.title || it.title_en || "";
+  return it.title || "";
 }}
 function previewOf(it) {{
-  return it.preview || it.preview_en || "";
+  return it.preview || "";
 }}
 function summaryOf(it) {{
-  return it.summary_zh || it.summary || it.summary_en || "";
+  return it.summary || "";
 }}
 function catLabel(it) {{
   const m = CATS.find(x => x[0] === it.category);
@@ -292,7 +326,7 @@ function renderCats(items) {{
   items.forEach(it => counts[it.category] = (counts[it.category]||0)+1);
   document.getElementById("cats").innerHTML = CATS.map(([k,label]) => {{
     const n = k==="all" ? items.length : (counts[k]||0);
-    return `<button class="${{curCat===k?"on":""}}" data-cat="${{k}}">${{label}} ${{n}}</button>`;
+    return `<button class="${{curCat===k?"on":""}}" data-cat="${{k}}" aria-pressed="${{curCat===k}}">${{label}} ${{n}}</button>`;
   }}).join("");
   document.querySelectorAll("#cats button").forEach(c => c.onclick = () => {{ curCat = c.dataset.cat; render(); }});
 }}
@@ -302,7 +336,7 @@ function renderList(d) {{
   const all = REPORTS[d] || [];
   let items = all.map((it,i) => Object.assign({{}},it,{{_i:i}}))
     .filter(it => curCat==="all" || it.category===curCat)
-    .filter(it => !curQ || ([it.title||"",it.title_zh||"",it.title_en||"",it.preview||"",it.preview_en||"",it.source||""].join(" ").toLowerCase()).includes(curQ));
+    .filter(it => !curQ || ([it.title||"",it.preview||"",it.source||""].join(" ").toLowerCase()).includes(curQ));
   const el = document.getElementById("content");
   if (!items.length) {{ el.innerHTML = '<div class="empty">' + (all.length ? "没有匹配的条目" : "该日期暂无日报数据") + '</div>'; renderCats(all); return; }}
   const read = readSet();
@@ -313,8 +347,8 @@ function renderList(d) {{
       html += `<div class="tldr"><b>今日要点</b>${{tops.map(t=>`<p>◆ ${{esc(titleOf(t).slice(0,46))}}</p>`).join("")}}</div>`;
     }}
   }}
-  html += '<div class="items">' + items.map(it => `
-    <article class="item">
+  html += '<div class="items">' + items.map((it, idx) => `
+    <article class="item" style="--i:${{Math.min(idx,8)}}">
       <a class="tlink" href="#/${{d}}/${{it._i}}" onclick="markRead('${{d}}/${{it._i}}')">
         <div class="head">
           <span class="sec">${{esc(catLabel(it))}}</span>
@@ -362,6 +396,7 @@ function renderDetail(d, idx) {{
     el.innerHTML = shell(`<div class="body">${{esc(bodyText)}}</div>`);
   }};
   if (DETAIL_CACHE[d]) return done(DETAIL_CACHE[d][idx] || {{}});
+  if (FULL.has(d)) return done(REPORTS[d][idx] || {{}});
   fetchJSON(`d-${{d}}.json`).then(full=>{{
     DETAIL_CACHE[d] = full;
     done(full[idx] || {{}});
@@ -385,7 +420,7 @@ function renderDayChips(active) {{
   if (sel.value !== m) sel.value = m;
   const ds = DATES.filter(d => d.startsWith(m)).sort();
   document.getElementById("dateNav").innerHTML = ds.map(d =>
-    `<a class="${{d===active?"active":""}}" href="#/${{d}}" title="${{d}}">${{d.slice(8)}}</a>`).join("");
+    `<a class="${{d===active?"active":""}}" href="#/${{d}}" title="${{d}}" aria-current="${{d===active ? "page" : "false"}}">${{d.slice(8)}}</a>`).join("");
   const p = m.split("-");
   const mo = parseInt(p[1],10);
   const nums = ds.map(d => parseInt(d.slice(8),10)).sort((a,b)=>a-b);
@@ -427,7 +462,7 @@ document.getElementById("q").addEventListener("input", e => {{
 }});
 window.addEventListener("hashchange", render);
 render();
-document.getElementById("arcCount").textContent = "已归档 " + DATES.length + " 天 · v28";
+document.getElementById("arcCount").textContent = "已归档 " + DATES.length + " 天 · v29";
 </script>
 </body></html>'''
 

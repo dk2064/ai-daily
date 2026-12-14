@@ -212,7 +212,7 @@ Vela 的 `src/publish.py` 只保留作旧站历史备份，不再使用；新部
 ```
 GitHub Actions
   1. python src/daily_report.py    抓 13 个源、去重、评分，写 data/ai_daily_latest.json
-  2. python src/catchup.py         检查最近 7 天缺口并自动回补；今日 latest 为空则失败
+  2. python src/catchup.py         检查最近 7 天缺口并自动回补；latest 为空但 archive 有今日数据时继续渲染
   3. python src/enrich.py          调书生·端砚的 DeepSeek 写中文标题 + 800–1200 字精读
   4. python src/render_page.py     合并 archive，生成 site/（含 RSS/sitemap）
   5. git commit data/ site/        先提交并 push（失败重试/rebase）

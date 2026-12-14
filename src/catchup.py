@@ -3,7 +3,8 @@
 
 日常 workflow 在抓取今天之后运行本脚本：
   - 最近 N 天里 archive 没有日期的，逐天回补；
-  - 如果今天的 latest 为空，直接失败，避免把空站点部署出去。
+  - 如果今天的 latest 为空但 archive 已有今日数据，继续用现有数据渲染/部署；
+  - 只有 latest 和 archive 都没有今日数据时才失败，避免空站点。
 """
 import argparse
 import datetime
@@ -24,24 +25,27 @@ def main():
     parser.add_argument("--no-check-latest", action="store_true", help="不检查今天的 latest 是否为空")
     args = parser.parse_args()
 
-    if not args.no_check_latest:
-        try:
-            with open(LATEST_JSON, encoding="utf-8") as f:
-                latest = json.load(f)
-            if not (latest.get("items") or []):
-                print("[error] 今日 latest 为空，停止部署以便发现问题")
-                return 1
-        except Exception as e:  # noqa: BLE001
-            print(f"[error] 今日 latest 读取失败：{e}")
-            return 1
-
     archive = {"reports": {}}
     if ARCHIVE_JSON.exists():
         with open(ARCHIVE_JSON, encoding="utf-8") as f:
             archive = json.load(f)
     reports = archive.get("reports") or {}
-
     today = datetime.date.today()
+
+    if not args.no_check_latest:
+        try:
+            with open(LATEST_JSON, encoding="utf-8") as f:
+                latest = json.load(f)
+            if not (latest.get("items") or []):
+                if reports.get(today.isoformat()):
+                    print("[warn] 今日 latest 为空，使用 archive 中已有的今日数据继续")
+                else:
+                    print("[error] 今日 latest 为空且 archive 无今日数据，停止部署以便发现问题")
+                    return 1
+        except Exception as e:  # noqa: BLE001
+            print(f"[error] 今日 latest 读取失败：{e}")
+            return 1
+
     missing = []
     for i in range(1, args.days + 1):
         ds = (today - datetime.timedelta(days=i)).isoformat()
