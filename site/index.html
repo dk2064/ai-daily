@@ -74,6 +74,21 @@ article.item::before{content:"";position:absolute;left:-.6rem;top:1.15rem;width:
 .detail .acts{border-top:1px solid var(--line);padding-top:1rem;display:flex;gap:1.2rem;flex-wrap:wrap}
 .detail .acts a{font-size:.88rem;color:var(--accent);text-decoration:none;font-family:-apple-system,sans-serif;transition:color .18s var(--ease),transform .18s var(--ease)}
 .detail .acts a:hover{color:#6f5529;text-decoration:underline;text-underline-offset:3px}
+.author-card{max-width:680px;margin:2.6rem auto 0;padding:1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;border:1px solid var(--line);border-left:3px solid var(--red);background:var(--card);box-shadow:0 1px 0 var(--line)}
+.author-mark{flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--ink);background:var(--bg);color:var(--red);font-family:var(--serif);font-size:1.4rem;font-weight:700;line-height:1}
+.author-body{flex:1;min-width:190px}
+.author-kicker{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--sub);font-family:-apple-system,"PingFang SC",sans-serif}
+.author-name{font-family:var(--serif);font-size:1.1rem;font-weight:700;line-height:1.3;margin-top:.1rem}
+.author-body p{font-size:.8rem;color:var(--sub);margin-top:.05rem}
+.author-links{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.author-links a{font-size:.76rem;line-height:1;color:var(--accent);text-decoration:none;border:1px solid var(--line);background:var(--bg);padding:.45rem .7rem;border-radius:999px;white-space:nowrap;transition:color .18s var(--ease),border-color .18s var(--ease),background-color .18s var(--ease),transform .18s var(--ease)}
+.author-links a:hover{color:var(--ink);border-color:var(--accent);background:#fffefb;transform:translateY(-1px)}
+.author-links a:active{transform:translateY(0)}
+.author-links .arr{color:var(--red);margin-left:.15rem}
+@media (max-width:640px){
+  .author-card{margin:2rem 1rem 0;padding:1rem;align-items:flex-start}
+  .author-links{width:100%;padding-left:60px}
+}
 footer{max-width:680px;margin:0 auto;padding:1.2rem 1rem 2.5rem;border-top:3px double var(--ink);text-align:center;color:var(--sub);font-size:.74rem;line-height:2}
 footer a{color:var(--accent);transition:color .18s var(--ease)}
 footer a:hover{color:#6f5529}
@@ -113,8 +128,9 @@ main,.toolbar,.item,.head,.cats{max-width:100%;min-width:0}
 .detail .body{font-size:1.02rem;line-height:1.9}
 article.item{content-visibility:auto;contain-intrinsic-size:auto 170px}
 @media (min-width:900px){
-  .hwrap,.toolbar,main,footer{max-width:1080px}
+  .hwrap,.toolbar,main,footer,.author-card{max-width:1080px}
   .hwrap{padding-left:1.5rem;padding-right:1.5rem}
+  .author-card{padding:1.1rem 1.5rem}
   .toolbar{display:flex;align-items:center;gap:1.5rem;padding:0 1.5rem;margin-top:1.1rem}
   .toolbar .tools{flex:0 1 420px}
   .toolbar .cats{flex:1;margin:0;flex-wrap:wrap;overflow:visible}
@@ -126,7 +142,7 @@ article.item{content-visibility:auto;contain-intrinsic-size:auto 170px}
   .detail .body{font-size:1.05rem}
 }
 @media (min-width:1400px){
-  .hwrap,.toolbar,main,footer{max-width:1240px}
+  .hwrap,.toolbar,main,footer,.author-card{max-width:1240px}
   .items{column-gap:3rem}
 }
 .items .item{animation:itemIn .32s var(--ease) both;animation-delay:calc(var(--i,0) * 16ms)}
@@ -163,6 +179,18 @@ article.item{content-visibility:auto;contain-intrinsic-size:auto 170px}
   <div class="cats" id="cats"></div>
 </div>
 <main id="content"></main>
+<aside class="author-card" aria-label="关于作者">
+  <div class="author-mark" aria-hidden="true">W</div>
+  <div class="author-body">
+    <div class="author-kicker">About the author</div>
+    <div class="author-name">weary</div>
+    <p>写代码，也记录 AI 与日常。</p>
+  </div>
+  <div class="author-links">
+    <a href="https://wearyblog.top/" target="_blank" rel="noopener noreferrer">个人博客 <span class="arr" aria-hidden="true">↗</span></a>
+    <a href="https://blog.csdn.net/2301_82332839?type=blog" target="_blank" rel="noopener noreferrer">CSDN <span class="arr" aria-hidden="true">↗</span></a>
+  </div>
+</aside>
 <footer>
   每日自动聚合 · HackerNews · TechCrunch · ArsTechnica · Wired · MIT Technology Review<br>
   Google AI · NVIDIA · OpenAI · DeepMind · arXiv · 量子位 · GitHub<br>
