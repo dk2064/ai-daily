@@ -4,6 +4,9 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  # HTML 进边缘缓存 10 分钟（日报每天更新一次， staleness 可接受）
+  Cache-Control: public, max-age=0, must-revalidate, s-maxage=600
 
 /d-*.json
-  Cache-Control: public, max-age=300, must-revalidate
+  # 日期命名、内容随回填更新 → 不用 immutable；浏览器 1 天、边缘 7 天 + SWR
+  Cache-Control: public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800

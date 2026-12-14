@@ -54,6 +54,16 @@ def site_item(it):
         "score": it.get("score", 0.5),
     }
 
+def slim_headlines(items):
+    """首页内联载荷只保留头条级字段（PRD V1.47）：解读正文/预览按需 fetch d-*.json 补齐，
+    内联体积从 ~88KB 降到 ~20KB，首屏 HTML 传输显著减小。"""
+    return [{"source": it.get("source", ""),
+             "title": it.get("title_zh") or it.get("title", ""),
+             "url": it.get("url", ""),
+             "category": it.get("category", "industry"),
+             "cat_zh": it.get("cat_zh", "行业动态"),
+             "score": it.get("score", 0.5)} for it in items]
+
 def slim(items, limit=110):
     out = []
     for it in items:
@@ -87,7 +97,7 @@ def render(archive, today):
     # 首页只内嵌最近 7 天精简列表；更早日期仅存骨架，按需 fetch
     from datetime import timedelta
     recent = (datetime.date.fromisoformat(dates[0]) - timedelta(days=6)).isoformat() if dates else today
-    slim_reports = {dt: slim(items) for dt, items in archive["reports"].items() if dt >= recent}
+    slim_reports = {dt: slim_headlines(items) for dt, items in archive["reports"].items() if dt >= recent}
     skeleton = {dt: len(items) for dt, items in archive["reports"].items() if dt < recent}
     data_js = json.dumps({"recent": slim_reports, "older": skeleton}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     first = dates[0] if dates else today
@@ -106,11 +116,10 @@ def render(archive, today):
 <meta property="og:url" content="https://ai.wearyblog.top/">
 <meta property="og:site_name" content="AI 每日简报">
 <meta name="twitter:card" content="summary">
-<meta http-equiv="Cache-Control" content="no-cache">
 <title>AI 每日简报</title>
 <style>
 :root {{
-  --bg:#faf8f4; --card:#fffdf9; --ink:#26241f; --sub:#7a756a; --line:#e8e3d9;
+  --bg:#faf8f4; --card:#fffdf9; --ink:#26241f; --sub:#6b665b; --line:#e8e3d9;
   --accent:#8a6d3b; --red:#9c3b2e;
   --accent-soft:rgba(138,109,59,.10); --red-soft:rgba(156,59,46,.08);
   --ease:cubic-bezier(.22,.61,.36,1);
@@ -124,7 +133,7 @@ a,button,select,input{{-webkit-tap-highlight-color:transparent}}
 header{{background:var(--bg);border-bottom:3px double var(--ink);padding:1.6rem 1rem .9rem}}
 .hwrap{{max-width:680px;margin:0 auto;text-align:center}}
 .kicker{{font-size:.7rem;letter-spacing:.35em;color:var(--sub);text-transform:uppercase}}
-h1.brand{{font-size:1.7rem;font-weight:700;letter-spacing:.12em;margin:.2rem 0 .1rem}}
+h1.brand{{font-size:1.7rem;font-weight:700;letter-spacing:.12em;margin:.2rem 0 .1rem;line-height:1.2}}
 .datebar{{display:flex;align-items:center;justify-content:center;gap:.8rem;margin-top:.5rem;font-size:.8rem;color:var(--sub)}}
 .datebar .rule{{flex:1;max-width:90px;border-top:1px solid var(--line)}}
 .byline{{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.3rem;margin-top:.28rem;font-size:.72rem;color:var(--sub);font-family:-apple-system,"PingFang SC",sans-serif}}
@@ -145,7 +154,7 @@ h1.brand{{font-size:1.7rem;font-weight:700;letter-spacing:.12em;margin:.2rem 0 .
 .cats button:hover{{color:var(--ink)}}
 .cats button.on{{color:var(--ink);border-bottom-color:var(--red);font-weight:600}}
 main{{max-width:680px;margin:0 auto;padding:1.2rem 1rem 3rem}}
-.tldr{{border-left:3px solid var(--red);background:var(--card);padding:.85rem 1rem;margin-bottom:1.3rem;font-size:.9rem;box-shadow:0 1px 0 var(--line);animation:fadeIn .3s var(--ease) both}}
+.tldr{{border-top:3px solid var(--red);background:var(--card);padding:.85rem 1rem;margin-bottom:1.3rem;font-size:.9rem;box-shadow:0 1px 0 var(--line);animation:fadeIn .3s var(--ease) both}}
 .tldr b{{font-size:.72rem;letter-spacing:.2em;color:var(--red);display:block;margin-bottom:.35rem;font-weight:600}}
 .tldr p{{color:#4d4a42;margin:.2rem 0}}
 .empty{{text-align:center;color:var(--sub);padding:3rem 0;font-size:.9rem}}
@@ -178,7 +187,7 @@ footer a{{color:var(--accent);transition:color .18s var(--ease)}}
 footer a:hover{{color:#6f5529}}
 @media (min-width:640px){{
   h1.brand{{font-size:2rem}}
-  .item h2{{font-size:1.2rem}}
+  .item h2{{font-size:1.36rem}}
   .detail h2{{font-size:1.65rem}}
 }}
 /* ===== v27: 字体、桌面双栏、月份日历 ===== */
@@ -208,7 +217,7 @@ main,.toolbar,.item,.head,.cats{{max-width:100%;min-width:0}}
 .toolbar .cats{{margin-top:.5rem}}
 .head{{font-size:.78rem}}
 .item .desc{{font-size:.95rem;line-height:1.75}}
-.item h2{{font-size:1.14rem}}
+.item h2{{font-size:1.3rem}}
 .detail .body{{font-size:1.02rem;line-height:1.9}}
 article.item{{content-visibility:auto;contain-intrinsic-size:auto 170px}}
 @media (min-width:900px){{
@@ -221,14 +230,14 @@ article.item{{content-visibility:auto;contain-intrinsic-size:auto 170px}}
   .items{{column-count:2;column-gap:2.6rem}}
   .items article.item{{break-inside:avoid;padding:1.25rem 0}}
   .detail{{max-width:760px;margin:0 auto}}
-  .item h2{{font-size:1.22rem}}
+  .item h2{{font-size:1.42rem}}
   .detail .body{{font-size:1.05rem}}
 }}
 @media (min-width:1400px){{
   .hwrap,.toolbar,main,footer{{max-width:1240px}}
   .items{{column-gap:3rem}}
 }}
-.items .item{{animation:itemIn .32s var(--ease) both;animation-delay:calc(var(--i,0) * 16ms)}}
+.items.anim .item{{animation:itemIn .32s var(--ease) both;animation-delay:calc(var(--i,0) * 16ms)}}
 .hwrap{{animation:fadeIn .4s var(--ease) both}}
 @keyframes itemIn{{from{{opacity:0;transform:translateY(5px)}}to{{opacity:1;transform:none}}}}
 @keyframes fadeIn{{from{{opacity:0}}to{{opacity:1}}}}
@@ -242,6 +251,14 @@ article.item{{content-visibility:auto;contain-intrinsic-size:auto 170px}}
 @media (prefers-reduced-motion:reduce){{
   *,*::before,*::after{{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 }}
+/* 粗指针设备：日期 chips / 分类按钮 / 报头链接补 44px 触控热区（PRD V1.47） */
+@media (pointer:coarse){{
+  .daychips a{{min-height:44px;display:inline-flex;align-items:center;padding:.4rem .8rem}}
+  .cats button{{min-height:44px;display:inline-flex;align-items:center}}
+  .byline a{{min-height:44px;display:inline-flex;align-items:center}}
+}}
+.topback{{display:inline-block;margin:.1rem 0 .5rem;font-size:.8rem;color:var(--accent);text-decoration:none;font-family:-apple-system,sans-serif}}
+.topback:hover{{text-decoration:underline;text-underline-offset:3px}}
 </style>
 </head>
 <body>
@@ -284,7 +301,8 @@ const OLDER = RAW.older;
 const DATES = {json.dumps(dates, separators=(",", ":"))};
 const FULL = new Set();
 function fetchJSON(url) {{
-  return fetch(url, {{cache: "no-cache"}}).then(r => {{
+  // 不再强制 no-cache：d-*.json 由 _headers 下发长缓存（PRD V1.47）
+  return fetch(url).then(r => {{
     if (!r.ok) throw new Error("HTTP " + r.status);
     const ct = (r.headers.get("content-type") || "").toLowerCase();
     if (ct && ct.indexOf("application/json") === -1) throw new Error("not json");
@@ -292,7 +310,8 @@ function fetchJSON(url) {{
   }});
 }}
 function ensureDate(d, cb) {{
-  if (REPORTS[d]) return cb();
+  // 首页内联的最近 7 天只有头条字段：未补全前也要允许首绘，补全后 cb 再渲染一次
+  if (REPORTS[d] && FULL.has(d)) return cb();
   fetchJSON(`d-${{d}}.json`).then(items => {{
     REPORTS[d] = items.map(it => Object.assign({{}}, it, {{
       preview: (it.summary || "").slice(0,110)
@@ -363,7 +382,10 @@ function renderList(d) {{
       html += `<div class="tldr"><b>今日要点</b>${{tops.map(t=>`<p>◆ ${{esc(titleOf(t).slice(0,46))}}</p>`).join("")}}</div>`;
     }}
   }}
-  html += '<div class="items">' + items.map((it, idx) => `
+  // 入场动画只在首次进入该日期挂载时播放；筛选/搜索重渲染不再重播（PRD V1.47）
+  const animate = lastAnimDate !== d;
+  lastAnimDate = d;
+  html += '<div class="items' + (animate ? ' anim' : '') + '">' + items.map((it, idx) => `
     <article class="item" style="--i:${{Math.min(idx,8)}}">
       <a class="tlink" href="#/${{d}}/${{it._i}}" onclick="markRead('${{d}}/${{it._i}}')">
         <div class="head">
@@ -380,7 +402,7 @@ function renderList(d) {{
   el.innerHTML = html;
   renderCats(all);
   }} catch (err) {{
-    document.getElementById("content").innerHTML = '<div class="empty">渲染出错：' + String(err && err.message || err) + '</div>';
+    document.getElementById("content").innerHTML = '<div class="empty">渲染出错：' + esc(String(err && err.message || err)) + '</div>';
   }}
 }}
 
@@ -395,6 +417,7 @@ function renderDetail(d, idx) {{
   const srcUrl = safeUrl(it.url);
   const shell = (bodyHtml) => `
     <div class="detail">
+      <a class="topback" href="#/${{d}}">← 返回目录</a>
       <div class="head"><span class="sec">${{esc(catLabel(it))}}</span><span class="src">${{esc(it.source)}}</span>${{it.meta?`<span>${{esc(it.meta)}}</span>`:""}}<span>第 ${{Number(idx)+1}} / ${{items.length}} 条</span></div>
       <h2>${{esc(titleOf(it))}}</h2>
       ${{bodyHtml}}
@@ -458,9 +481,16 @@ document.getElementById("monthSel").addEventListener("change", e => {{
   const cur = parseHash().date;
   location.hash = "#/" + (ds.includes(cur) ? cur : ds[0]);
 }});
+let lastAnimDate = null;
+let lastScrollKey = null;
 function render() {{
   const h = parseHash();
-  ensureDate(h.date, () => renderNow(h));
+  // 内联头条先首绘，解读与预览由 ensureDate 补全后再渲染（PRD V1.47）
+  if (REPORTS[h.date] && !FULL.has(h.date)) renderNow(h);
+  ensureDate(h.date, () => {{
+    const cur = parseHash();
+    if (cur.date === h.date) renderNow(cur);
+  }});
 }}
 function renderNow(h) {{
   document.title = "AI 每日简报 · " + h.date;
@@ -468,7 +498,9 @@ function renderNow(h) {{
   document.getElementById("dateLabel").textContent = h.date + " · " + wd;
   renderDayChips(h.date);
   if (h.idx === null) renderList(h.date); else renderDetail(h.date, h.idx);
-  window.scrollTo(0, 0);
+  // 只在日期/条目切换时回顶；同键重渲染（筛选、搜索、头条→全文补全）保持阅读位置
+  const key = h.date + '/' + (h.idx === null ? '' : h.idx);
+  if (key !== lastScrollKey) {{ window.scrollTo(0, 0); lastScrollKey = key; }}
 }}
 let qTimer;
 document.getElementById("q").addEventListener("input", e => {{

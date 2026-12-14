@@ -13,3 +13,5 @@ data/content_cache.json
 data/ai_daily_latest.json
 data/ai_daily_latest.md
 data/backfill/
+.env
+.env*
