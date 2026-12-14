@@ -10,7 +10,15 @@
 
 ---
 
-## 一、目录结构
+## 一、当前站点信息
+- 线上地址：https://ai.wearyblog.top/
+- Cloudflare Pages 项目：`ai-daily`（Direct Upload）
+- 仓库：[https://github.com/dk2064/ai-daily](https://github.com/dk2064/ai-daily)（public）
+- 数据累计：66 天 / 1902 条（2026-10-10 ~ 2026-12-14）
+- 2026-12-13 起为 800–1200 字中文精读；更早日期保留短摘要
+- RSS：https://ai.wearyblog.top/rss.xml
+
+## 二、目录结构
 
 ```
 ai_daily_package/
@@ -37,7 +45,7 @@ ai_daily_package/
 > `data/content_cache.json`、`data/ai_daily_latest.json`、`data/ai_daily_latest.md`、
 > `data/backfill/` 是运行时中间产物，已加入 `.gitignore`，不再提交。
 
-## 二、运作方式（数据流）
+## 三、运作方式（数据流）
 
 ```
 [13 个权威数据源]                      ← 官方 API / RSS，无爬虫解析 HTML
@@ -80,7 +88,7 @@ wrangler pages deploy site
 - 浅色报纸编辑风（米白纸感底色、衬线标题、无深色模式）
 - CSP / nosniff / Referrer-Policy 等安全响应头
 
-## 三、本地运行
+## 四、本地运行
 
 ### 环境要求
 - Python 3.8+，抓取/渲染仅标准库（urllib/json/hashlib），**零第三方 Python 依赖**
@@ -109,7 +117,7 @@ python3 -m http.server 8080 -d site
 > 中文解读由 `src/enrich.py` 自动调用 LLM 写入（默认接书生·端砚的 OpenAI 兼容端点）。
 > 未配置 `LLM_API_KEY` 时会跳过，页面回退到 RSS 原始摘要，不影响构建和部署。
 
-## 四、定时自动化
+## 五、定时自动化
 
 当前生产环境使用 **GitHub Actions**（见第十节），每天北京时间 08:00 自动执行。
 下面两种方式只用于本地/自有服务器。
@@ -130,7 +138,7 @@ crontab -e
 脚本现在默认写项目内的 `data/`（见 `src/config.py`），可用环境变量
 `AI_DAILY_DATA_DIR` / `AI_DAILY_SITE_DIR` 覆盖；不再写 `~/.hermes/cron/output/`。
 
-## 五、部署上线
+## 六、部署上线
 
 ### 方案 1：任意静态托管（推荐，最简单）
 `site/` 目录就是完整网站（纯静态，无需服务器端）：
@@ -154,7 +162,7 @@ crontab -e
 
 Vela 的 `src/publish.py` 只保留作旧站历史备份，不再使用；新部署不要配置 Vela。
 
-## 六、数据格式
+## 七、数据格式
 
 ### ai_daily_latest.json / 归档条目字段
 ```json
@@ -176,7 +184,7 @@ Vela 的 `src/publish.py` 只保留作旧站历史备份，不再使用；新部
 {"reports": {"2026-12-14": [条目...], "2026-12-13": [...]}}
 ```
 
-## 七、自定义数据源
+## 八、自定义数据源
 
 在 `daily_report.py` 的 `SOURCES` 列表中增删。每源一个函数，返回
 `[{"title":..., "url":..., "source":..., "category":...}]`。
@@ -185,7 +193,7 @@ Vela 的 `src/publish.py` 只保留作旧站历史备份，不再使用；新部
 - 抓取失败的源自动跳过，不影响整体
 - 新源记得在 `CATEGORY_RULES` 里补分类关键词
 
-## 八、常见问题
+## 九、常见问题
 
 | 问题 | 处理 |
 |---|---|
@@ -196,14 +204,6 @@ Vela 的 `src/publish.py` 只保留作旧站历史备份，不再使用；新部
 | 想改推送时间 | 改 `.github/workflows/daily.yml` 的 cron（UTC） |
 | 某天没有日报 | workflow 的 `catchup.py` 会自动回补最近 7 天；也可手动跑 `python src/backfill.py` |
 | 原文抓取失败 | 该条会标为 `source_unavailable`，显示中文提示并保留原文链接，不再无限重试 |
-
-## 九、当前站点信息
-- 线上地址：https://ai.wearyblog.top/
-- Cloudflare Pages 项目：`ai-daily`（Direct Upload）
-- 仓库：[https://github.com/dk2064/ai-daily](https://github.com/dk2064/ai-daily)（public）
-- 数据累计：66 天 / 1902 条（2026-10-10 ~ 2026-12-14）
-- 2026-12-13 起为 800–1200 字中文精读；更早日期保留短摘要
-- RSS：https://ai.wearyblog.top/rss.xml
 
 ## 十、全自动部署（推荐：GitHub Actions + Cloudflare Pages）
 
