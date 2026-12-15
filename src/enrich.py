@@ -328,7 +328,7 @@ def enrich_one(it):
         "stream": False,
     }
     last_err = ""
-    for attempt in range(3):
+    for attempt in range(4):
         try:
             throttle()
             resp = api("/chat/completions", payload, "POST")
@@ -356,9 +356,39 @@ def enrich_one(it):
             last_err = f"HTTP {e.code}: {body}"
         except Exception as e:  # noqa: BLE001
             last_err = str(e)
-        if attempt < 2:
+        if attempt < 3:
             # 429 是平台 channel 限流，普通退避太短，等久一点再试
             time.sleep(10 * (attempt + 1) if "429" in last_err else 2 ** attempt + 1)
+
+    # 标题兜底：精读 JSON 彻底失败时，单独发一个小请求只翻标题
+    #（输出短、成功率高），至少让列表与标题先中文化；摘要保留原文等下一轮补翻译。
+    try:
+        tr = api(
+            "/chat/completions",
+            {
+                "model": MODEL,
+                "messages": [
+                    {"role": "system", "content": "把用户给的英文标题翻译成简洁中文标题，专有名词保留英文，不超过 40 字。只输出标题本身，不要引号和解释。"},
+                    {"role": "user", "content": (it.get("title") or "")[:200]},
+                ],
+                "temperature": 0.3,
+                "max_tokens": 120,
+                "stream": False,
+            },
+            "POST",
+        )
+        choices = tr.get("choices") or []
+        zh_title = ""
+        if choices:
+            msg = choices[0].get("message") or {}
+            zh_title = (msg.get("content") or msg.get("reasoning_content") or "").strip()
+            zh_title = zh_title.splitlines()[0].strip() if zh_title else ""
+        if zh_title and has_zh(zh_title):
+            it["title_zh"] = zh_title
+            it["title"] = zh_title
+            print(f"[title-fallback] {it.get('source', '')} | {zh_title[:40]}")
+    except Exception:  # noqa: BLE001
+        pass
 
     if source_missing:
         # 原文抓不到、模型也无法给出可用 JSON 时，至少留下中文提示，
