@@ -45,7 +45,8 @@ def main():
         return 0
 
     done = process_targets(targets, "补翻译二轮")
-    save_json(ARCHIVE_JSON, archive)
+    # enrich.save_json 期望 str（内部 tmp = path + ".tmp"），ARCHIVE_JSON 是 Path
+    save_json(str(ARCHIVE_JSON), archive)
     print(f"[done] 补翻译二轮：{done}/{len(targets)} 条补齐")
     return 0
 
