@@ -22156,17 +22156,18 @@
    },
    {
     "source": "arXiv",
-    "title": "Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents",
-    "title_zh": "Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents",
-    "title_en": "",
+    "title": "Bayesian-RUA：面向机器人使用智能体的后验引导认知控制",
+    "title_zh": "Bayesian-RUA：面向机器人使用智能体的后验引导认知控制",
+    "title_en": "Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents",
     "url": "http://arxiv.org/abs/2612.22791v1",
     "meta": "最新论文",
-    "summary": "Robot-Use Agents (RUAs) control physical manipulators by coupling vision-language models with 3D perception APIs and executable code. Existing RUAs, however, treat RGB-D back-projections and execution feedback as exact p",
-    "summary_zh": "Robot-Use Agents (RUAs) control physical manipulators by coupling vision-language models with 3D perception APIs and executable code. Existing RUAs, however, treat RGB-D back-projections and execution feedback as exact p",
-    "summary_en": "",
+    "summary": "这篇 arXiv 最新论文关注 Robot-Use Agents（RUAs）在真实扰动下的鲁棒性问题。RUAs 通过将视觉语言模型与 3D 感知 API、可执行代码结合，来控制物理机械臂。现有方法通常把 RGB-D 反投影结果和执行反馈当作精确的点估计，但在深度标定漂移、传感器噪声或掩码缺失等现实条件下，即便是经过在线强化学习训练的模型，成功率也会明显下降，并陷入重复空抓取循环。\n\n为此，作者提出 Bayesian-RUA，一种后验引导、与模型无关的认知控制层，不需要模拟器真值，也不依赖 episode 重置。方法分为两个阶段。Phase 1 为零训练阶段，贝叶斯控制器通过轻量 harness adapter 运行四个统一原语：Step-0 一维混合深度校准、五模式离散失败跟踪、由失败触发的 Bayesian Experimental Design 用于主动腕部验证，以及带 M-open escalation 的局部 GP-UCB 抓取搜索。Phase 2 为可选后训练阶段，向模型暴露紧凑的 [BayesState] 遥测信息，并用 KL-anchored Bayesian Advantage-Weighted Regression（B-AWR）适配开放权重骨干网络。\n\n实验覆盖 1,992 个配对模拟 episode，涉及 LIBERO-PRO 和 RoboCasa 365 上的 Fast-RUA（4B、9B、27B-RL），以及向 PyRUA-Lean 的零训练迁移。结果显示，Bayesian-RUA 将 27B-RL 在 Hard-Drift 条件下的成功率从 45.8% 提升到 79.2%，提升 33.3 个百分点，p=0.0215，且在干净任务上没有回归。4B 模型经 Phase 2 蒸馏后，在干净任务上可匹配大 6.75 倍的 27B-RL（70.8%），并在退化 RGB-D 条件下比后者高 11.1 个百分点。该方法还将 PyRUA-Lean 的 3D pick-and-place 任务提升 20.4 个百分点，p=0.0347。作者表示代码已开源于 https://github.com/DataArcTech/Bayesian-RUA。整体来看，论文的核心贡献是把深度校准、失败跟踪、主动验证和抓取搜索统一到一个后验引导的控制层中，以较低训练依赖提升 RUAs 在感知退化场景下的可靠性。",
+    "summary_zh": "这篇 arXiv 最新论文关注 Robot-Use Agents（RUAs）在真实扰动下的鲁棒性问题。RUAs 通过将视觉语言模型与 3D 感知 API、可执行代码结合，来控制物理机械臂。现有方法通常把 RGB-D 反投影结果和执行反馈当作精确的点估计，但在深度标定漂移、传感器噪声或掩码缺失等现实条件下，即便是经过在线强化学习训练的模型，成功率也会明显下降，并陷入重复空抓取循环。\n\n为此，作者提出 Bayesian-RUA，一种后验引导、与模型无关的认知控制层，不需要模拟器真值，也不依赖 episode 重置。方法分为两个阶段。Phase 1 为零训练阶段，贝叶斯控制器通过轻量 harness adapter 运行四个统一原语：Step-0 一维混合深度校准、五模式离散失败跟踪、由失败触发的 Bayesian Experimental Design 用于主动腕部验证，以及带 M-open escalation 的局部 GP-UCB 抓取搜索。Phase 2 为可选后训练阶段，向模型暴露紧凑的 [BayesState] 遥测信息，并用 KL-anchored Bayesian Advantage-Weighted Regression（B-AWR）适配开放权重骨干网络。\n\n实验覆盖 1,992 个配对模拟 episode，涉及 LIBERO-PRO 和 RoboCasa 365 上的 Fast-RUA（4B、9B、27B-RL），以及向 PyRUA-Lean 的零训练迁移。结果显示，Bayesian-RUA 将 27B-RL 在 Hard-Drift 条件下的成功率从 45.8% 提升到 79.2%，提升 33.3 个百分点，p=0.0215，且在干净任务上没有回归。4B 模型经 Phase 2 蒸馏后，在干净任务上可匹配大 6.75 倍的 27B-RL（70.8%），并在退化 RGB-D 条件下比后者高 11.1 个百分点。该方法还将 PyRUA-Lean 的 3D pick-and-place 任务提升 20.4 个百分点，p=0.0347。作者表示代码已开源于 https://github.com/DataArcTech/Bayesian-RUA。整体来看，论文的核心贡献是把深度校准、失败跟踪、主动验证和抓取搜索统一到一个后验引导的控制层中，以较低训练依赖提升 RUAs 在感知退化场景下的可靠性。",
+    "summary_en": "Robot-Use Agents (RUAs) control physical manipulators by coupling vision-language models with 3D perception APIs and executable code. Existing RUAs, however, treat RGB-D back-projections and execution feedback as exact p",
     "category": "tools",
     "cat_zh": "工具生态",
-    "score": 0.6
+    "score": 0.6,
+    "read_mode": "deep"
    },
    {
     "source": "Wired",
@@ -22199,8 +22200,8 @@
    },
    {
     "source": "Wired",
-    "title": "Is Your AI Employee Struggling? Try Saying ‘I Love You’",
-    "title_zh": "Is Your AI Employee Struggling? Try Saying ‘I Love You’",
+    "title": "用户想把英文标题翻译成简洁中文标题，要求专有名词保留英文，不超过40字，只输出标题本身。标题是“Is Your AI Employee Struggling? Try Saying ‘I Love You’”，这是一个带点幽默或反讽意味的标题，讲的是AI员工遇到困难时，可以尝试说“我爱你”。",
+    "title_zh": "用户想把英文标题翻译成简洁中文标题，要求专有名词保留英文，不超过40字，只输出标题本身。标题是“Is Your AI Employee Struggling? Try Saying ‘I Love You’”，这是一个带点幽默或反讽意味的标题，讲的是AI员工遇到困难时，可以尝试说“我爱你”。",
     "title_en": "",
     "url": "https://www.wired.com/story/is-your-ai-employee-struggling-try-saying-i-love-you/",
     "meta": "Mon, 14 Dec 2026",
@@ -22295,6 +22296,20 @@
     "cat_zh": "融资商业",
     "score": 0.55,
     "read_mode": "deep"
+   },
+   {
+    "source": "GitHub",
+    "title": "TanStack AI 精读：TypeScript 的流式聊天与工具调用 SDK",
+    "title_zh": "TanStack AI 精读：TypeScript 的流式聊天与工具调用 SDK",
+    "title_en": "MayorBurst81/TanStack-AI-Toolkit：TanStack AI helps TypeScript developers build streaming chat, typed tools, agent",
+    "url": "https://github.com/MayorBurst81/TanStack-AI-Toolkit",
+    "meta": "⭐116",
+    "summary": "这篇精读基于 GitHub 仓库 MayorBurst81/TanStack-AI-Toolkit 的 README。页面显示该仓库获得 116 个 star、共有 2 次提交，主要内容是 TanStack AI 的文档式介绍；原文未说明项目发布时间、许可证、维护团队背景、性能基准或生产案例。README 将 TanStack AI 定位为面向 TypeScript 开发者的类型安全、provider-agnostic SDK，目标是覆盖流式聊天、工具调用型 agent、结构化数据和多模态应用。开发者可以按需选择 activities、provider adapters 和 framework clients，而不是一次性引入整套能力。安装方式以 pnpm 为例：核心包为 @tanstack/ai，搭配 @tanstack/ai-openai；若要 React 聊天界面，还需 @tanstack/ai-client、@tanstack/ai-react 和 @tanstack/ai-openai；使用 OpenRouter 则安装 @tanstack/ai-openrouter。流式聊天部分强调消息、工具调用和 reasoning parts 都带有类型，连接适配器可配置；示例用 chat 包裹流，并通过 toServerSentEventsResponse 返回 SSE 响应，示例模型写作 openaiText('gpt-5.2')。类型安全工具部分用 toolDefinition 让服务端和客户端共享输入、输出类型，示例结合 Zod 与 db.products.search 定义 getProducts 工具；文档还提到工具审批和懒加载发现。结构化输出允许用 outputSchema 请求类型化对象，支持 JSON Schema、Zod、ArkType 和 Valibot，示例用 Zod 定义 Person 并让 chat 返回该结构。媒体与 agent 能力包括多模态内容、图像/音频/视频/语音/转写/摘要/world-generation、实时语音、Code Mode 和可观测性；其中 Code Mode 让 agent 在隔离沙箱中执行 TypeScript，以循环、分支和并行调用编排工具，可观测性覆盖消息、工具、chunk、错误、用量和 OpenTelemetry traces。Provider adapters 覆盖 OpenAI、Anthropic、Gemini、Vertex、OpenRouter、Ollama、Grok/Groq、ElevenLabs/Cartesia、BytePlus/fal、Reactor/WorldLabs、Cloudflare/Neon 等，且按 activity 做 tree-shaking，应用只导入所需能力；原文提醒不同 adapter 支持的 activities 不同。框架客户端包括 headless 的 @tanstack/ai-client，以及 React、Solid、Vue、Svelte、Preact 绑定，React/Solid/Vue/Svelte 还提供 headless UI 组件。Agent skills 面向 Claude Code 或 Cursor，可通过 plugin marketplace 安装 tanstack-ai，也可用 npx skills add TanStack/ai -g --skill tanstack-ai tanstack-ai-migration；在项目内运行 npx @tanstack/intent@latest install 可把技能接入 AGENTS.md 和 CLAUDE.md。总体看，这是一份强调类型安全、按需组合和多 provider 适配的 SDK 文档，但仓库规模很小，实际成熟度与生态采用情况原文未说明。",
+    "summary_zh": "这篇精读基于 GitHub 仓库 MayorBurst81/TanStack-AI-Toolkit 的 README。页面显示该仓库获得 116 个 star、共有 2 次提交，主要内容是 TanStack AI 的文档式介绍；原文未说明项目发布时间、许可证、维护团队背景、性能基准或生产案例。README 将 TanStack AI 定位为面向 TypeScript 开发者的类型安全、provider-agnostic SDK，目标是覆盖流式聊天、工具调用型 agent、结构化数据和多模态应用。开发者可以按需选择 activities、provider adapters 和 framework clients，而不是一次性引入整套能力。安装方式以 pnpm 为例：核心包为 @tanstack/ai，搭配 @tanstack/ai-openai；若要 React 聊天界面，还需 @tanstack/ai-client、@tanstack/ai-react 和 @tanstack/ai-openai；使用 OpenRouter 则安装 @tanstack/ai-openrouter。流式聊天部分强调消息、工具调用和 reasoning parts 都带有类型，连接适配器可配置；示例用 chat 包裹流，并通过 toServerSentEventsResponse 返回 SSE 响应，示例模型写作 openaiText('gpt-5.2')。类型安全工具部分用 toolDefinition 让服务端和客户端共享输入、输出类型，示例结合 Zod 与 db.products.search 定义 getProducts 工具；文档还提到工具审批和懒加载发现。结构化输出允许用 outputSchema 请求类型化对象，支持 JSON Schema、Zod、ArkType 和 Valibot，示例用 Zod 定义 Person 并让 chat 返回该结构。媒体与 agent 能力包括多模态内容、图像/音频/视频/语音/转写/摘要/world-generation、实时语音、Code Mode 和可观测性；其中 Code Mode 让 agent 在隔离沙箱中执行 TypeScript，以循环、分支和并行调用编排工具，可观测性覆盖消息、工具、chunk、错误、用量和 OpenTelemetry traces。Provider adapters 覆盖 OpenAI、Anthropic、Gemini、Vertex、OpenRouter、Ollama、Grok/Groq、ElevenLabs/Cartesia、BytePlus/fal、Reactor/WorldLabs、Cloudflare/Neon 等，且按 activity 做 tree-shaking，应用只导入所需能力；原文提醒不同 adapter 支持的 activities 不同。框架客户端包括 headless 的 @tanstack/ai-client，以及 React、Solid、Vue、Svelte、Preact 绑定，React/Solid/Vue/Svelte 还提供 headless UI 组件。Agent skills 面向 Claude Code 或 Cursor，可通过 plugin marketplace 安装 tanstack-ai，也可用 npx skills add TanStack/ai -g --skill tanstack-ai tanstack-ai-migration；在项目内运行 npx @tanstack/intent@latest install 可把技能接入 AGENTS.md 和 CLAUDE.md。总体看，这是一份强调类型安全、按需组合和多 provider 适配的 SDK 文档，但仓库规模很小，实际成熟度与生态采用情况原文未说明。",
+    "summary_en": "这篇精读基于 GitHub 仓库 MayorBurst81/TanStack-AI-Toolkit 的 README。页面显示该仓库获得 116 个 star、共有 2 次提交，主要内容是 TanStack AI 的文档式介绍；原文未说明项目发布时间、许可证、维护团队背景、性能基准或生产案例。README 将 TanStack AI 定位为面向 TypeScript 开发者的类型安全、provider-agnostic SDK，目标是覆盖流式聊天、工具调用型 agent、结构化数据和多模态应用。开发者可以按需选择 activities、provider adapters 和 framework clients，而不是一次性引入整套能力。安装方式以 pnpm 为例：核心包为 @tanstack/ai，搭配 @tanstack/ai-openai；若要 React 聊天界面，还需 @tanstack/ai-client、@tanstack/ai-react 和 @tanstack/ai-openai；使用 OpenRouter 则安装 @tanstack/ai-openrouter。流式聊天部分强调消息、工具调用和 reasoning parts 都带有类型，连接适配器可配置；示例用 chat 包裹流，并通过 toServerSentEventsResponse 返回 SSE 响应，示例模型写作 openaiText('gpt-5.2')。类型安全工具部分用 toolDefinition 让服务端和客户端共享输入、输出类型，示例结合 Zod 与 db.products.search 定义 getProducts 工具；文档还提到工具审批和懒加载发现。结构化输出允许用 outputSchema 请求类型化对象，支持 JSON Schema、Zod、ArkType 和 Valibot，示例用 Zod 定义 Person 并让 chat 返回该结构。媒体与 agent 能力包括多模态内容、图像/音频/视频/语音/转写/摘要/world-generation、实时语音、Code Mode 和可观测性；其中 Code Mode 让 agent 在隔离沙箱中执行 TypeScript，以循环、分支和并行调用编排工具，可观测性覆盖消息、工具、chunk、错误、用量和 OpenTelemetry traces。Provider adapters 覆盖 OpenAI、Anthropic、Gemini、Vertex、OpenRouter、Ollama、Grok/Groq、ElevenLabs/Cartesia、BytePlus/fal、Reactor/WorldLabs、Cloudflare/Neon 等，且按 activity 做 tree-shaking，应用只导入所需能力；原文提醒不同 adapter 支持的 activities 不同。框架客户端包括 headless 的 @tanstack/ai-client，以及 React、Solid、Vue、Svelte、Preact 绑定，React/Solid/Vue/Svelte 还提供 headless UI 组件。Agent skills 面向 Claude Code 或 Cursor，可通过 plugin marketplace 安装 tanstack-ai，也可用 npx skills add TanStack/ai -g --skill tanstack-ai tanstack-ai-migration；在项目内运行 npx @tanstack/intent@latest install 可把技能接入 AGENTS.md 和 CLAUDE.md。总体看，这是一份强调类型安全、按需组合和多 provider 适配的 SDK 文档，但仓库规模很小，实际成熟度与生态采用情况原文未说明。",
+    "category": "tools",
+    "cat_zh": "工具生态",
+    "score": 0.55
    },
    {
     "source": "HackerNews",
