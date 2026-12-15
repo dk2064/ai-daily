@@ -60,7 +60,10 @@ CTX = ssl.create_default_context()
 # 避免多线程 + 重试同时打满 channel 触发 HTTP 429。
 _RATE_LOCK = threading.Lock()
 _LAST_CALL = 0.0
-MIN_INTERVAL = 1.5
+MIN_INTERVAL = 3.0
+# 同时在飞的重请求上限：run #9 日志实证 channel rate limit（HTTP 429）由并发突发
+# 触发，限流窗内 3 个 worker 同时打必撞墙；信号量把在飞请求压到 2。
+_CALL_SEM = threading.Semaphore(2)
 
 
 def throttle():
@@ -331,7 +334,8 @@ def enrich_one(it):
     for attempt in range(4):
         try:
             throttle()
-            resp = api("/chat/completions", payload, "POST")
+            with _CALL_SEM:
+                resp = api("/chat/completions", payload, "POST")
             choices = resp.get("choices") or []
             content = ""
             if choices:
@@ -358,7 +362,7 @@ def enrich_one(it):
             last_err = str(e)
         if attempt < 3:
             # 429 是平台 channel 限流，普通退避太短，等久一点再试
-            time.sleep(10 * (attempt + 1) if "429" in last_err else 2 ** attempt + 1)
+            time.sleep(20 * (attempt + 1) if "429" in last_err else 2 ** attempt + 1)
 
     # 标题兜底：精读 JSON 彻底失败时，单独发一个小请求只翻标题
     #（输出短、成功率高），至少让列表与标题先中文化；摘要保留原文等下一轮补翻译。
@@ -437,7 +441,7 @@ def process_targets(targets, label, on_success=None):
         return 0
     print(f"[info] {label}: {len(targets)} 条待解读")
     done = 0
-    with ThreadPoolExecutor(max_workers=3) as ex:
+    with ThreadPoolExecutor(max_workers=2) as ex:
         futs = {ex.submit(enrich_one, it): it for it in targets}
         for fut in as_completed(futs):
             it = futs[fut]
