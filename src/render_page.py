@@ -271,7 +271,7 @@ article.item{{content-visibility:auto;contain-intrinsic-size:auto 170px}}
       <span class="role">编辑</span>
       <span class="who">weary</span>
       <span class="sep">·</span>
-      <a href="https://wearyblog.top/" target="_blank" rel="noopener noreferrer">博客</a>
+      <a href="https://www.wearyblog.top/" target="_blank" rel="noopener noreferrer">博客</a>
       <span class="sep">·</span>
       <a href="https://blog.csdn.net/2301_82332839?type=blog" target="_blank" rel="noopener noreferrer">CSDN</a>
       <span class="sep">·</span>
