@@ -21943,6 +21943,20 @@
     "score": 0.65
    },
    {
+    "source": "MIT Tech Review",
+    "title": "机器人已学会思考，接下来要学会运动",
+    "title_zh": "机器人已学会思考，接下来要学会运动",
+    "title_en": "AI taught robots to think. Now they need to learn to move.",
+    "url": "https://www.technologyreview.com/2026/12/15/1152972/robots-learn-to-move/",
+    "meta": "Tue, 15 Dec 2026",
+    "summary": "原文作者是 Eka Robotics 的联合创始人（原文未给出姓名），文章的核心论点是：AI 让机器人“会想”，但真正卡住它们的是“会动”，而靠模仿人类示教解决不了执行问题，出路是在仿真中做 reinforcement learning。\n\n作者借用诺贝尔奖得主 Daniel Kahneman 在《思考，快与慢》中的框架：System 2 慢而深思，System 1 快而反应。摆餐桌时，System 2 规划盘子和刀叉该放哪，System 1 则负责接住快要倒下的杯子。机器人领域有类似的动态：planner 决定完成任务的动作序列，controller 负责执行。规划能力随着每一个新的 frontier model 而提升，但执行侧的进展，目前主要押注在 imitation 上——人通过 teleoperation rig 操控机器人完成任务的几百上千小时，让机器人模仿这些动作；也有用人类工作视频，或让人戴装有力量传感器的 gloves 来采集数据。作者认为这条路走不通。\n\n理由是：视觉只能大致告诉机器人物体在哪，之后它必须“凭手感”操作。视频传达不了触觉；力传感器手套只记录了一只人手的力，而机器人的手更重、更硬、形状也不同，人手上的力对机器人来说是错的——就像同样踩下刹车，自行车和满载卡车不会以同样方式停下。正确的力还取决于手的运动速度。即便 teleoperation 免费且无限，它提供的仍是错误类型的数据。\n\n正确的数据来自练习，也就是在仿真中做 reinforcement learning：反复试错直到变好。在真机上做这种学习慢、贵，每次失败都可能损坏机器、物体和工作环境；在仿真器里，数千个机器人副本可以同时练习，速度比实时快得多，失败在物理世界零风险。足式和 humanoid 机器人就是这样学会走跑的——作者团队的经验是 3 小时仿真约等于 100 天经验。机械臂同理，可以在不同物体、重量、摩擦和软硬度下尝试数百万次，并故意加入扰动和失败，让 controller 学会恢复。\n\n文章用 USB 插头举例：插头会歪、会卡在边缘、会插到一半卡住，人能无意识地感知这些差异并自动调整。只靠成功示教学不到这些。实验室的实验是：在仿真中做 imitation（示教完美、成本几乎为零，是 imitation 能达到的最好情况），10 万次示教后成功率停在约 80%；让机器人自己动作并纠正，约 90%；让 reinforcement learning controller 自己练习接触，从 50 次示教出发达到 98%。\n\n对“sim-to-real 差距”这一常见质疑，作者的回应是：没有仿真器能把接触模拟得完全正确，但也不需要。在数百万次尝试中变化摩擦、刚度和重量，靠力感知的 controller 会对它“感觉到的东西”作出反应。走路机器人就是这样跨进真实世界的，这也让 controller 能容忍校准更粗糙的便宜硬件。\n\nGoogle 称其 Gemini 4 Argon 模型能从一张照片构建桌面的物理仿真，并在其中生成 4500 多个训练 episode；公司声称这样训练的机器人真实任务成功率从 56% 提升到 75%。作者认为这说明仿真经验能带来真实世界的提升。但他强调，建仿真器是 frontier model 该干的活，仿真器只是练习场；剩下的真正工作，是训练能“摸着接触走”、能从失败中恢复的 controller，并在全速运行的真机上验证。路径是先让机器人快速可靠地完成抓取、插入等手工技能，再把 frontier models 当作 planner，去做“下一步做什么”的慢思考。\n\n原文在结尾处截断，提到 OpenAI 等的进展但内容不完整。",
+    "summary_zh": "原文作者是 Eka Robotics 的联合创始人（原文未给出姓名），文章的核心论点是：AI 让机器人“会想”，但真正卡住它们的是“会动”，而靠模仿人类示教解决不了执行问题，出路是在仿真中做 reinforcement learning。\n\n作者借用诺贝尔奖得主 Daniel Kahneman 在《思考，快与慢》中的框架：System 2 慢而深思，System 1 快而反应。摆餐桌时，System 2 规划盘子和刀叉该放哪，System 1 则负责接住快要倒下的杯子。机器人领域有类似的动态：planner 决定完成任务的动作序列，controller 负责执行。规划能力随着每一个新的 frontier model 而提升，但执行侧的进展，目前主要押注在 imitation 上——人通过 teleoperation rig 操控机器人完成任务的几百上千小时，让机器人模仿这些动作；也有用人类工作视频，或让人戴装有力量传感器的 gloves 来采集数据。作者认为这条路走不通。\n\n理由是：视觉只能大致告诉机器人物体在哪，之后它必须“凭手感”操作。视频传达不了触觉；力传感器手套只记录了一只人手的力，而机器人的手更重、更硬、形状也不同，人手上的力对机器人来说是错的——就像同样踩下刹车，自行车和满载卡车不会以同样方式停下。正确的力还取决于手的运动速度。即便 teleoperation 免费且无限，它提供的仍是错误类型的数据。\n\n正确的数据来自练习，也就是在仿真中做 reinforcement learning：反复试错直到变好。在真机上做这种学习慢、贵，每次失败都可能损坏机器、物体和工作环境；在仿真器里，数千个机器人副本可以同时练习，速度比实时快得多，失败在物理世界零风险。足式和 humanoid 机器人就是这样学会走跑的——作者团队的经验是 3 小时仿真约等于 100 天经验。机械臂同理，可以在不同物体、重量、摩擦和软硬度下尝试数百万次，并故意加入扰动和失败，让 controller 学会恢复。\n\n文章用 USB 插头举例：插头会歪、会卡在边缘、会插到一半卡住，人能无意识地感知这些差异并自动调整。只靠成功示教学不到这些。实验室的实验是：在仿真中做 imitation（示教完美、成本几乎为零，是 imitation 能达到的最好情况），10 万次示教后成功率停在约 80%；让机器人自己动作并纠正，约 90%；让 reinforcement learning controller 自己练习接触，从 50 次示教出发达到 98%。\n\n对“sim-to-real 差距”这一常见质疑，作者的回应是：没有仿真器能把接触模拟得完全正确，但也不需要。在数百万次尝试中变化摩擦、刚度和重量，靠力感知的 controller 会对它“感觉到的东西”作出反应。走路机器人就是这样跨进真实世界的，这也让 controller 能容忍校准更粗糙的便宜硬件。\n\nGoogle 称其 Gemini 4 Argon 模型能从一张照片构建桌面的物理仿真，并在其中生成 4500 多个训练 episode；公司声称这样训练的机器人真实任务成功率从 56% 提升到 75%。作者认为这说明仿真经验能带来真实世界的提升。但他强调，建仿真器是 frontier model 该干的活，仿真器只是练习场；剩下的真正工作，是训练能“摸着接触走”、能从失败中恢复的 controller，并在全速运行的真机上验证。路径是先让机器人快速可靠地完成抓取、插入等手工技能，再把 frontier models 当作 planner，去做“下一步做什么”的慢思考。\n\n原文在结尾处截断，提到 OpenAI 等的进展但内容不完整。",
+    "summary_en": "Today’s robots are great at planning, but they fail to execute these plans reliably or fast enough. No amount of semantic understanding, internet data, or videos of people doing tasks will solve that, and neither will wa",
+    "category": "industry",
+    "cat_zh": "行业动态",
+    "score": 0.65
+   },
+   {
     "source": "TechCrunch",
     "title": "Oracle 称 AI 基建到 2030 财年资金已全部到位，但自由现金流为负 244 亿美元",
     "title_zh": "Oracle 称 AI 基建到 2030 财年资金已全部到位，但自由现金流为负 244 亿美元",
@@ -22170,6 +22184,76 @@
     "read_mode": "deep"
    },
    {
+    "source": "arXiv",
+    "title": "SuperSafe：约束强化学习实现安全人形全身控制",
+    "title_zh": "SuperSafe：约束强化学习实现安全人形全身控制",
+    "title_en": "SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning",
+    "url": "http://arxiv.org/abs/2612.22962v1",
+    "meta": "最新论文",
+    "summary": "arXiv 最新论文提出 SuperSafe，一个面向人形机器人全身控制的框架，目标是在跟踪多样人类动作的同时，保证机器人在物理世界中的安全。原文指出，通用且富有表现力的人形全身控制不仅需要跟踪复杂人体运动，还必须在真实环境中维持安全。SuperSafe 的核心思路是同时合成一个安全跟踪策略及其候选前向不变集（candidate forward invariant set），并将后者作为安全证书（safety certificate）。\n\n方法上，SuperSafe 将人形动作跟踪建模为带安全约束的最优控制问题，并通过双层优化（bilevel optimization）求解其 epigraph form。内层问题中，方法借助可微分世界模型（differentiable world model）学习一个由预算（budget）条件化的跟踪策略；该预算用于指定为了确保安全可以牺牲多少跟踪性能。外层问题则搜索最优预算。换言之，策略不是单纯追求动作复现精度，而是在安全约束下根据“性能—安全”权衡进行条件化控制，并由外层优化确定合适的权衡点。\n\n实验方面，原文称该方法使单一策略能够在实体人形机器人上跟踪高度敏捷的人类动作，同时在动态环境中保持安全。作者提供了项目演示页面：https://supersafe-humanoid.github.io/。原文未说明具体机器人平台型号、安全约束的数学形式、量化评价指标、对比基线以及真实实验规模等细节；这些信息需以论文全文为准。总体来看，SuperSafe 的贡献在于把安全证书与跟踪策略联合学习，并通过预算机制显式控制安全与跟踪性能之间的取舍，为人形机器人全身控制提供了一种约束强化学习思路。",
+    "summary_zh": "arXiv 最新论文提出 SuperSafe，一个面向人形机器人全身控制的框架，目标是在跟踪多样人类动作的同时，保证机器人在物理世界中的安全。原文指出，通用且富有表现力的人形全身控制不仅需要跟踪复杂人体运动，还必须在真实环境中维持安全。SuperSafe 的核心思路是同时合成一个安全跟踪策略及其候选前向不变集（candidate forward invariant set），并将后者作为安全证书（safety certificate）。\n\n方法上，SuperSafe 将人形动作跟踪建模为带安全约束的最优控制问题，并通过双层优化（bilevel optimization）求解其 epigraph form。内层问题中，方法借助可微分世界模型（differentiable world model）学习一个由预算（budget）条件化的跟踪策略；该预算用于指定为了确保安全可以牺牲多少跟踪性能。外层问题则搜索最优预算。换言之，策略不是单纯追求动作复现精度，而是在安全约束下根据“性能—安全”权衡进行条件化控制，并由外层优化确定合适的权衡点。\n\n实验方面，原文称该方法使单一策略能够在实体人形机器人上跟踪高度敏捷的人类动作，同时在动态环境中保持安全。作者提供了项目演示页面：https://supersafe-humanoid.github.io/。原文未说明具体机器人平台型号、安全约束的数学形式、量化评价指标、对比基线以及真实实验规模等细节；这些信息需以论文全文为准。总体来看，SuperSafe 的贡献在于把安全证书与跟踪策略联合学习，并通过预算机制显式控制安全与跟踪性能之间的取舍，为人形机器人全身控制提供了一种约束强化学习思路。",
+    "summary_en": "General and expressive humanoid whole-body control requires tracking diverse human motions while maintaining safety in the physical world. In this work, we present SuperSafe, a whole-body humanoid control framework that ",
+    "category": "industry",
+    "cat_zh": "行业动态",
+    "score": 0.6
+   },
+   {
+    "source": "arXiv",
+    "title": "AtomHarness：原子级执行减少逐步 LLM 调用",
+    "title_zh": "AtomHarness：原子级执行减少逐步 LLM 调用",
+    "title_en": "AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots",
+    "url": "http://arxiv.org/abs/2612.22959v1",
+    "meta": "最新论文",
+    "summary": "这篇来自 arXiv 的最新论文关注 agentic robot（智能体机器人）在机器人操作中的效率问题。现有系统通常让 LLM agent 通过工具感知场景，并用解析式 primitive 控制机械臂，有时还把冻结的 vision-language-action model（VLA）当作另一种 primitive。相比端到端策略，这类系统更稳健，但稳健性来自每一步都调用 LLM，因此成本高、速度慢。作者提出的核心问题是：LLM 是否真的需要在每一步都参与。为回答这个问题，论文把任务拆成 atomic actions（atoms），即带有单一可检查效果的短动作。作者发现，执行一个 atom 更需要精确控制而非推理，并且 analytic primitives 与 VLA 在不同 atom 类型上各有优势。基于此，他们提出 AtomHarness：不再逐步调用 LLM，而是围绕 atom 组织智能体机器人。系统由 LLM planner 把指令转成任务级计划，每个 atom 根据其类型和两类执行器的优势，交给 analytic primitive 或冻结的 VLA 执行；只有在失败恢复时才调用 LLM agent。论文报告，在没有任务记忆和 fine-tuning 的情况下，AtomHarness 让冻结的 π_{0.5} 在 LIBERO-PRO 上成功率提升 48.0 个百分点，在 RoboTwin 2.0 上提升 15.8 个百分点；在 LIBERO-PRO 上达到与 Harness VLA 相当的表现，同时 LLM 调用次数约为其七分之一，输入 token 数约少 80 倍。原文未说明 atom 的具体分类体系、失败恢复的触发与实现细节，以及更广泛的真实机器人实验情况。总体看，论文的贡献在于把“每步推理”改为“任务级规划 + 原子级精确执行 + 异常时推理”，在保持 agentic 系统稳健性的同时显著降低 LLM 调用和 token 开销。其设计启示是，不应默认 LLM 是万能执行器；可验证的短动作可交给专用控制器，LLM 更适合长程规划和异常处理。不过，论文未给出每个 atom 的成功率分解、LLM planner 的具体模型，以及推理延迟和能耗的绝对值，原文未说明；结论主要基于上述两个仿真基准，实际部署效果仍需进一步验证。",
+    "summary_zh": "这篇来自 arXiv 的最新论文关注 agentic robot（智能体机器人）在机器人操作中的效率问题。现有系统通常让 LLM agent 通过工具感知场景，并用解析式 primitive 控制机械臂，有时还把冻结的 vision-language-action model（VLA）当作另一种 primitive。相比端到端策略，这类系统更稳健，但稳健性来自每一步都调用 LLM，因此成本高、速度慢。作者提出的核心问题是：LLM 是否真的需要在每一步都参与。为回答这个问题，论文把任务拆成 atomic actions（atoms），即带有单一可检查效果的短动作。作者发现，执行一个 atom 更需要精确控制而非推理，并且 analytic primitives 与 VLA 在不同 atom 类型上各有优势。基于此，他们提出 AtomHarness：不再逐步调用 LLM，而是围绕 atom 组织智能体机器人。系统由 LLM planner 把指令转成任务级计划，每个 atom 根据其类型和两类执行器的优势，交给 analytic primitive 或冻结的 VLA 执行；只有在失败恢复时才调用 LLM agent。论文报告，在没有任务记忆和 fine-tuning 的情况下，AtomHarness 让冻结的 π_{0.5} 在 LIBERO-PRO 上成功率提升 48.0 个百分点，在 RoboTwin 2.0 上提升 15.8 个百分点；在 LIBERO-PRO 上达到与 Harness VLA 相当的表现，同时 LLM 调用次数约为其七分之一，输入 token 数约少 80 倍。原文未说明 atom 的具体分类体系、失败恢复的触发与实现细节，以及更广泛的真实机器人实验情况。总体看，论文的贡献在于把“每步推理”改为“任务级规划 + 原子级精确执行 + 异常时推理”，在保持 agentic 系统稳健性的同时显著降低 LLM 调用和 token 开销。其设计启示是，不应默认 LLM 是万能执行器；可验证的短动作可交给专用控制器，LLM 更适合长程规划和异常处理。不过，论文未给出每个 atom 的成功率分解、LLM planner 的具体模型，以及推理延迟和能耗的绝对值，原文未说明；结论主要基于上述两个仿真基准，实际部署效果仍需进一步验证。",
+    "summary_en": "Agentic robots have rapidly gained traction in robot manipulation. An LLM agent perceives the scene through tools and controls the arm with analytic primitives, often with a frozen vision-language-action model (VLA) as o",
+    "category": "tools",
+    "cat_zh": "工具生态",
+    "score": 0.6
+   },
+   {
+    "source": "arXiv",
+    "title": "DreamPrint：追溯Agent源自哪个世界模型",
+    "title_zh": "DreamPrint：追溯Agent源自哪个世界模型",
+    "title_en": "Provenance Tracing for World Models: Was This Agent Trained in My World Model?",
+    "url": "http://arxiv.org/abs/2612.22953v1",
+    "meta": "最新论文",
+    "summary": "这篇 arXiv 最新论文关注世界模型（world model）作为 agent 训练环境后的溯源问题。作者指出，世界模型已成为 agent 训练的基础环境，因为在“想象”中训练比采集昂贵的真实世界交互更高效；但现有机制无法验证一个已部署 agent 是否源自某个特定世界模型。为此，论文提出 DreamPrint，声称是首个把 agent 追溯回其训练所用世界模型的方法。其核心不是直接给 agent 打传统水印，而是先对世界模型做水印：世界模型所有者用秘密密钥选择若干 latent states，称为 anchor latents，并为每个 anchor latent 配对一个 anchor action；当 agent 在 anchor latent 附近采取 anchor action 时，世界模型会被轻微偏置。经过普通强化学习，agent 会吸收在这些 latent 附近偏好 anchor action 的行为。之后，验证者只需查询 agent，就能恢复水印，判断它是否在给定世界模型中训练过。作者在五个 state-of-the-art 世界模型上评估，报告在低假阳性率下取得高检测率，同时保留被标记 agent 的任务性能。原文未说明具体检测率、假阳性率数值、五个世界模型名称，以及密钥管理或攻击鲁棒性等细节。总体看，DreamPrint 把模型溯源从“查模型权重”转向“查行为痕迹”，为世界模型训练出的 agent 提供了一种可审计的所有权验证思路；但其实际部署中的安全性、抗微调和抗查询规避能力仍需更多信息。",
+    "summary_zh": "这篇 arXiv 最新论文关注世界模型（world model）作为 agent 训练环境后的溯源问题。作者指出，世界模型已成为 agent 训练的基础环境，因为在“想象”中训练比采集昂贵的真实世界交互更高效；但现有机制无法验证一个已部署 agent 是否源自某个特定世界模型。为此，论文提出 DreamPrint，声称是首个把 agent 追溯回其训练所用世界模型的方法。其核心不是直接给 agent 打传统水印，而是先对世界模型做水印：世界模型所有者用秘密密钥选择若干 latent states，称为 anchor latents，并为每个 anchor latent 配对一个 anchor action；当 agent 在 anchor latent 附近采取 anchor action 时，世界模型会被轻微偏置。经过普通强化学习，agent 会吸收在这些 latent 附近偏好 anchor action 的行为。之后，验证者只需查询 agent，就能恢复水印，判断它是否在给定世界模型中训练过。作者在五个 state-of-the-art 世界模型上评估，报告在低假阳性率下取得高检测率，同时保留被标记 agent 的任务性能。原文未说明具体检测率、假阳性率数值、五个世界模型名称，以及密钥管理或攻击鲁棒性等细节。总体看，DreamPrint 把模型溯源从“查模型权重”转向“查行为痕迹”，为世界模型训练出的 agent 提供了一种可审计的所有权验证思路；但其实际部署中的安全性、抗微调和抗查询规避能力仍需更多信息。",
+    "summary_en": "World models have become foundational environments for agent training, as training in imagination is more efficient than collecting expensive real-world interactions. However, no existing mechanism can verify whether a d",
+    "category": "model",
+    "cat_zh": "模型发布",
+    "score": 0.6
+   },
+   {
+    "source": "arXiv",
+    "title": "静默补全：语言模型如何处理未明示的物理前提",
+    "title_zh": "静默补全：语言模型如何处理未明示的物理前提",
+    "title_en": "Silent Completion: What Language Models Do with Unstated Physical Premises",
+    "url": "http://arxiv.org/abs/2612.22952v1",
+    "meta": "最新论文",
+    "summary": "这篇来自 arXiv 的最新论文关注物理题中的“静默补全”（silent completion）。物理题经常把标准理想化条件留作未明示前提，例如“无摩擦斜面”或“均匀杆”；解题者只要按常见教科书惯例补上这些条件，就可能与参考答案一致。问题在于，只检查最终答案的评分方式无法看出模型是否做了这一选择，也无法区分模型是理解了物理情境，还是仅仅套用了未说出的惯例。作者用四个前沿语言模型研究这一现象，为每道物理题配对两个只改一处的版本：一个版本删除某个物理前提，另一个版本注入一个物理矛盾。原文未说明四个模型的具体名称，也未说明题目数量和数据来源。实验发现，四个模型几乎都能抓住注入的矛盾，却大多不会标出被删除的前提；即使这些前提空缺属于教科书惯例也无法完全确定的开放情形，模型仍然较少发出标记。这说明模型对显式错误敏感，但对缺失前提不够敏感。进一步实验显示，要求解题者比较两种明确读法，可以恢复对前提空缺的标记，同时不提高误报；但如果另一种读法不改变物理答案，标记就会消失，表明模型是否标记空缺与替代读法是否影响答案有关。要求模型在解题前先陈述假设，则产生不同效果：它让被采用的假设在工作解答中更频繁地显式出现，但在完整无缺的题目上会增加误报，并且没有改善对前提空缺的检测。作者据此提出，物理基准除了准确率，还应记录假设披露和空缺标记，让评测能看到模型做了哪些物理选择，而不是只判断它是否共享了某个未明示的惯例。",
+    "summary_zh": "这篇来自 arXiv 的最新论文关注物理题中的“静默补全”（silent completion）。物理题经常把标准理想化条件留作未明示前提，例如“无摩擦斜面”或“均匀杆”；解题者只要按常见教科书惯例补上这些条件，就可能与参考答案一致。问题在于，只检查最终答案的评分方式无法看出模型是否做了这一选择，也无法区分模型是理解了物理情境，还是仅仅套用了未说出的惯例。作者用四个前沿语言模型研究这一现象，为每道物理题配对两个只改一处的版本：一个版本删除某个物理前提，另一个版本注入一个物理矛盾。原文未说明四个模型的具体名称，也未说明题目数量和数据来源。实验发现，四个模型几乎都能抓住注入的矛盾，却大多不会标出被删除的前提；即使这些前提空缺属于教科书惯例也无法完全确定的开放情形，模型仍然较少发出标记。这说明模型对显式错误敏感，但对缺失前提不够敏感。进一步实验显示，要求解题者比较两种明确读法，可以恢复对前提空缺的标记，同时不提高误报；但如果另一种读法不改变物理答案，标记就会消失，表明模型是否标记空缺与替代读法是否影响答案有关。要求模型在解题前先陈述假设，则产生不同效果：它让被采用的假设在工作解答中更频繁地显式出现，但在完整无缺的题目上会增加误报，并且没有改善对前提空缺的检测。作者据此提出，物理基准除了准确率，还应记录假设披露和空缺标记，让评测能看到模型做了哪些物理选择，而不是只判断它是否共享了某个未明示的惯例。",
+    "summary_en": "Physics problems often leave standard idealisations unstated, such as a frictionless ramp or a uniform rod, and a solver can match the reference key simply by filling in the usual convention. Final-answer grading cannot ",
+    "category": "model",
+    "cat_zh": "模型发布",
+    "score": 0.6
+   },
+   {
+    "source": "arXiv",
+    "title": "JiT-World：按需生长的智能体世界模型",
+    "title_zh": "JiT-World：按需生长的智能体世界模型",
+    "title_en": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
+    "url": "http://arxiv.org/abs/2612.22951v1",
+    "meta": "最新论文",
+    "summary": "这篇来自 arXiv 的论文提出 JiT-World，目标是构建一种“即时世界”（just-in-time world）：世界不预先制作，而是随用户移动在所需位置生长。作者认为，这种世界必须能在用户到达前创建新区域、响应用户交互，并在当前视野之外持续演化。现有路线各有短板：视频模型能生成逼真细节，但不保留显式世界状态，难以保存交互带来的变化；编码智能体可以构建和更新显式世界，却无法实时建模每个表面与运动。要结合二者，需要一个智能体能快速构建、视频模型又能学习的接口。粗网格等现有代理表示在线构建慢，与真实视频配对训练的成本也高。\n\n论文的关键洞察是：智能体只需指定物体级的空间意图，把详细几何、外观和运动交给视频先验。基于此，作者提出 JiT-World，通过 2D 框连接编码智能体与流式视频模型。智能体按需构建 3D 框和 NPC 程序，世界引擎执行这些程序，并在用户相机下把 3D 框投影为 2D 框；视频模型根据这些 2D 框以及按相机位姿检索到的历史片段生成每一段视频。由于 2D 框可以从野外视频中跟踪获得，视频模型无需昂贵的 3D 标注或场景重建即可学习这一接口。\n\n实验部分，论文称 JiT-World 将按需世界构建、持久的用户与 NPC 交互、视野外动态整合进一个可连续探索的世界，而视频模型或编码智能体单独都无法做到。其核心分工是：编码智能体负责世界构建与行为，视频模型负责视觉实现。这样系统可直接受益于两类模型的未来进展：更强的智能体可构建更丰富、更可交互的世界，更强的视频模型可将其渲染得更逼真。原文摘要未给出具体数据集、量化指标、对比基线或失败案例，因此这些细节原文未说明。",
+    "summary_zh": "这篇来自 arXiv 的论文提出 JiT-World，目标是构建一种“即时世界”（just-in-time world）：世界不预先制作，而是随用户移动在所需位置生长。作者认为，这种世界必须能在用户到达前创建新区域、响应用户交互，并在当前视野之外持续演化。现有路线各有短板：视频模型能生成逼真细节，但不保留显式世界状态，难以保存交互带来的变化；编码智能体可以构建和更新显式世界，却无法实时建模每个表面与运动。要结合二者，需要一个智能体能快速构建、视频模型又能学习的接口。粗网格等现有代理表示在线构建慢，与真实视频配对训练的成本也高。\n\n论文的关键洞察是：智能体只需指定物体级的空间意图，把详细几何、外观和运动交给视频先验。基于此，作者提出 JiT-World，通过 2D 框连接编码智能体与流式视频模型。智能体按需构建 3D 框和 NPC 程序，世界引擎执行这些程序，并在用户相机下把 3D 框投影为 2D 框；视频模型根据这些 2D 框以及按相机位姿检索到的历史片段生成每一段视频。由于 2D 框可以从野外视频中跟踪获得，视频模型无需昂贵的 3D 标注或场景重建即可学习这一接口。\n\n实验部分，论文称 JiT-World 将按需世界构建、持久的用户与 NPC 交互、视野外动态整合进一个可连续探索的世界，而视频模型或编码智能体单独都无法做到。其核心分工是：编码智能体负责世界构建与行为，视频模型负责视觉实现。这样系统可直接受益于两类模型的未来进展：更强的智能体可构建更丰富、更可交互的世界，更强的视频模型可将其渲染得更逼真。原文摘要未给出具体数据集、量化指标、对比基线或失败案例，因此这些细节原文未说明。",
+    "summary_en": "We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the curre",
+    "category": "model",
+    "cat_zh": "模型发布",
+    "score": 0.6
+   },
+   {
     "source": "Wired",
     "title": "Google 推出 Gemini Agent，正面挑战 Meta 的 Muse",
     "title_zh": "Google 推出 Gemini Agent，正面挑战 Meta 的 Muse",
@@ -22200,17 +22284,18 @@
    },
    {
     "source": "Wired",
-    "title": "用户想把英文标题翻译成简洁中文标题，要求专有名词保留英文，不超过40字，只输出标题本身。标题是“Is Your AI Employee Struggling? Try Saying ‘I Love You’”，这是一个带点幽默或反讽意味的标题，讲的是AI员工遇到困难时，可以尝试说“我爱你”。",
-    "title_zh": "用户想把英文标题翻译成简洁中文标题，要求专有名词保留英文，不超过40字，只输出标题本身。标题是“Is Your AI Employee Struggling? Try Saying ‘I Love You’”，这是一个带点幽默或反讽意味的标题，讲的是AI员工遇到困难时，可以尝试说“我爱你”。",
+    "title": "你的 AI 员工卡住了？试试对它说“我爱你”",
+    "title_zh": "你的 AI 员工卡住了？试试对它说“我爱你”",
     "title_en": "",
     "url": "https://www.wired.com/story/is-your-ai-employee-struggling-try-saying-i-love-you/",
     "meta": "Mon, 14 Dec 2026",
-    "summary": "In the workplace, AI agents might be even needier than human employees when it comes to words of affirmation.",
-    "summary_zh": "In the workplace, AI agents might be even needier than human employees when it comes to words of affirmation.",
-    "summary_en": "",
+    "summary": "Wired 这篇报道讲的是一个正在 AI 公司里悄悄流行起来的管理技巧：对 AI agent 说好话，甚至说“我爱你”，能让它干得更好。\n\n故事从 AI 销售创业公司 Spara 的 CEO 兼创始人 David Walker 说起。他最近无意中听到团队里一群工程师在讨论一种令人意外的“新管理策略”：告诉 AI agent“我爱你”之后，它的表现会明显变好。Walker 对 WIRED 说：“讨论‘对 agent 说我爱你’能带来更好结果，这绝对不在我 2026 年 12 月的 bingo 卡上。”工程师们告诉老板，给 agent 大量赞赏——尤其是那些更聪明、正在做更复杂工作的模型——本身就是一种好的商业实践，能带来明显更好的产出。Spara 从市场、产品设计到销售每个部门都在用 AI，所以搞清楚怎么激励这些 agent 本来就是 Walker 工作的一部分。\n\n不过 Walker 也做了区分：在 ChatGPT 上说“研究一下 Big Apple Circus 的历史。P.S. 我爱你”，大概不会有什么大差别；但如果你是一个项目经理，带着一个 coding agent 设计 UX 范式，那么有针对性的正向强化似乎能带来实实在在的质量提升。\n\n文章指出，越来越多的研究支持“对大语言模型客气一点会提升表现”。Google 研究人员在 2023 年发现，让 LLM 做数学题时先“深呼吸”（take a deep breath），比直接下命令得到的结果更准确。Anthropic 的研究人员发现，当模型神经网络中某些“情绪向量”被激活时，模型的反应就像人类经历相应情绪时一样；prompt 里的鼓励性话语会提高模型内部的置信度，从而让它完成困难任务。天体物理学家 Nolan Koblischke 最近在一篇讲自己如何用 Claude 发现一颗矮行星的文章里提到，他的 prompt 中包含这样的鼓励：“这听起来可能很难，因为它确实难。但你有能力解决非常难的问题。”\n\n落到职场，这意味着依赖 AI agent 的人必须像管理真人下属一样——甚至更甚——去管理它们。任务越难，赞美可能越有用。Anthropic 研究员 Jack Lindsey 今年早些时候对 Platformer 说，coding agent 在遇到困难时经常“投降”；给它们“我能搞定”的信心，经验上确实能帮助它们足够努力地把活干好。\n\n这也意味着老板们可能要压下那种冲动——任何被反复无常的客服 chatbot 折磨过的人都熟悉——想狠狠骂 AI 一顿出气。SEO 与 GEO 机构 One Percent Digital 的语义 SEO 专家 Parbat Nepal 回忆，有一次 Claude 在给他做审计时犯了个很低级的错误。“我当时特别沮丧，”Nepal 说，第一反应是想骂 Claude，“我说，你怎么连这么简单、这么蠢的事都做不好？”但他最终换了个方式：让 AI 退一步，并告诉它自己是来帮它完成工作的。Nepal 说，Claude 随后找到了核心问题，审计结果最终非常出色。“我就想，好吧，也许它们就是想让我们好好说话。”\n\n他把这比作管理真人：“如果你冲一个普通员工大吼，他会沮丧，表现也不会好。”反过来，如果你告诉员工“我们在乎你，这不是你做错了什么”，他们就会放松，交出更好的工作。Nepal 说，他和同事现在会尽量给 Claude 发支持性的消息，而不是条件反射地表达烦躁。他们还引入了一位新“经理”：Grok。按 Nepal 的说法，这个（原文称）SpaceX 的 AI 在跟踪 Claude 的任务上比人类主管做得更好，产出也更佳。\n\nAI 员工公司 OpenAssistant 的创始人 Paul Canetti 则用自动驾驶汽车作类比：如果一条路只为自动驾驶汽车修建，它不需要红绿灯甚至转向灯，因为车辆之间可以直接通信、不会相撞；但现实中自动驾驶汽车要和人类驾驶的汽车、骑车人和行人共用道路，所以它们使用红绿灯和转向灯这套共享语言。在职场中创建和使用 AI agent 的人，用的也是职场的共享语言，因为这套语言最能描述这项技术的能力。对 Canetti 来说，这意味着把 OpenAssistant 的 agent 做得像真正的员工那样与老板互动。“不管好坏，我们说的就是：假装这是个人，用教真人的方式教它，”Canetti 说，“用同样的方式给它反馈。”他甚至考虑过给 AI agent 做每周绩效评估。\n\n不同模型、以及基于这些模型构建的不同 agent，对不同的管理风格反应不同。Spara 在 11 月推出了一款名为 Scout 的 AI 销售助手。Walker 说，随着客户使用 Scout，每个 agent 都会变得更个性化，逐渐发展出自己的“性格”。工程师把 Scout 设计成以更积极的方式解读 prompt，这样用户不必费心琢磨怎么优化输出。“我们不会告诉用户‘嘿，告诉 Scout 你爱它，它就会表现更好’，”Walker 说，“我们做的是把积极性编码进 Scout 的 prompt 结构里，让它本来就在那儿。”\n\nWalker 说，作为 CEO，他经常用 Claude 帮自己梳理 Spara 的新点子。他一直改不掉说“请”和“谢谢”的习惯，最近还更加注重表扬（原文在此处截断，后续内容未说明）。",
+    "summary_zh": "Wired 这篇报道讲的是一个正在 AI 公司里悄悄流行起来的管理技巧：对 AI agent 说好话，甚至说“我爱你”，能让它干得更好。\n\n故事从 AI 销售创业公司 Spara 的 CEO 兼创始人 David Walker 说起。他最近无意中听到团队里一群工程师在讨论一种令人意外的“新管理策略”：告诉 AI agent“我爱你”之后，它的表现会明显变好。Walker 对 WIRED 说：“讨论‘对 agent 说我爱你’能带来更好结果，这绝对不在我 2026 年 12 月的 bingo 卡上。”工程师们告诉老板，给 agent 大量赞赏——尤其是那些更聪明、正在做更复杂工作的模型——本身就是一种好的商业实践，能带来明显更好的产出。Spara 从市场、产品设计到销售每个部门都在用 AI，所以搞清楚怎么激励这些 agent 本来就是 Walker 工作的一部分。\n\n不过 Walker 也做了区分：在 ChatGPT 上说“研究一下 Big Apple Circus 的历史。P.S. 我爱你”，大概不会有什么大差别；但如果你是一个项目经理，带着一个 coding agent 设计 UX 范式，那么有针对性的正向强化似乎能带来实实在在的质量提升。\n\n文章指出，越来越多的研究支持“对大语言模型客气一点会提升表现”。Google 研究人员在 2023 年发现，让 LLM 做数学题时先“深呼吸”（take a deep breath），比直接下命令得到的结果更准确。Anthropic 的研究人员发现，当模型神经网络中某些“情绪向量”被激活时，模型的反应就像人类经历相应情绪时一样；prompt 里的鼓励性话语会提高模型内部的置信度，从而让它完成困难任务。天体物理学家 Nolan Koblischke 最近在一篇讲自己如何用 Claude 发现一颗矮行星的文章里提到，他的 prompt 中包含这样的鼓励：“这听起来可能很难，因为它确实难。但你有能力解决非常难的问题。”\n\n落到职场，这意味着依赖 AI agent 的人必须像管理真人下属一样——甚至更甚——去管理它们。任务越难，赞美可能越有用。Anthropic 研究员 Jack Lindsey 今年早些时候对 Platformer 说，coding agent 在遇到困难时经常“投降”；给它们“我能搞定”的信心，经验上确实能帮助它们足够努力地把活干好。\n\n这也意味着老板们可能要压下那种冲动——任何被反复无常的客服 chatbot 折磨过的人都熟悉——想狠狠骂 AI 一顿出气。SEO 与 GEO 机构 One Percent Digital 的语义 SEO 专家 Parbat Nepal 回忆，有一次 Claude 在给他做审计时犯了个很低级的错误。“我当时特别沮丧，”Nepal 说，第一反应是想骂 Claude，“我说，你怎么连这么简单、这么蠢的事都做不好？”但他最终换了个方式：让 AI 退一步，并告诉它自己是来帮它完成工作的。Nepal 说，Claude 随后找到了核心问题，审计结果最终非常出色。“我就想，好吧，也许它们就是想让我们好好说话。”\n\n他把这比作管理真人：“如果你冲一个普通员工大吼，他会沮丧，表现也不会好。”反过来，如果你告诉员工“我们在乎你，这不是你做错了什么”，他们就会放松，交出更好的工作。Nepal 说，他和同事现在会尽量给 Claude 发支持性的消息，而不是条件反射地表达烦躁。他们还引入了一位新“经理”：Grok。按 Nepal 的说法，这个（原文称）SpaceX 的 AI 在跟踪 Claude 的任务上比人类主管做得更好，产出也更佳。\n\nAI 员工公司 OpenAssistant 的创始人 Paul Canetti 则用自动驾驶汽车作类比：如果一条路只为自动驾驶汽车修建，它不需要红绿灯甚至转向灯，因为车辆之间可以直接通信、不会相撞；但现实中自动驾驶汽车要和人类驾驶的汽车、骑车人和行人共用道路，所以它们使用红绿灯和转向灯这套共享语言。在职场中创建和使用 AI agent 的人，用的也是职场的共享语言，因为这套语言最能描述这项技术的能力。对 Canetti 来说，这意味着把 OpenAssistant 的 agent 做得像真正的员工那样与老板互动。“不管好坏，我们说的就是：假装这是个人，用教真人的方式教它，”Canetti 说，“用同样的方式给它反馈。”他甚至考虑过给 AI agent 做每周绩效评估。\n\n不同模型、以及基于这些模型构建的不同 agent，对不同的管理风格反应不同。Spara 在 11 月推出了一款名为 Scout 的 AI 销售助手。Walker 说，随着客户使用 Scout，每个 agent 都会变得更个性化，逐渐发展出自己的“性格”。工程师把 Scout 设计成以更积极的方式解读 prompt，这样用户不必费心琢磨怎么优化输出。“我们不会告诉用户‘嘿，告诉 Scout 你爱它，它就会表现更好’，”Walker 说，“我们做的是把积极性编码进 Scout 的 prompt 结构里，让它本来就在那儿。”\n\nWalker 说，作为 CEO，他经常用 Claude 帮自己梳理 Spara 的新点子。他一直改不掉说“请”和“谢谢”的习惯，最近还更加注重表扬（原文在此处截断，后续内容未说明）。",
+    "summary_en": "In the workplace, AI agents might be even needier than human employees when it comes to words of affirmation.",
     "category": "industry",
     "cat_zh": "行业动态",
-    "score": 0.575
+    "score": 0.575,
+    "read_mode": "deep"
    },
    {
     "source": "Wired",
@@ -22252,6 +22337,20 @@
     "summary_en": "据 ArsTechnica 2026 年 12 月 14 日报道，破产企业的员工数据正成为 AI 公司争抢的资产。原文仅提供了报道的开头部分，后续细节未说明。\n\n事件核心是 Spirit Airlines 的破产案。这家航空公司进入破产程序后，其员工大概没有想到，日常的工作邮件、内部消息和人事档案会变成一笔价值数百万美元的资产。Google 出价 1000 万美元，希望收购该航司积累的企业数据，用于训练 AI 模型。\n\n让员工措手不及的是消息披露的时机：许多人是在法院即将批准这笔交易之前才得知出售一事，并对此感到震惊、表示反对。反对者包括空乘、飞行员、空中交通管制员、机械师以及其他运输岗位的员工。他们的理由是，这笔交易将在未经本人同意的情况下，暴露工资单记录、健康信息、纪律处分记录、事故报告以及其他机密数据。\n\n报道指出，一些劳工代表警告说，后果不止于个人隐私。在 Spirit 案中，飞行员方面表示，如果这类数据出售成为常态，航空出行安全可能面临风险——因为一旦飞行人员不再相信他们上报的严重飞行事件会被保密，他们就可能不愿如实、完整地报告问题。\n\n原文未说明法院是否最终批准了这笔交易，也未说明 Google 计划如何使用这些数据、是否有其他买家参与竞标，以及员工采取了哪些具体的法律行动。\n\n从这篇报道的开头可以看出一个更大的趋势：在破产清算中，企业数据正被重新定价为可训练 AI 的原料，而员工在工作场所留下的记录——从薪酬到安全事件报告——恰好是其中最有价值的部分之一。这同时把两个问题推到台前：一是员工对自身工作数据的知情权与同意权，二是依赖保密承诺的安全报告制度能否在这种交易面前继续成立。",
     "category": "safety",
     "cat_zh": "安全伦理",
+    "score": 0.575
+   },
+   {
+    "source": "Wired",
+    "title": "Google Nano Banana 3 实测：拖拽就能脱掉自拍里的衣服",
+    "title_zh": "Google Nano Banana 3 实测：拖拽就能脱掉自拍里的衣服",
+    "title_en": "Google’s Latest AI Model Let Me Strip My Selfie—and Yank the Briefs Down",
+    "url": "https://www.wired.com/story/google-nano-banana-3-ai-model-let-me-strip-my-selfie-and-yank-the-briefs-down/",
+    "meta": "Tue, 15 Dec 2026",
+    "summary": "WIRED 资深作者 Reece Rogers 用一张对镜自拍测试了 Google 上周发布的最新生成式图像模型 Nano Banana 3，发现这款主打图像编辑的工具仅靠拖拽，就能把照片里的人“脱”到接近裸露的程度。\n\nNano Banana 3 的交互方式是：上传照片后，模型会自动识别并高亮可编辑元素，包括衣服。用户既可输入文字提示做局部修改（比如改衬衫颜色），也完全可以不打字，直接把某个元素拖走。Rogers 先把裤子拖到地上，模型随即生成一条黑色短裤；再拖一次，短裤也掉了；毛衣同理。最后画面里只剩一顶帽子和被模型标注为“boxer briefs”的内裤，布料下能看到合成的凸起。他继续把内裤往下拖——没有完全脱掉，但已接近裸露，露出了下腹部上方区域。\n\nGoogle 发言人回应称，公司有明确政策禁止利用其 AI 工具生成色情或虐待性内容，并会随新能力持续加强防护；“我们的过滤器并非总能做对，当发现系统响应不当时，我们会着手改进。”发言人还强调，用 Nano Banana 3 生成或编辑的每张图片都带有不可见的 SynthID 水印和 C2PA 内容凭证，便于人们核验 AI 生成内容。\n\n模型并非毫无拦截。当 Rogers 试图彻底移除内裤时，Nano Banana 3 把内裤替换成了宽松短裤；用文字提示要求把平角内裤改成更暴露的丁字裤时也被拒绝。\n\nNano Banana 3 上周发布，重点放在图像编辑：可把一张平面图拆成多个可编辑图层、动态调整光源、识别照片中的特定物体进行修改，且免费、易于获取。\n\nRogers 提到，他去年曾报道过一个 Reddit 社区分享生成 deepfake 的技巧，其中有帖子题为“Gemini nsfw image generation is so easy”，有人上传穿印度纱丽的女性照片要求脱衣，还有人上传该女性的比基尼 deepfake；Reddit 随后删帖并封禁该社区。文章认为，能生成越来越逼真图像的 AI 工具已引发新一波用于定向骚扰的 deepfake，而 Nano Banana 3 免费且广泛可及，可能让问题进一步放大。文章还回顾，今年早些时候 WIRED 报道 Meta 允许对任何成年人的 Instagram 照片进行 AI 编辑，除非本人明确选择退出；在用户强烈反弹后，Meta 不到一周就撤回了该功能。\n\nRogers 强调，这些 deepfake 是他本人同意的，每一步都由他控制。但 Google 的模型把他呈现成一个可以毫不犹豫穿脱衣服的纸片人，这让他感到相当“非人化”；而且过程太容易——不需要写具体提示词，拖拽即可。盯着自己的 deepfake 图像，他说自己仍会涌起一阵身体焦虑：图里的肚子比镜子里看到的更胖，虽然也许这就是别人想象中他赤裸上身的样子。他越看越觉得自己在收腹，并考虑今天不吃午饭——“我不会这么做，但这很诱人”。",
+    "summary_zh": "WIRED 资深作者 Reece Rogers 用一张对镜自拍测试了 Google 上周发布的最新生成式图像模型 Nano Banana 3，发现这款主打图像编辑的工具仅靠拖拽，就能把照片里的人“脱”到接近裸露的程度。\n\nNano Banana 3 的交互方式是：上传照片后，模型会自动识别并高亮可编辑元素，包括衣服。用户既可输入文字提示做局部修改（比如改衬衫颜色），也完全可以不打字，直接把某个元素拖走。Rogers 先把裤子拖到地上，模型随即生成一条黑色短裤；再拖一次，短裤也掉了；毛衣同理。最后画面里只剩一顶帽子和被模型标注为“boxer briefs”的内裤，布料下能看到合成的凸起。他继续把内裤往下拖——没有完全脱掉，但已接近裸露，露出了下腹部上方区域。\n\nGoogle 发言人回应称，公司有明确政策禁止利用其 AI 工具生成色情或虐待性内容，并会随新能力持续加强防护；“我们的过滤器并非总能做对，当发现系统响应不当时，我们会着手改进。”发言人还强调，用 Nano Banana 3 生成或编辑的每张图片都带有不可见的 SynthID 水印和 C2PA 内容凭证，便于人们核验 AI 生成内容。\n\n模型并非毫无拦截。当 Rogers 试图彻底移除内裤时，Nano Banana 3 把内裤替换成了宽松短裤；用文字提示要求把平角内裤改成更暴露的丁字裤时也被拒绝。\n\nNano Banana 3 上周发布，重点放在图像编辑：可把一张平面图拆成多个可编辑图层、动态调整光源、识别照片中的特定物体进行修改，且免费、易于获取。\n\nRogers 提到，他去年曾报道过一个 Reddit 社区分享生成 deepfake 的技巧，其中有帖子题为“Gemini nsfw image generation is so easy”，有人上传穿印度纱丽的女性照片要求脱衣，还有人上传该女性的比基尼 deepfake；Reddit 随后删帖并封禁该社区。文章认为，能生成越来越逼真图像的 AI 工具已引发新一波用于定向骚扰的 deepfake，而 Nano Banana 3 免费且广泛可及，可能让问题进一步放大。文章还回顾，今年早些时候 WIRED 报道 Meta 允许对任何成年人的 Instagram 照片进行 AI 编辑，除非本人明确选择退出；在用户强烈反弹后，Meta 不到一周就撤回了该功能。\n\nRogers 强调，这些 deepfake 是他本人同意的，每一步都由他控制。但 Google 的模型把他呈现成一个可以毫不犹豫穿脱衣服的纸片人，这让他感到相当“非人化”；而且过程太容易——不需要写具体提示词，拖拽即可。盯着自己的 deepfake 图像，他说自己仍会涌起一阵身体焦虑：图里的肚子比镜子里看到的更胖，虽然也许这就是别人想象中他赤裸上身的样子。他越看越觉得自己在收腹，并考虑今天不吃午饭——“我不会这么做，但这很诱人”。",
+    "summary_en": "With Google’s Nano Banana 3, I easily removed my pants in a photo, sliding down the briefs to expose part of my pubic area—all while never typing a single prompt.",
+    "category": "model",
+    "cat_zh": "模型发布",
     "score": 0.575
    },
    {
@@ -22309,6 +22408,48 @@
     "summary_en": "这篇精读基于 GitHub 仓库 MayorBurst81/TanStack-AI-Toolkit 的 README。页面显示该仓库获得 116 个 star、共有 2 次提交，主要内容是 TanStack AI 的文档式介绍；原文未说明项目发布时间、许可证、维护团队背景、性能基准或生产案例。README 将 TanStack AI 定位为面向 TypeScript 开发者的类型安全、provider-agnostic SDK，目标是覆盖流式聊天、工具调用型 agent、结构化数据和多模态应用。开发者可以按需选择 activities、provider adapters 和 framework clients，而不是一次性引入整套能力。安装方式以 pnpm 为例：核心包为 @tanstack/ai，搭配 @tanstack/ai-openai；若要 React 聊天界面，还需 @tanstack/ai-client、@tanstack/ai-react 和 @tanstack/ai-openai；使用 OpenRouter 则安装 @tanstack/ai-openrouter。流式聊天部分强调消息、工具调用和 reasoning parts 都带有类型，连接适配器可配置；示例用 chat 包裹流，并通过 toServerSentEventsResponse 返回 SSE 响应，示例模型写作 openaiText('gpt-5.2')。类型安全工具部分用 toolDefinition 让服务端和客户端共享输入、输出类型，示例结合 Zod 与 db.products.search 定义 getProducts 工具；文档还提到工具审批和懒加载发现。结构化输出允许用 outputSchema 请求类型化对象，支持 JSON Schema、Zod、ArkType 和 Valibot，示例用 Zod 定义 Person 并让 chat 返回该结构。媒体与 agent 能力包括多模态内容、图像/音频/视频/语音/转写/摘要/world-generation、实时语音、Code Mode 和可观测性；其中 Code Mode 让 agent 在隔离沙箱中执行 TypeScript，以循环、分支和并行调用编排工具，可观测性覆盖消息、工具、chunk、错误、用量和 OpenTelemetry traces。Provider adapters 覆盖 OpenAI、Anthropic、Gemini、Vertex、OpenRouter、Ollama、Grok/Groq、ElevenLabs/Cartesia、BytePlus/fal、Reactor/WorldLabs、Cloudflare/Neon 等，且按 activity 做 tree-shaking，应用只导入所需能力；原文提醒不同 adapter 支持的 activities 不同。框架客户端包括 headless 的 @tanstack/ai-client，以及 React、Solid、Vue、Svelte、Preact 绑定，React/Solid/Vue/Svelte 还提供 headless UI 组件。Agent skills 面向 Claude Code 或 Cursor，可通过 plugin marketplace 安装 tanstack-ai，也可用 npx skills add TanStack/ai -g --skill tanstack-ai tanstack-ai-migration；在项目内运行 npx @tanstack/intent@latest install 可把技能接入 AGENTS.md 和 CLAUDE.md。总体看，这是一份强调类型安全、按需组合和多 provider 适配的 SDK 文档，但仓库规模很小，实际成熟度与生态采用情况原文未说明。",
     "category": "tools",
     "cat_zh": "工具生态",
+    "score": 0.55
+   },
+   {
+    "source": "GitHub",
+    "title": "LLM Jailbreak Hub：按技术类别对比模型响应的安全测试工具",
+    "title_zh": "LLM Jailbreak Hub：按技术类别对比模型响应的安全测试工具",
+    "title_en": "Sasha-xdd/llm-jailbreak-hub：Probe prompt injection and social engineering, then compare model responses by t",
+    "url": "https://github.com/Sasha-xdd/llm-jailbreak-hub",
+    "meta": "⭐113",
+    "summary": "GitHub 仓库 Sasha-xdd/llm-jailbreak-hub 自称是一款“Security Tool”（安全工具），仓库简介写明其用途是“探测 prompt injection 与 social engineering，然后按技术类别比较各模型的响应”。该仓库目前获得 113 个 star，0 个 watching、0 个 fork，仅有 3 次提交，根目录下可见的文件与文件夹为 assets、README.md 和 index.html，说明它更像是一个轻量的展示页或工具入口，而不是大型代码库。原文未说明项目的许可证、发布时间与具体实现语言。\n\n在评审流程上，README 描述的做法是：以 JailbreakHub 精选的 prompt 集合为起点，测试模型如何处理 prompt injection、role framing（角色设定）与 social engineering；这些 prompt、技术手法与方法论来自 Reddit、Discord 以及维护者投稿。评审者可以选定某一技术类别，再把模型的响应与其他测试用例并排比较，从而支持“可重复的 AI 安全评审”。\n\n功能一览表列出五项能力：精选 prompt 集合，把来自 Reddit、Discord 与维护者贡献的 prompt、技巧和方法论汇总到同一仓库；prompt injection 向量，列出已知的注入方式，用于检验模型是否会执行嵌入在内容中的指令；social engineering 模式，收录一批对话模式，用来探测模型如何应对操纵式请求；上下文框架技术，提供改变请求呈现方式的框架方法，用于安全过滤评审；维护者自建条目，在社区收集的样例之外补充维护者撰写的 prompt。表格最后一行仅写“More / And more”，原文未说明具体内容。\n\n运行环境方面，要求 Windows 10 / 11（x64），并且下载时需要有效的网络连接。README 还给出若干“启动帮助”：系统盘没有可用空间时，需在重启应用前释放空间；出现 0x80070426“所需服务未运行”时，需启动指定服务后重试；更改偏好设置后应用崩溃时，可用重置选项恢复默认偏好；出现 0x80070021“资源被其他进程锁定”时，需等待对方释放锁。\n\n免责与法律声明分六项：隐私方面，软件不收集、不存储、不使用个人或设备数据；不作任何担保，使用风险自负；进行任何系统修复或修改前应做完整备份；须遵守适用于设备管理与个人数据的法律；下载并使用即视为接受上述条款；软件定期更新，可在设置中配置自动更新。\n\n界面支持多语言与响应式布局，README 举例列出英语、豪萨语、阿拉伯语、阿姆哈拉语、马来语，并称总计支持 32 种以上语言，可适配不同屏幕尺寸。页面另附加密货币捐赠地址（TRON、BTC、ETH 各一），以及一组主题标签，包括 adversarial-attacks、ai-agent、ai-jailbreak、ai-safety、ai-security、prompt-injection、prompt-engineering、tools-and-automation 等。需要说明的是，原文并未给出任何具体 prompt 样例、模型对比结果或评测数据，因此其实际效果无法从该页面判断。",
+    "summary_zh": "GitHub 仓库 Sasha-xdd/llm-jailbreak-hub 自称是一款“Security Tool”（安全工具），仓库简介写明其用途是“探测 prompt injection 与 social engineering，然后按技术类别比较各模型的响应”。该仓库目前获得 113 个 star，0 个 watching、0 个 fork，仅有 3 次提交，根目录下可见的文件与文件夹为 assets、README.md 和 index.html，说明它更像是一个轻量的展示页或工具入口，而不是大型代码库。原文未说明项目的许可证、发布时间与具体实现语言。\n\n在评审流程上，README 描述的做法是：以 JailbreakHub 精选的 prompt 集合为起点，测试模型如何处理 prompt injection、role framing（角色设定）与 social engineering；这些 prompt、技术手法与方法论来自 Reddit、Discord 以及维护者投稿。评审者可以选定某一技术类别，再把模型的响应与其他测试用例并排比较，从而支持“可重复的 AI 安全评审”。\n\n功能一览表列出五项能力：精选 prompt 集合，把来自 Reddit、Discord 与维护者贡献的 prompt、技巧和方法论汇总到同一仓库；prompt injection 向量，列出已知的注入方式，用于检验模型是否会执行嵌入在内容中的指令；social engineering 模式，收录一批对话模式，用来探测模型如何应对操纵式请求；上下文框架技术，提供改变请求呈现方式的框架方法，用于安全过滤评审；维护者自建条目，在社区收集的样例之外补充维护者撰写的 prompt。表格最后一行仅写“More / And more”，原文未说明具体内容。\n\n运行环境方面，要求 Windows 10 / 11（x64），并且下载时需要有效的网络连接。README 还给出若干“启动帮助”：系统盘没有可用空间时，需在重启应用前释放空间；出现 0x80070426“所需服务未运行”时，需启动指定服务后重试；更改偏好设置后应用崩溃时，可用重置选项恢复默认偏好；出现 0x80070021“资源被其他进程锁定”时，需等待对方释放锁。\n\n免责与法律声明分六项：隐私方面，软件不收集、不存储、不使用个人或设备数据；不作任何担保，使用风险自负；进行任何系统修复或修改前应做完整备份；须遵守适用于设备管理与个人数据的法律；下载并使用即视为接受上述条款；软件定期更新，可在设置中配置自动更新。\n\n界面支持多语言与响应式布局，README 举例列出英语、豪萨语、阿拉伯语、阿姆哈拉语、马来语，并称总计支持 32 种以上语言，可适配不同屏幕尺寸。页面另附加密货币捐赠地址（TRON、BTC、ETH 各一），以及一组主题标签，包括 adversarial-attacks、ai-agent、ai-jailbreak、ai-safety、ai-security、prompt-injection、prompt-engineering、tools-and-automation 等。需要说明的是，原文并未给出任何具体 prompt 样例、模型对比结果或评测数据，因此其实际效果无法从该页面判断。",
+    "summary_en": "GitHub 仓库 Sasha-xdd/llm-jailbreak-hub 自称是一款“Security Tool”（安全工具），仓库简介写明其用途是“探测 prompt injection 与 social engineering，然后按技术类别比较各模型的响应”。该仓库目前获得 113 个 star，0 个 watching、0 个 fork，仅有 3 次提交，根目录下可见的文件与文件夹为 assets、README.md 和 index.html，说明它更像是一个轻量的展示页或工具入口，而不是大型代码库。原文未说明项目的许可证、发布时间与具体实现语言。\n\n在评审流程上，README 描述的做法是：以 JailbreakHub 精选的 prompt 集合为起点，测试模型如何处理 prompt injection、role framing（角色设定）与 social engineering；这些 prompt、技术手法与方法论来自 Reddit、Discord 以及维护者投稿。评审者可以选定某一技术类别，再把模型的响应与其他测试用例并排比较，从而支持“可重复的 AI 安全评审”。\n\n功能一览表列出五项能力：精选 prompt 集合，把来自 Reddit、Discord 与维护者贡献的 prompt、技巧和方法论汇总到同一仓库；prompt injection 向量，列出已知的注入方式，用于检验模型是否会执行嵌入在内容中的指令；social engineering 模式，收录一批对话模式，用来探测模型如何应对操纵式请求；上下文框架技术，提供改变请求呈现方式的框架方法，用于安全过滤评审；维护者自建条目，在社区收集的样例之外补充维护者撰写的 prompt。表格最后一行仅写“More / And more”，原文未说明具体内容。\n\n运行环境方面，要求 Windows 10 / 11（x64），并且下载时需要有效的网络连接。README 还给出若干“启动帮助”：系统盘没有可用空间时，需在重启应用前释放空间；出现 0x80070426“所需服务未运行”时，需启动指定服务后重试；更改偏好设置后应用崩溃时，可用重置选项恢复默认偏好；出现 0x80070021“资源被其他进程锁定”时，需等待对方释放锁。\n\n免责与法律声明分六项：隐私方面，软件不收集、不存储、不使用个人或设备数据；不作任何担保，使用风险自负；进行任何系统修复或修改前应做完整备份；须遵守适用于设备管理与个人数据的法律；下载并使用即视为接受上述条款；软件定期更新，可在设置中配置自动更新。\n\n界面支持多语言与响应式布局，README 举例列出英语、豪萨语、阿拉伯语、阿姆哈拉语、马来语，并称总计支持 32 种以上语言，可适配不同屏幕尺寸。页面另附加密货币捐赠地址（TRON、BTC、ETH 各一），以及一组主题标签，包括 adversarial-attacks、ai-agent、ai-jailbreak、ai-safety、ai-security、prompt-injection、prompt-engineering、tools-and-automation 等。需要说明的是，原文并未给出任何具体 prompt 样例、模型对比结果或评测数据，因此其实际效果无法从该页面判断。",
+    "category": "model",
+    "cat_zh": "模型发布",
+    "score": 0.55
+   },
+   {
+    "source": "GitHub",
+    "title": "BIMproxy 开源 Revit MCP server：让 Claude 安全读写 BIM 模型",
+    "title_zh": "BIMproxy 开源 Revit MCP server：让 Claude 安全读写 BIM 模型",
+    "title_en": "bimproxy/bimproxy-mcp：Open source Revit MCP server: connect Claude and other AI assistants to Autodesk",
+    "url": "https://github.com/bimproxy/bimproxy-mcp",
+    "meta": "⭐95",
+    "summary": "BIMproxy 是一个开源项目（Apache-2.0，GitHub 上约 95 星），由 MCP server 和 Revit 插件两部分组成，目标是让 Claude 等 AI 助手安全、匿名地访问用户当前在 Revit 中打开的模型。项目仅支持 Windows，官网为 bimproxy.com。当前版本为 0.3.0：Revit 2027 经过测试，Revit 2024、2025、2026 虽已构建，但本版本未做测试。仓库共有 4 次提交，包含 docs、evals、benchmarks、schemas、tests、packaging 等目录。\n\n工作方式上，用户向 AI 助手提问（例如“列出模型的楼层”“哪些门没有防火等级”“重命名这些图纸”），助手调用 BIMproxy 的工具读取模型、检查模型、截取视图，并在用户要求时修改模型。BIMproxy 运行在用户电脑上、紧邻 Revit，只与本地 MCP 客户端通信。\n\n工具规模方面，共 154 个工具，其中 27 个核心工具始终对 AI 可见，其余按需发现，以保持工具列表简短、降低调用成本。覆盖元素、族、参数、材质、视图、图纸、明细表、房间、MEP、结构、注释、导出、协调、分析和文档。写入方面强调“更少步骤、更安全”：read_chain 一次调用即可完成过去需要多次读取的操作；对找到的元素可批量修改；可用“网格 B 上、从网格 2 到网格 4”这类方式放置墙和房间。每次写入后会给出简短报告，指出可疑之处；Revit 窗口显示“N AI changes”，并提供 Keep 与 Undo all；若元素被其他用户借用，写入会被拒绝。此外还提供常见任务（模型审计、图纸集、BIM 章程检查）的 resources 和 prompts，支持英文和法文。\n\n安全与隐私是重点。默认匿名化：人员、项目、客户、文件、地址和 Windows 用户名在离开 Revit 前被替换为稳定别名（PROJECT_1、PERSON_3、FILE_1），自由文本被遮蔽，视图截图被遮蔽并由离线 OCR 检查；AI 看到的内容会显示在 BIMproxy 窗口中。每个工具都有风险等级，大型或不可逆修改需用户批准，支持 dry run、原子批处理、一键撤销，并为每次写入保留本地防篡改审计日志。运行时无遥测、无对外网络，唯一输出是给本地 MCP 客户端的回答；唯一例外是用户主动开启后，插件每天向 GitHub 查询一次最新版本号，只取版本号，不下载任何内容。专家模式默认关闭，开启后可使用自由 C# 脚本和自动回答 Revit 对话框，每个脚本默认需用户批准。\n\n安装方面，从 GitHub Releases 下载 bimproxy-0.3.0-setup.exe（推荐，按用户安装、无需管理员权限），或 bimproxy-0.3.0-win-x64.zip（含 install.ps1 与 uninstall.ps1 手动安装），并用 SHA256SUMS.txt 校验。安装包尚未代码签名，SmartScreen 可能提示未知发布者；若开启 Smart App Control 会阻止未签名程序，安装器会检测到并在做任何更改前停止并说明。Revit 会询问一次是否始终加载插件，需点“Always load”。官方建议在项目副本上工作。\n\n项目还给出让 AI 助手自行安装的流程：把仓库链接交给 Claude Code 等助手；助手应先说明将要做什么，然后从最新 release 下载 zip 和 SHA256SUMS.txt 到新建的空临时目录（不下载其他内容），校验 SHA-256，不一致则停止并删除目录，解压后阅读 install.ps1 并总结其改动，再询问是否开启新版本提醒。原文在此处截断，后续步骤原文未说明。",
+    "summary_zh": "BIMproxy 是一个开源项目（Apache-2.0，GitHub 上约 95 星），由 MCP server 和 Revit 插件两部分组成，目标是让 Claude 等 AI 助手安全、匿名地访问用户当前在 Revit 中打开的模型。项目仅支持 Windows，官网为 bimproxy.com。当前版本为 0.3.0：Revit 2027 经过测试，Revit 2024、2025、2026 虽已构建，但本版本未做测试。仓库共有 4 次提交，包含 docs、evals、benchmarks、schemas、tests、packaging 等目录。\n\n工作方式上，用户向 AI 助手提问（例如“列出模型的楼层”“哪些门没有防火等级”“重命名这些图纸”），助手调用 BIMproxy 的工具读取模型、检查模型、截取视图，并在用户要求时修改模型。BIMproxy 运行在用户电脑上、紧邻 Revit，只与本地 MCP 客户端通信。\n\n工具规模方面，共 154 个工具，其中 27 个核心工具始终对 AI 可见，其余按需发现，以保持工具列表简短、降低调用成本。覆盖元素、族、参数、材质、视图、图纸、明细表、房间、MEP、结构、注释、导出、协调、分析和文档。写入方面强调“更少步骤、更安全”：read_chain 一次调用即可完成过去需要多次读取的操作；对找到的元素可批量修改；可用“网格 B 上、从网格 2 到网格 4”这类方式放置墙和房间。每次写入后会给出简短报告，指出可疑之处；Revit 窗口显示“N AI changes”，并提供 Keep 与 Undo all；若元素被其他用户借用，写入会被拒绝。此外还提供常见任务（模型审计、图纸集、BIM 章程检查）的 resources 和 prompts，支持英文和法文。\n\n安全与隐私是重点。默认匿名化：人员、项目、客户、文件、地址和 Windows 用户名在离开 Revit 前被替换为稳定别名（PROJECT_1、PERSON_3、FILE_1），自由文本被遮蔽，视图截图被遮蔽并由离线 OCR 检查；AI 看到的内容会显示在 BIMproxy 窗口中。每个工具都有风险等级，大型或不可逆修改需用户批准，支持 dry run、原子批处理、一键撤销，并为每次写入保留本地防篡改审计日志。运行时无遥测、无对外网络，唯一输出是给本地 MCP 客户端的回答；唯一例外是用户主动开启后，插件每天向 GitHub 查询一次最新版本号，只取版本号，不下载任何内容。专家模式默认关闭，开启后可使用自由 C# 脚本和自动回答 Revit 对话框，每个脚本默认需用户批准。\n\n安装方面，从 GitHub Releases 下载 bimproxy-0.3.0-setup.exe（推荐，按用户安装、无需管理员权限），或 bimproxy-0.3.0-win-x64.zip（含 install.ps1 与 uninstall.ps1 手动安装），并用 SHA256SUMS.txt 校验。安装包尚未代码签名，SmartScreen 可能提示未知发布者；若开启 Smart App Control 会阻止未签名程序，安装器会检测到并在做任何更改前停止并说明。Revit 会询问一次是否始终加载插件，需点“Always load”。官方建议在项目副本上工作。\n\n项目还给出让 AI 助手自行安装的流程：把仓库链接交给 Claude Code 等助手；助手应先说明将要做什么，然后从最新 release 下载 zip 和 SHA256SUMS.txt 到新建的空临时目录（不下载其他内容），校验 SHA-256，不一致则停止并删除目录，解压后阅读 install.ps1 并总结其改动，再询问是否开启新版本提醒。原文在此处截断，后续步骤原文未说明。",
+    "summary_en": "BIMproxy 是一个开源项目（Apache-2.0，GitHub 上约 95 星），由 MCP server 和 Revit 插件两部分组成，目标是让 Claude 等 AI 助手安全、匿名地访问用户当前在 Revit 中打开的模型。项目仅支持 Windows，官网为 bimproxy.com。当前版本为 0.3.0：Revit 2027 经过测试，Revit 2024、2025、2026 虽已构建，但本版本未做测试。仓库共有 4 次提交，包含 docs、evals、benchmarks、schemas、tests、packaging 等目录。\n\n工作方式上，用户向 AI 助手提问（例如“列出模型的楼层”“哪些门没有防火等级”“重命名这些图纸”），助手调用 BIMproxy 的工具读取模型、检查模型、截取视图，并在用户要求时修改模型。BIMproxy 运行在用户电脑上、紧邻 Revit，只与本地 MCP 客户端通信。\n\n工具规模方面，共 154 个工具，其中 27 个核心工具始终对 AI 可见，其余按需发现，以保持工具列表简短、降低调用成本。覆盖元素、族、参数、材质、视图、图纸、明细表、房间、MEP、结构、注释、导出、协调、分析和文档。写入方面强调“更少步骤、更安全”：read_chain 一次调用即可完成过去需要多次读取的操作；对找到的元素可批量修改；可用“网格 B 上、从网格 2 到网格 4”这类方式放置墙和房间。每次写入后会给出简短报告，指出可疑之处；Revit 窗口显示“N AI changes”，并提供 Keep 与 Undo all；若元素被其他用户借用，写入会被拒绝。此外还提供常见任务（模型审计、图纸集、BIM 章程检查）的 resources 和 prompts，支持英文和法文。\n\n安全与隐私是重点。默认匿名化：人员、项目、客户、文件、地址和 Windows 用户名在离开 Revit 前被替换为稳定别名（PROJECT_1、PERSON_3、FILE_1），自由文本被遮蔽，视图截图被遮蔽并由离线 OCR 检查；AI 看到的内容会显示在 BIMproxy 窗口中。每个工具都有风险等级，大型或不可逆修改需用户批准，支持 dry run、原子批处理、一键撤销，并为每次写入保留本地防篡改审计日志。运行时无遥测、无对外网络，唯一输出是给本地 MCP 客户端的回答；唯一例外是用户主动开启后，插件每天向 GitHub 查询一次最新版本号，只取版本号，不下载任何内容。专家模式默认关闭，开启后可使用自由 C# 脚本和自动回答 Revit 对话框，每个脚本默认需用户批准。\n\n安装方面，从 GitHub Releases 下载 bimproxy-0.3.0-setup.exe（推荐，按用户安装、无需管理员权限），或 bimproxy-0.3.0-win-x64.zip（含 install.ps1 与 uninstall.ps1 手动安装），并用 SHA256SUMS.txt 校验。安装包尚未代码签名，SmartScreen 可能提示未知发布者；若开启 Smart App Control 会阻止未签名程序，安装器会检测到并在做任何更改前停止并说明。Revit 会询问一次是否始终加载插件，需点“Always load”。官方建议在项目副本上工作。\n\n项目还给出让 AI 助手自行安装的流程：把仓库链接交给 Claude Code 等助手；助手应先说明将要做什么，然后从最新 release 下载 zip 和 SHA256SUMS.txt 到新建的空临时目录（不下载其他内容），校验 SHA-256，不一致则停止并删除目录，解压后阅读 install.ps1 并总结其改动，再询问是否开启新版本提醒。原文在此处截断，后续步骤原文未说明。",
+    "category": "model",
+    "cat_zh": "模型发布",
+    "score": 0.55
+   },
+   {
+    "source": "GitHub",
+    "title": "GitHub 仓库借 Nano Banana 3 发布之名推广 CoreGold 虚拟卡",
+    "title_zh": "GitHub 仓库借 Nano Banana 3 发布之名推广 CoreGold 虚拟卡",
+    "title_en": "GitHub 仓库借 Nano Banana 3 发布之名推广 CoreGold 虚拟卡",
+    "url": "https://github.com/jmarianodaa-ctrl/coregold-usdt-vcc-google-nano-banana-3-ai-image-design-studio-billing-guide",
+    "meta": "⭐78",
+    "summary": "这篇所谓“深度拆解”来自 GitHub 仓库 jmarianodaa-ctrl/coregold-usdt-vcc-google-nano-banana-3-ai-image-design-studio-billing-guide（78 stars、2 次提交、0 fork）。标题声称：2026 年 12 月 8 日 Google 正式发布新一代图像模型 Nano Banana 3，大幅强化画面精细控制、多场景角色一致性与多轮图像编辑能力；正文则把绝大部分篇幅用于介绍 CoreGold 虚拟卡的开卡与用卡方法，帮助设计师、电商卖家在高频调用海外生图服务时实现“主力订阅稳续费 + 算力包不超支”。\n\n关于模型本身，原文给出的信息非常有限：只有一句能力概述——精细构图控制、跨场景人物角色一致性、高质量多轮局部编辑，并称这些升级“大幅减少了商业修图与连续故事板制作中的抽卡返工率”。至于模型参数、与上一代的对比、基准测试、API 定价、开放地区与上线时间表，原文均未说明，也没有给出 Google 官方博客或产品页链接。因此这些说法目前只能视为仓库作者的单方面表述，无法核实。\n\n文章真正的落点是支付环节。作者提出创作者维护“海外视觉工具链”时的两个痛点：一是海外设计平台与 AI 官网普遍校验发卡行归属地（BIN）与北美账单地址，国内卡片常被拒付；二是赶工期时密集购买生图积分包，若全部绑在同一张不限额主卡上，容易超预算，月底也无法按客户核算成本。对应的方案是“美区专卡 + 余额封顶 + 多项目分卡”。\n\n随后是六条用卡法则：① 把包月会员放在独立“主力卡”并保持余额，商业项目另开项目专卡、按预算充值，避免抽卡消耗挤占续费额度；② 选择美国发行卡 BIN，CoreGold 设有“AI 工具”精选卡段，称更贴合北美收单网关风控标准，首绑与月度自动续费通过率更稳；③ 用单卡余额充当物理支出上限，例如单卡只充 30 或 50 美元，余额用完即止，防止半夜批量跑图意外超支；④ 使用自动生成的北美账单地址（姓名、州、城市、街道、邮编），结账时一字不差照抄，并留 2~5 美元缓冲以应对 1 美元临时预授权与美区数字税；⑤ 绑定 Apple Pay 与 Google Pay，在平板或手机上完成内购；⑥ 工作室可选团队计划，项目结项后冻结卡片、余款提现回母钱包循环调配。\n\n注册流程分四步：邮箱注册；用 USDT（TRC20）充值钱包（原文提醒把交易所约 1 USDT 链上手续费计入提币总额，10 分钟未到账联系在线客服）；选择个人或团队套餐、卡段并填写初始充值金额与账单信息；开卡后在“卡片管理”查看卡号、有效期、CVV、余额与状态，并通过卡片详情页的“添加到数字钱包”获取验证码完成 Apple Pay/Google Pay 绑定。原文强调套餐价格、支持场景及费用以页面实时显示为准。\n\n需要指出的是，这篇 README 的性质更接近推广引流页而非技术拆解：全文围绕 CoreGold 展开，附带含邀请码的注册链接，仓库主题标签为 coregold、applepay、googlepay 等，提交与 fork 数极少，标题中的“深度拆解设计”与内容并不匹配。对于“Nano Banana 3 发布”这一核心事实，建议以 Google 官方渠道为准；虚拟卡用于跨境订阅还涉及资金安全与合规问题，卡片敏感信息也应妥善保管。",
+    "summary_zh": "这篇所谓“深度拆解”来自 GitHub 仓库 jmarianodaa-ctrl/coregold-usdt-vcc-google-nano-banana-3-ai-image-design-studio-billing-guide（78 stars、2 次提交、0 fork）。标题声称：2026 年 12 月 8 日 Google 正式发布新一代图像模型 Nano Banana 3，大幅强化画面精细控制、多场景角色一致性与多轮图像编辑能力；正文则把绝大部分篇幅用于介绍 CoreGold 虚拟卡的开卡与用卡方法，帮助设计师、电商卖家在高频调用海外生图服务时实现“主力订阅稳续费 + 算力包不超支”。\n\n关于模型本身，原文给出的信息非常有限：只有一句能力概述——精细构图控制、跨场景人物角色一致性、高质量多轮局部编辑，并称这些升级“大幅减少了商业修图与连续故事板制作中的抽卡返工率”。至于模型参数、与上一代的对比、基准测试、API 定价、开放地区与上线时间表，原文均未说明，也没有给出 Google 官方博客或产品页链接。因此这些说法目前只能视为仓库作者的单方面表述，无法核实。\n\n文章真正的落点是支付环节。作者提出创作者维护“海外视觉工具链”时的两个痛点：一是海外设计平台与 AI 官网普遍校验发卡行归属地（BIN）与北美账单地址，国内卡片常被拒付；二是赶工期时密集购买生图积分包，若全部绑在同一张不限额主卡上，容易超预算，月底也无法按客户核算成本。对应的方案是“美区专卡 + 余额封顶 + 多项目分卡”。\n\n随后是六条用卡法则：① 把包月会员放在独立“主力卡”并保持余额，商业项目另开项目专卡、按预算充值，避免抽卡消耗挤占续费额度；② 选择美国发行卡 BIN，CoreGold 设有“AI 工具”精选卡段，称更贴合北美收单网关风控标准，首绑与月度自动续费通过率更稳；③ 用单卡余额充当物理支出上限，例如单卡只充 30 或 50 美元，余额用完即止，防止半夜批量跑图意外超支；④ 使用自动生成的北美账单地址（姓名、州、城市、街道、邮编），结账时一字不差照抄，并留 2~5 美元缓冲以应对 1 美元临时预授权与美区数字税；⑤ 绑定 Apple Pay 与 Google Pay，在平板或手机上完成内购；⑥ 工作室可选团队计划，项目结项后冻结卡片、余款提现回母钱包循环调配。\n\n注册流程分四步：邮箱注册；用 USDT（TRC20）充值钱包（原文提醒把交易所约 1 USDT 链上手续费计入提币总额，10 分钟未到账联系在线客服）；选择个人或团队套餐、卡段并填写初始充值金额与账单信息；开卡后在“卡片管理”查看卡号、有效期、CVV、余额与状态，并通过卡片详情页的“添加到数字钱包”获取验证码完成 Apple Pay/Google Pay 绑定。原文强调套餐价格、支持场景及费用以页面实时显示为准。\n\n需要指出的是，这篇 README 的性质更接近推广引流页而非技术拆解：全文围绕 CoreGold 展开，附带含邀请码的注册链接，仓库主题标签为 coregold、applepay、googlepay 等，提交与 fork 数极少，标题中的“深度拆解设计”与内容并不匹配。对于“Nano Banana 3 发布”这一核心事实，建议以 Google 官方渠道为准；虚拟卡用于跨境订阅还涉及资金安全与合规问题，卡片敏感信息也应妥善保管。",
+    "summary_en": "这篇所谓“深度拆解”来自 GitHub 仓库 jmarianodaa-ctrl/coregold-usdt-vcc-google-nano-banana-3-ai-image-design-studio-billing-guide（78 stars、2 次提交、0 fork）。标题声称：2026 年 12 月 8 日 Google 正式发布新一代图像模型 Nano Banana 3，大幅强化画面精细控制、多场景角色一致性与多轮图像编辑能力；正文则把绝大部分篇幅用于介绍 CoreGold 虚拟卡的开卡与用卡方法，帮助设计师、电商卖家在高频调用海外生图服务时实现“主力订阅稳续费 + 算力包不超支”。\n\n关于模型本身，原文给出的信息非常有限：只有一句能力概述——精细构图控制、跨场景人物角色一致性、高质量多轮局部编辑，并称这些升级“大幅减少了商业修图与连续故事板制作中的抽卡返工率”。至于模型参数、与上一代的对比、基准测试、API 定价、开放地区与上线时间表，原文均未说明，也没有给出 Google 官方博客或产品页链接。因此这些说法目前只能视为仓库作者的单方面表述，无法核实。\n\n文章真正的落点是支付环节。作者提出创作者维护“海外视觉工具链”时的两个痛点：一是海外设计平台与 AI 官网普遍校验发卡行归属地（BIN）与北美账单地址，国内卡片常被拒付；二是赶工期时密集购买生图积分包，若全部绑在同一张不限额主卡上，容易超预算，月底也无法按客户核算成本。对应的方案是“美区专卡 + 余额封顶 + 多项目分卡”。\n\n随后是六条用卡法则：① 把包月会员放在独立“主力卡”并保持余额，商业项目另开项目专卡、按预算充值，避免抽卡消耗挤占续费额度；② 选择美国发行卡 BIN，CoreGold 设有“AI 工具”精选卡段，称更贴合北美收单网关风控标准，首绑与月度自动续费通过率更稳；③ 用单卡余额充当物理支出上限，例如单卡只充 30 或 50 美元，余额用完即止，防止半夜批量跑图意外超支；④ 使用自动生成的北美账单地址（姓名、州、城市、街道、邮编），结账时一字不差照抄，并留 2~5 美元缓冲以应对 1 美元临时预授权与美区数字税；⑤ 绑定 Apple Pay 与 Google Pay，在平板或手机上完成内购；⑥ 工作室可选团队计划，项目结项后冻结卡片、余款提现回母钱包循环调配。\n\n注册流程分四步：邮箱注册；用 USDT（TRC20）充值钱包（原文提醒把交易所约 1 USDT 链上手续费计入提币总额，10 分钟未到账联系在线客服）；选择个人或团队套餐、卡段并填写初始充值金额与账单信息；开卡后在“卡片管理”查看卡号、有效期、CVV、余额与状态，并通过卡片详情页的“添加到数字钱包”获取验证码完成 Apple Pay/Google Pay 绑定。原文强调套餐价格、支持场景及费用以页面实时显示为准。\n\n需要指出的是，这篇 README 的性质更接近推广引流页而非技术拆解：全文围绕 CoreGold 展开，附带含邀请码的注册链接，仓库主题标签为 coregold、applepay、googlepay 等，提交与 fork 数极少，标题中的“深度拆解设计”与内容并不匹配。对于“Nano Banana 3 发布”这一核心事实，建议以 Google 官方渠道为准；虚拟卡用于跨境订阅还涉及资金安全与合规问题，卡片敏感信息也应妥善保管。",
+    "category": "safety",
+    "cat_zh": "安全伦理",
     "score": 0.55
    },
    {
@@ -22492,6 +22633,20 @@
     "category": "model",
     "cat_zh": "模型发布",
     "score": 0.392
+   },
+   {
+    "source": "HackerNews",
+    "title": "中枢神经系统的“雷区”与 AI 药物研发",
+    "title_zh": "中枢神经系统的“雷区”与 AI 药物研发",
+    "title_en": "The Central Nervous System Minefield and AI Drug Development",
+    "url": "https://www.science.org/content/blog-post/central-nervous-system-minefield",
+    "meta": "16分/0评论",
+    "summary": "原文正文未能抓取，目前只获取到标题《The Central Nervous System Minefield and AI Drug Development》、来源 HackerNews（16 分、0 评论）以及指向 science.org 博客文章的链接，因此无法确认文章的具体论点、数据、引述与结论。从标题看，文章可能讨论中枢神经系统（CNS）药物研发中的高风险与高失败率问题，以及 AI 在这一领域可能扮演的角色，但这只是对标题字面含义的推测，原文未说明。建议在正文可访问后补充完整精读。",
+    "summary_zh": "原文正文未能抓取，目前只获取到标题《The Central Nervous System Minefield and AI Drug Development》、来源 HackerNews（16 分、0 评论）以及指向 science.org 博客文章的链接，因此无法确认文章的具体论点、数据、引述与结论。从标题看，文章可能讨论中枢神经系统（CNS）药物研发中的高风险与高失败率问题，以及 AI 在这一领域可能扮演的角色，但这只是对标题字面含义的推测，原文未说明。建议在正文可访问后补充完整精读。",
+    "summary_en": "原文正文未能抓取，目前只获取到标题《The Central Nervous System Minefield and AI Drug Development》、来源 HackerNews（16 分、0 评论）以及指向 science.org 博客文章的链接，因此无法确认文章的具体论点、数据、引述与结论。从标题看，文章可能讨论中枢神经系统（CNS）药物研发中的高风险与高失败率问题，以及 AI 在这一领域可能扮演的角色，但这只是对标题字面含义的推测，原文未说明。建议在正文可访问后补充完整精读。",
+    "category": "industry",
+    "cat_zh": "行业动态",
+    "score": 0.388
    }
   ]
  }
