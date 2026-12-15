@@ -20,6 +20,7 @@ from enrich import needs_zh, process_targets, save_json
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--days", type=int, default=7, help="回扫最近多少天")
+    parser.add_argument("--limit", type=int, default=12, help="单轮最多补几条（防串行 enrich 吃满超时）")
     args = parser.parse_args()
 
     if not ARCHIVE_JSON.exists():
@@ -43,10 +44,16 @@ def main():
     if not targets:
         print("[done] 补翻译：0 条缺中文")
         return 0
+    if len(targets) > args.limit:
+        print(f"[info] 缺中文 {len(targets)} 条，本轮只补前 {args.limit} 条（其余下一轮/次日继续）")
+        targets = targets[: args.limit]
 
-    done = process_targets(targets, "补翻译二轮")
-    # enrich.save_json 期望 str（内部 tmp = path + ".tmp"），ARCHIVE_JSON 是 Path
-    save_json(str(ARCHIVE_JSON), archive)
+    def checkpoint():
+        # 断点续跑：每成功一条就存盘，中途崩溃不丢已补成果（与 enrich 归档轮同模式）
+        save_json(str(ARCHIVE_JSON), archive)
+
+    done = process_targets(targets, "补翻译二轮", checkpoint)
+    checkpoint()
     print(f"[done] 补翻译二轮：{done}/{len(targets)} 条补齐")
     return 0
 
