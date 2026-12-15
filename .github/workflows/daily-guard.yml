@@ -1,0 +1,53 @@
+name: AI Daily Guard
+
+# 守护 workflow：main 的 cron（00:00 UTC）在本仓库上从未成功排队过（7 条 run 全为手动，
+# 2026-12-13~15 排查确认），默认分支/触发器/YAML 均无误，属 GitHub 侧调度异常。
+# 本 workflow 用错开的 cron（00:30 UTC = 08:30 北京）做自检：
+# 若当天 site/d-<today>.json 不存在（main 没跑或跑失败），用 GITHUB_TOKEN
+# dispatch main 的 daily.yml 补跑。main cron 正常时本步为空操作。
+# 另保留 workflow_dispatch 供手动兜底。
+
+on:
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: ai-daily-guard
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Asia/Shanghai
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Check today's report exists
+        id: check
+        run: |
+          today=$(date +%F)
+          if [ -f "site/d-${today}.json" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "[info] ${today} 已存在，无需补跑"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "[warn] ${today} 缺失，准备 dispatch daily.yml"
+          fi
+
+      - name: Dispatch daily workflow if missing
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          curl -sf -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/daily.yml/dispatches" \
+            -d '{"ref":"main"}'
+          echo "[done] 已 dispatch daily.yml（ref=main）"
